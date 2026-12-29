@@ -131,6 +131,7 @@ uv run bugloc evaluate-final  # works once
 - **Test** is the 300 SWE-bench Lite issues.
 - **Recent** is a set of issues from the same 12 repositories, opened and fixed after `voyage-code-4` was announced on 2026-08-13. The model was trained on data mined from pull requests, so it may have seen SWE-bench's fixes, but it can't have seen these. Selection rules are at the top of [collect.py](src/bugloc/collect.py).
 - **Test and recent are scored together, once,** with committed settings. `evaluate-final` refuses to run otherwise, and gold files are not loaded before then. Failed issues count as misses.
+- **Fresh** is the final test: the 169 issues that passed the same selection rules as the recent set but weren't drawn for it. The finished system, including the investigator, is scored on it once. The questions and rules were committed before the run, at the top of [fresh.py](src/bugloc/fresh.py). Each issue was read beside its fix first, and none was removed.
 - **Headline metric:** Hit@5, hybrid minus BM25, with a paired bootstrap 95% interval.
 - **Gold files** are existing Python files changed by the merged fix. A hit needs any one of them.
 - **Candidates** are Python files, minus tests (`tests/` folders, `test_*.py`, `*_test.py`, `conftest.py`), for every system. A gold file lost this way counts as a miss.

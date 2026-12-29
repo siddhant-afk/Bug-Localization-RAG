@@ -202,10 +202,13 @@ def main():
     sub.add_parser("investigate-recent", help="check the chosen investigator on recent issues, once").add_argument(
         "effort", choices=["low", "medium"])
     for name, text in (("tokens", "count tokens left to embed; sends nothing"), ("embed", "embed what is missing")):
-        sub.add_parser(name, help=text).add_argument("split", choices=["dev", *HELD_OUT])
+        sub.add_parser(name, help=text).add_argument("split", choices=["dev", *HELD_OUT, "fresh"])
     sub.add_parser("freeze", help="write configs/frozen.yaml from the dev choices")
     sub.add_parser("evaluate-final", help="score the test and recent issues, once")
     sub.add_parser("collect-recent", help="build benchmarks/recent.json")
+    sub.add_parser("collect-fresh", help="build benchmarks/fresh.json from what collect-recent downloaded")
+    sub.add_parser("check-fresh", help="check that the final test's code reproduces the published recent results")
+    sub.add_parser("evaluate-fresh", help="run the final test, once")
     sub.add_parser("demo-index", help="build the demo's index from stored embeddings; sends nothing")
     sub.add_parser("demo", help="serve the demo on this machine").add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
@@ -233,6 +236,15 @@ def main():
     elif args.command == "collect-recent":
         from .collect import build
         build()
+    elif args.command == "collect-fresh":
+        from .collect import build_fresh
+        build_fresh()
+    elif args.command == "check-fresh":
+        from .fresh import check
+        check()
+    elif args.command == "evaluate-fresh":
+        from .fresh import evaluate
+        evaluate()
     elif args.command == "demo-index":
         from .demo.index import build
         build()

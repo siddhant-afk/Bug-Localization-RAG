@@ -9,12 +9,15 @@ class TestSetLocked(RuntimeError):
     __test__ = False
 
 
-def check_test_unlocked(root: Path = ROOT) -> str:
-    """Return the commit being evaluated, or raise if held-out sets must stay locked."""
+def check_test_unlocked(root: Path = ROOT, done: tuple[str, ...] = ()) -> str:
+    """Return the commit being evaluated, or raise if held-out sets must stay locked.
+
+    Splits in `done` were scored earlier, so their results are expected.
+    """
     def git(*args):
         return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
 
-    for split in HELD_OUT:
+    for split in set(HELD_OUT) - set(done):
         if (root / "results" / split).exists():
             raise TestSetLocked(f"results/{split} already exists: held-out sets are scored once.")
     if git("ls-files", "--error-unmatch", "configs/frozen.yaml").returncode:

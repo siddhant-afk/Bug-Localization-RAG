@@ -10,6 +10,8 @@ from huggingface_hub import hf_hub_download
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 RECENT = ROOT / "benchmarks" / "recent.json"
+FRESH = ROOT / "benchmarks" / "fresh.json"
+COLLECTED = {"recent": RECENT, "fresh": FRESH}
 HELD_OUT = ("test", "recent")
 
 # split -> (dataset, pinned revision, file)
@@ -42,10 +44,10 @@ def _rows(split: str, columns: list[str]) -> list[dict]:
 
 def load_issues(split: str, *, unlock_gold: bool = False) -> list[Issue]:
     """Held-out issues come back without gold unless the final evaluation unlocks it."""
-    with_gold = split not in HELD_OUT or unlock_gold
-    if split == "recent":
+    with_gold = split not in (*HELD_OUT, "fresh") or unlock_gold
+    if split in COLLECTED:
         return [Issue(r["instance_id"], r["repo"], r["base_commit"], r["problem_statement"],
-                      frozenset(r["gold"]) if with_gold else None) for r in json.loads(RECENT.read_text())]
+                      frozenset(r["gold"]) if with_gold else None) for r in json.loads(COLLECTED[split].read_text())]
     columns = ["instance_id", "repo", "base_commit", "problem_statement"] + (["patch"] if with_gold else [])
     return [
         Issue(r["instance_id"], r["repo"], r["base_commit"], r["problem_statement"],

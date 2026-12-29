@@ -21,7 +21,7 @@ from collections import Counter
 
 import httpx
 
-from .data import DATA, ROOT, load_issues
+from .data import DATA, FRESH, ROOT, load_issues
 from .snapshots import ensure_clone, is_test_file
 
 CUTOFF = "2026-08-14"  # voyage-code-4 was announced on 2026-08-13
@@ -87,9 +87,10 @@ def _git(repo: str, *args) -> str:
     return subprocess.run(["git", "-C", str(ensure_clone(repo)), *args], check=True, capture_output=True, text=True).stdout
 
 
-def _merges(repo: str) -> list[tuple[str, str, str]]:
+def _merges(repo: str, fetch: bool) -> list[tuple[str, str, str]]:
     """(commit, first parent, subject) for each change landed on the default branch since CUTOFF."""
-    _git(repo, "fetch", "--quiet", "origin", f"HEAD:{_REF}")
+    if fetch:
+        _git(repo, "fetch", "--quiet", "origin", f"HEAD:{_REF}")
     log = _git(repo, "log", "--first-parent", f"--since={CUTOFF}T00:00:00Z", "--format=%H%x09%P%x09%s", _REF)
     rows = [line.split("\t", 2) for line in log.splitlines()]
     return [(commit, parents.split()[0], subject) for commit, parents, subject in rows]
@@ -105,13 +106,13 @@ def _pr_number(subject: str) -> int | None:
     return int(m[1]) if m else None
 
 
-def _github_candidates(repo: str, raw: dict) -> list[dict]:
+def _github_candidates(repo: str, raw: dict, fetch: bool) -> list[dict]:
     issues = {i["number"]: i for i in raw[f"{repo}|issues"]}
     prs = {p["number"]: p for p in raw[f"{repo}|prs"]}
     fixes = {n: closed_issues(repo, f"{p['title']}\n{p['body']}") for n, p in prs.items()}
     times_closed = Counter(i for closed in fixes.values() for i in closed)
     found = []
-    for commit, base, subject in _merges(repo):
+    for commit, base, subject in _merges(repo, fetch):
         pr = _pr_number(subject)
         closed = fixes.get(pr, set())
         if len(closed) != 1 or times_closed[number := next(iter(closed))] != 1 or number not in issues:
@@ -124,10 +125,10 @@ def _github_candidates(repo: str, raw: dict) -> list[dict]:
     return found
 
 
-def _django_candidates() -> list[dict]:
+def _django_candidates(fetch: bool) -> list[dict]:
     """Django tracks bugs in Trac; its commits start with `Fixed #<ticket>`."""
     merges = [(c, b, [int(n) for n in re.findall(r"#(\d+)", m[1])])
-              for c, b, s in _merges(DJANGO) if (m := re.match(r"Fixed (#\d+(?:, #\d+)*)", s))]
+              for c, b, s in _merges(DJANGO, fetch) if (m := re.match(r"Fixed (#\d+(?:, #\d+)*)", s))]
     times_closed = Counter(n for _, _, tickets in merges for n in tickets)
     found = []
     with httpx.Client(headers=AGENT, timeout=60, follow_redirects=True) as client:
@@ -166,6 +167,11 @@ def _record(repo, number, url, opened, text, base, commit, gold) -> dict:
             "base_commit": base, "fix_commit": commit, "problem_statement": text, "gold": [gold]}
 
 
+def _eligible(repo: str, raw: dict, fetch: bool) -> list[dict]:
+    found = _django_candidates(fetch) if repo == DJANGO else _github_candidates(repo, raw, fetch)
+    return sorted((c for c in found if len(c["problem_statement"].split()) >= MIN_WORDS), key=lambda c: c["instance_id"])
+
+
 def build():
     if OUT.exists():
         raise SystemExit(f"{OUT} already exists; it is built once.")
@@ -173,12 +179,27 @@ def build():
     raw = fetch_github([r for r in repos if r != DJANGO])
     chosen, rng = [], random.Random(SEED)
     for repo in repos:
-        found = _django_candidates() if repo == DJANGO else _github_candidates(repo, raw)
-        found = sorted((c for c in found if len(c["problem_statement"].split()) >= MIN_WORDS),
-                       key=lambda c: c["instance_id"])
+        found = _eligible(repo, raw, fetch=True)
         picked = rng.sample(found, min(PER_REPO, len(found)))
         print(f"{repo:<28}{len(found):>4} eligible{len(picked):>4} picked")
         chosen += sorted((c for c in picked if c["instance_id"] not in EXCLUDED), key=lambda c: c["instance_id"])
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(json.dumps(chosen, indent=1) + "\n")
-    print(f"{len(chosen)} issues written to {OUT.relative_to(ROOT)}")
+    _save(OUT, chosen)
+
+
+def build_fresh():
+    """Every eligible issue that wasn't drawn for the recent set, from what was already downloaded."""
+    if FRESH.exists():
+        raise SystemExit(f"{FRESH} already exists; it is built once.")
+    drawn = {r["instance_id"] for r in json.loads(OUT.read_text())} | set(EXCLUDED)
+    raw, chosen = json.loads(RAW.read_text()), []
+    for repo in sorted({i.repo for i in load_issues("test")}):
+        left = [c for c in _eligible(repo, raw, fetch=False) if c["instance_id"] not in drawn]
+        print(f"{repo:<28}{len(left):>4} not scored yet")
+        chosen += left
+    _save(FRESH, chosen)
+
+
+def _save(path, chosen: list[dict]):
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(chosen, indent=1) + "\n")
+    print(f"{len(chosen)} issues written to {path.relative_to(ROOT)}")

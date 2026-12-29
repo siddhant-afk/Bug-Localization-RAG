@@ -85,7 +85,8 @@ def _rank_repo(repo: str, issues: list[dict]) -> list[dict]:
     for issue, query in zip(issues, store.queries([i["text"] for i in issues])):
         chunks = [c for e in index.snapshot(issue["commit"]) for c in index.files[e]]
         order, code = function_candidates(chunks, vectors.rows([c.content_hash for c in chunks]) @ query)
-        out.append({**issue, "order": order, "code": code})
+        paths = sorted({c.path for c in chunks})
+        out.append({**issue, "order": order, "code": code, "all_files": paths})
     return out
 
 
@@ -209,15 +210,20 @@ def experiment(limit: int | None = None):
          ROOT / "results" / "dev" / f"investigate-v{PROMPT_VERSION}.json")
 
 
-def recent_function_gold() -> list[dict]:
+def function_gold(path) -> list[dict]:
+    """Issues from a collected set, with the existing functions each fix changed."""
     out = []
-    for r in json.loads(RECENT.read_text()):
-        path, repo_dir = r["gold"][0], ensure_clone(r["repo"])
-        source = _git(repo_dir, "show", f"{r['base_commit']}:{path}").decode("utf-8", errors="replace")
-        patch = _git(repo_dir, "diff", "--no-renames", r["base_commit"], r["fix_commit"], "--", path).decode("utf-8", errors="replace")
+    for r in json.loads(path.read_text()):
+        file, repo_dir = r["gold"][0], ensure_clone(r["repo"])
+        source = _git(repo_dir, "show", f"{r['base_commit']}:{file}").decode("utf-8", errors="replace")
+        patch = _git(repo_dir, "diff", "--no-renames", r["base_commit"], r["fix_commit"], "--", file).decode("utf-8", errors="replace")
         out.append({"instance_id": r["instance_id"], "repo": r["repo"], "commit": r["base_commit"], "text": r["problem_statement"],
-                    "files": {path}, "functions": changed_functions(path, source, file_patches(patch)[path])})
+                    "files": {file}, "functions": changed_functions(file, source, file_patches(patch)[file])})
     return out
+
+
+def recent_function_gold() -> list[dict]:
+    return function_gold(RECENT)
 
 
 def check_recent(effort: str):
