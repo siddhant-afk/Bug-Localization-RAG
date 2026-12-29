@@ -84,6 +84,14 @@ function renderPick(pick) {
   return item;
 }
 
+const STEPS = {
+  search: "Searching the code",
+  investigate: "Reading 20 functions",
+  check_quotes: "Checking its quotes against the code",
+  ask_again: "Asking again, because a quoted line wasn't in the code",
+  search_again: "None of those fit, so searching again",
+};
+
 function renderPanel() {
   const { state, answer, error } = investigation;
   $("panel").hidden = state === "idle";
@@ -92,12 +100,14 @@ function renderPanel() {
   $("investigate").textContent = state === "loading" ? "Investigating…" : "Investigate";
   const picks = answer?.picks ?? [];
   const status = {
-    loading: "Reading the top 20 functions. This usually takes a few seconds.",
     error,
-    done: answer?.missing ? "None of the top 20 functions looks like the cause. " : picks.length ? "" : "It didn't pick any function.",
+    done: answer?.missing ? "None of the functions it read looks like the cause. " : picks.length ? "" : "It didn't pick any function.",
   }[state] ?? "";
   $("panel-status").replaceChildren(status, ...(answer?.missing ? ["Look for this instead: ", ...withCode(answer.missing)] : []));
   $("panel-status").classList.toggle("error", state === "error");
+  const steps = investigation.steps ?? [];
+  $("steps").replaceChildren(...steps.map(({ step, detail }, i) => el("li", { className: state === "loading" && i === steps.length - 1 ? "current" : "" },
+    STEPS[step] ?? step, ...(detail ? [": ", ...withCode(detail)] : []))));
   $("panel-note").hidden = picks.length === 0;
   $("picks").replaceChildren(...picks.map(renderPick));
   // Bring each quoted line into view inside its own snippet, without moving the page.
@@ -146,13 +156,29 @@ function render() {
   }
 }
 
-async function request(url, options) {
+async function send(url, options) {
   const response = await fetch(url, options);
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     throw new Error(typeof body.detail === "string" ? body.detail : "That didn't work. Check the server log.");
   }
-  return response.json();
+  return response;
+}
+
+const request = async (url, options) => (await send(url, options)).json();
+
+// Calls onEvent for each line of JSON as it arrives.
+async function readEvents(url, body, onEvent) {
+  const response = await send(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return;
+    const lines = (text + value).split("\n");
+    text = lines.pop();
+    lines.forEach((line) => onEvent(JSON.parse(line)));
+  }
 }
 
 $("form").addEventListener("submit", async (event) => {
@@ -199,12 +225,16 @@ $("reveal").addEventListener("click", async () => {
 
 $("investigate").addEventListener("click", async () => {
   if (investigation.state === "loading") return;
-  const mine = (investigation = { state: "loading" });
+  const mine = (investigation = { state: "loading", steps: [] });
   renderPanel();
   try {
-    mine.answer = await request("/api/investigate", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(searched),
+    await readEvents("/api/investigate", searched, (event) => {
+      if (event.error) throw new Error(event.error);
+      if (event.result) mine.answer = event.result;
+      else mine.steps.push(event);
+      if (investigation === mine) renderPanel();
     });
+    if (!mine.answer) throw new Error("The investigator stopped before it finished. Try again.");
     mine.state = "done";
   } catch (error) {
     mine.state = "error";

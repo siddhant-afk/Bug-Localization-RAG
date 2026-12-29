@@ -1,12 +1,14 @@
 """Local web demo: paste an issue, get the files most likely to need the fix."""
 import json
 import logging
+import queue
 import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StringConstraints
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -73,23 +75,35 @@ def search(body: Search) -> dict:
     return {"repo": index.repo, "commit": index.commit, "warning": warning, **index.search(body.text, vector)}
 
 
+def _explain(error: BaseException) -> str:
+    if isinstance(error, SpendingCap):
+        return "The project's OpenAI spending cap is reached, so nothing more was sent."
+    if isinstance(error, SystemExit):  # a missing key
+        return "Investigate needs an OpenAI key and a Voyage key in the .env file."
+    return "The investigator didn't answer. Try again, or check the server log."
+
+
 @app.post("/api/investigate")
-def investigate(body: Search) -> dict:
+def investigate(body: Search) -> StreamingResponse:
+    """One JSON object per line: each step as it starts, then a result or an error."""
     index = indexes.get(body.repo)
     if index is None:
         raise HTTPException(404, "That repository isn't indexed.")
-    try:
-        with investigating:
-            return index.investigate(LLM(attempts=2), body.text, embed_query(body.text))
-    except SpendingCap as error:
-        log.warning("%s", error)
-        raise HTTPException(503, "The project's OpenAI spending cap is reached, so nothing was sent.")
-    except SystemExit as error:  # a missing key
-        log.warning("%s", error)
-        raise HTTPException(503, "Investigate needs an OpenAI key and a Voyage key in the .env file.")
-    except Exception as error:
-        log.warning("Investigation failed: %s", error)
-        raise HTTPException(503, "The investigator didn't answer. Try again, or check the server log.")
+    events: queue.Queue[dict | None] = queue.Queue()
+
+    def work():  # in its own thread, so an answer that was paid for is cached even if the visitor leaves
+        try:
+            with investigating:
+                for event in index.investigate(LLM(attempts=2), body.text, embed_query):
+                    events.put(event)
+        except (Exception, SystemExit) as error:
+            log.warning("Investigation failed: %s", error)
+            events.put({"error": _explain(error)})
+        finally:
+            events.put(None)
+
+    threading.Thread(target=work, daemon=True).start()
+    return StreamingResponse((json.dumps(e) + "\n" for e in iter(events.get, None)), media_type="application/x-ndjson")
 
 
 @app.get("/api/examples/{example_id}/fix")

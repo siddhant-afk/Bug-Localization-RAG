@@ -1,6 +1,6 @@
 # Bug localization RAG
 
-Given a GitHub issue, find the files and functions most likely to need the fix. Embedding search picks 20 functions, then an LLM agent reads their code and explains its choice.
+Given a GitHub issue, find the files and functions most likely to need the fix. Embedding search picks 20 functions, then an LLM agent, built as a LangGraph workflow, reads their code and explains its choice.
 
 **On 159 fresh GitHub issues, scored once, the first function it names was changed by the real fix 86.2% of the time, against 47.2% for a tuned BM25 baseline and 63.5% for embedding search alone.** The issues were opened after the LLM's knowledge cutoff. Details are under [Final test](#final-test-fresh-issues-scored-once).
 
@@ -73,6 +73,22 @@ An LLM (`gpt-6-luna`, medium reasoning) reads the issue and the code of dense se
 - **Reading the code is what helps.** Given only the function names, the LLM did no better than search: +0.004 (-0.030 to +0.038).
 - **It isn't always right.** On dev it moved 30 fixes up to first place and 9 out of it. It can't recover the 16 issues where search left every changed function out of the top 20, and it rarely notices when that happens.
 
+### LangGraph workflow
+
+The demo runs the investigator as a [LangGraph](https://github.com/langchain-ai/langgraph) workflow with two steps that a single pass can't do:
+
+```mermaid
+graph LR
+  search --> investigate --> check[check quotes]
+  check -->|quote isn't in the code, once| ask[ask again] --> check
+  check -->|no function fits, once| again[search again] --> investigate
+  check --> finish
+```
+
+- **Same results where it matters:** with the two extra steps off, it gives the published rank on all 262 dev and recent issues checked. The final test above was measured on that single pass, before the extra steps existed.
+- **The extra steps were kept under a rule set beforehand:** neither function MRR nor Hit@5 could drop on dev. MRR went from 0.831 to 0.840 and Hit@5 from 88.0% to 89.0%.
+- **They rarely run:** 9 of 209 dev issues. Searching again moved two fixes that search had ranked 29th and 32nd to first, and left the other six unchanged. That's too few to call a reliable gain (MRR interval 0.000 to +0.023).
+
 ### Tried and dropped: rewriting the issue with an LLM
 
 An LLM (`gpt-6-luna`) rewrote each issue into search queries, which were blended with the original text. The rule, set beforehand, was to keep it only if function MRR reliably improved on dev. It didn't:
@@ -121,7 +137,7 @@ uv run bugloc demo            # then open http://localhost:8000
 - **Ranking** is the evaluated dense search, with BM25 one click away. A test checks that the demo's top 10 matches the final evaluation.
 - **Example issues** come from the recent set and include one miss, one where BM25 does better and one the investigator gets wrong. Each repository is pinned to a commit from before those fixes.
 - **Functions** are listed under each file, best match first. On dev, the first one under the top file was changed by the fix 68% of the time.
-- **Investigate** uses the evaluated prompt and settings, and a test checks that the LLM gets the same input. The line it quotes is highlighted, or marked as not found if it isn't in the code. Its reasons aren't checked. It needs an OpenAI key; on the nine examples it took about 2.5 seconds (median) and cost about $0.0013 each.
+- **Investigate** runs the LangGraph workflow and shows each step as it happens. It uses the evaluated prompt and settings, and a test checks that the LLM gets the same input. The line it quotes is highlighted, or marked as not found if it isn't in the code. Its reasons aren't checked. It needs an OpenAI key; on the nine examples it took about 2.5 seconds (median) and cost about $0.0013 each.
 - **Pasted issues** are sent to Voyage to be embedded, and to OpenAI only if you click Investigate. If Voyage can't be reached, only BM25 results are shown.
 
 ## Running the evaluation
@@ -138,6 +154,7 @@ uv run bugloc tune hybrid
 uv run bugloc functions      # function-level accuracy on dev
 uv run bugloc rewrite        # the dropped LLM experiment; needs OPENAI_API_KEY
 uv run bugloc investigate    # the investigator agent; needs OPENAI_API_KEY
+uv run bugloc graph          # the LangGraph workflow against published results; needs OPENAI_API_KEY
 uv run bugloc verify         # the dropped verify agent; needs OPENAI_API_KEY
 uv run bugloc freeze          # writes configs/frozen.yaml; commit it
 uv run bugloc collect-recent  # already built: benchmarks/recent.json

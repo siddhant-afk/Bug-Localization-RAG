@@ -76,11 +76,17 @@ class FakeLLM:
         return [self.answer for _ in texts]
 
 
+def events(response):
+    return [json.loads(line) for line in response.text.splitlines()]
+
+
 def test_investigate_returns_the_quoted_lines(client, monkeypatch):
     fake = FakeLLM([{"candidate": 2, "reason": "r", "quote": "return x"}, {"candidate": 1, "reason": "r", "quote": "invented"}])
     monkeypatch.setattr(demo, "LLM", lambda attempts: fake)
-    r = client.post("/api/investigate", json={"repo": "o/r", "text": "parse_date fails"}).json()
-    first, second = r["picks"]
+    monkeypatch.setattr(fake, "ask", lambda *args: fake.answer, raising=False)  # asked again about the invented quote
+    *steps, last = events(client.post("/api/investigate", json={"repo": "o/r", "text": "parse_date fails"}))
+    assert [s["step"] for s in steps] == ["search", "investigate", "check_quotes", "ask_again", "check_quotes"]
+    first, second = last["result"]["picks"]
     assert (first["path"], first["name"], first["search_rank"], first["start"], first["quote_lines"]) == ("a.py", "parse_date", 2, 1, [1, 1])
     assert second["name"] == "Clock.tick" and second["quote_lines"] is None
 
@@ -89,7 +95,11 @@ def test_investigate_returns_the_quoted_lines(client, monkeypatch):
 def test_investigate_failures_are_explained_without_details(client, monkeypatch, error, words):
     monkeypatch.setattr(demo, "LLM", lambda attempts: FakeLLM(error=error))
     r = client.post("/api/investigate", json={"repo": "o/r", "text": "a"})
-    assert r.status_code == 503 and words in r.json()["detail"] and "secret" not in r.text
+    assert words in events(r)[-1]["error"] and "secret" not in r.text
+
+
+def test_investigate_rejects_unknown_repositories(client):
+    assert client.post("/api/investigate", json={"repo": "../x", "text": "a"}).status_code == 404
 
 
 def test_a_property_shows_the_definition_holding_the_quote():
@@ -130,5 +140,5 @@ def test_demo_sends_the_llm_what_was_evaluated():
     issues = [i for i in recent_function_gold() if i["repo"] in REPOS and i["commit"] == indexes[i["repo"]].commit]
     assert len(issues) == len(REPOS)
     for issue in with_candidates(issues):
-        demo_input = indexes[issue["repo"]].candidates(issue["text"], VectorStore().queries([issue["text"]])[0])
-        assert prompt_input(demo_input) == prompt_input(issue)
+        order, code = indexes[issue["repo"]].ranked_functions(VectorStore().queries([issue["text"]])[0])
+        assert prompt_input({**issue, "order": order, "code": code}) == prompt_input(issue)

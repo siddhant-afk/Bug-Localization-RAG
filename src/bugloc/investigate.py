@@ -64,8 +64,8 @@ def prompt_input(issue: dict, with_code: bool = True) -> str:
     return "\n".join(parts)
 
 
-def function_candidates(chunks: list, scores: np.ndarray) -> tuple[list[tuple[str, str]], list[str]]:
-    """Every function in dense order, and the code of the top ones."""
+def function_candidates(chunks: list, scores: np.ndarray, leave_out: frozenset = frozenset()) -> tuple[list[tuple[str, str]], list[str]]:
+    """Every function in dense order except those left out, and the code of the top ones."""
     best: dict[tuple[str, str], float] = {}
     code = defaultdict(list)
     for c, s in zip(chunks, scores):
@@ -73,18 +73,18 @@ def function_candidates(chunks: list, scores: np.ndarray) -> tuple[list[tuple[st
             name = (c.path, c.qualified_name)
             best[name] = max(best.get(name, -np.inf), float(s))
             code[name].append(c.code)
-    order = sorted(best, key=lambda n: (-best[n], n))
+    order = sorted(best.keys() - leave_out, key=lambda n: (-best[n], n))
     return order, ["\n".join(code[n]) for n in order[:CANDIDATES]]
 
 
-def _rank_repo(repo: str, issues: list[dict]) -> list[dict]:
+def _rank_repo(repo: str, issues: list[dict], leave_out: frozenset = frozenset()) -> list[dict]:
     from .embed import VectorStore
     index, store = RepoIndex(repo), VectorStore()
     vectors = store.repo_matrix(index, [i["commit"] for i in issues])
     out = []
     for issue, query in zip(issues, store.queries([i["text"] for i in issues])):
         chunks = [c for e in index.snapshot(issue["commit"]) for c in index.files[e]]
-        order, code = function_candidates(chunks, vectors.rows([c.content_hash for c in chunks]) @ query)
+        order, code = function_candidates(chunks, vectors.rows([c.content_hash for c in chunks]) @ query, leave_out)
         paths = sorted({c.path for c in chunks})
         out.append({**issue, "order": order, "code": code, "all_files": paths})
     return out
@@ -147,19 +147,21 @@ def decide(baseline: list, variant: list) -> dict:
     return {"mrr": mrr, "hit@5_change": change, "keep": mrr["low"] > 0 and change >= -0.01 - 1e-9}
 
 
+def read_answer(issue: dict, answer: dict, with_code: bool = True) -> dict:
+    """The LLM's valid picks with the functions they stand for, and whether each quote is real."""
+    picks = [dict(p) for p in valid_picks(answer, min(CANDIDATES, len(issue["order"])))]
+    for p in picks:
+        p["path"], p["function"] = issue["order"][p["candidate"] - 1]
+        if with_code:
+            p["quote_found"] = quote_is_real(p["quote"], issue["code"][p["candidate"] - 1])
+    return {"picks": picks, "missing": answer.get("missing", "")}
+
+
 def investigate(llm: LLM, issues: list[dict], effort: str, with_code: bool = True) -> list[list[dict]]:
     """Valid picks for each issue, with quotes checked against the code."""
     answers = llm.ask_all(INSTRUCTIONS if with_code else NAMES_ONLY_INSTRUCTIONS,
                           [prompt_input(i, with_code) for i in issues], "investigation", _schema(with_code), effort)
-    out = []
-    for issue, answer in zip(issues, answers):
-        picks = [dict(p) for p in valid_picks(answer, min(CANDIDATES, len(issue["order"])))]
-        for p in picks:
-            p["path"], p["function"] = issue["order"][p["candidate"] - 1]
-            if with_code:
-                p["quote_found"] = quote_is_real(p["quote"], issue["code"][p["candidate"] - 1])
-        out.append({"picks": picks, "missing": answer.get("missing", "")})
-    return out
+    return [read_answer(issue, answer, with_code) for issue, answer in zip(issues, answers)]
 
 
 def _report(issues: list[dict], ranks: dict[str, list]) -> dict:

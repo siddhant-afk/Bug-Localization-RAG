@@ -43,9 +43,10 @@
     <p id="fix" hidden></p>
     <section id="panel" aria-labelledby="panel-title" hidden>
       <h2 id="panel-title">Investigator</h2>
+      <ol id="steps" aria-live="polite" aria-label="Steps so far"></ol>
       <p id="panel-status" role="status"></p>
       <ol id="picks"></ol>
-      <p class="note" id="panel-note" hidden>In testing, the first pick was a function the fix changed for 87% of 53 recent issues. The reasons aren't checked, so read the code before trusting them.</p>
+      <p class="note" id="panel-note" hidden>In the final test, the top function was one the fix changed for 86% of 159 unseen issues. That was measured without the steps that ask or search again. The reasons aren't checked, so read the code before trusting them.</p>
     </section>
     <ol id="results"></ol>
     <p class="note" id="caveat" hidden>How often is this right? With embeddings, the top five files included one the fix changed for 95% of 358 real issues. The first function under the top file was one it changed for 68% of 209 issues used during development.</p>

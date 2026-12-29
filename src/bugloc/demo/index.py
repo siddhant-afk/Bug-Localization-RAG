@@ -1,5 +1,6 @@
 """Small per-repo index for the demo, pinned to one commit and reusing stored embeddings."""
 import json
+from collections.abc import Callable, Iterator
 from dataclasses import astuple, dataclass
 
 import numpy as np
@@ -10,7 +11,8 @@ from ..data import DATA, ROOT
 from ..embed import Matrix, VectorStore
 from ..evaluate import Scorer, term_counters
 from ..functions import MAX_FILES, best_matches
-from ..investigate import function_candidates, investigate, quote_lines, recent_function_gold
+from ..graph import build as build_workflow
+from ..investigate import function_candidates, quote_lines, recent_function_gold
 from ..llm import LLM
 from ..snapshots import RepoIndex
 
@@ -27,7 +29,6 @@ EXAMPLES = [
     "scikit-learn__scikit-learn-34816", "scikit-learn__scikit-learn-34883", "scikit-learn__scikit-learn-35440",
     "pytest-dev__pytest-15704", "pytest-dev__pytest-15483", "pytest-dev__pytest-15410",
 ]
-INVESTIGATOR_EFFORT = "medium"  # the evaluated setting
 
 
 def _stem(repo: str):
@@ -106,17 +107,23 @@ class DemoIndex:
         return [{"kind": c.kind, "name": c.qualified_name, "start": c.start_line, "end": c.end_line, "code": c.code}
                 for c in best_matches([self.chunks[i] for i in rows], scores[rows])]
 
-    def candidates(self, text: str, query_vector: np.ndarray) -> dict:
-        """The same input the investigator was evaluated with."""
+    def ranked_functions(self, query_vector: np.ndarray, leave_out: frozenset = frozenset()) -> tuple[list, list[str]]:
+        """Functions in search order and the code of the top ones: the input the investigator was evaluated with."""
         scores = self.vectors.rows([c.content_hash for c in self.chunks]) @ query_vector
-        order, code = function_candidates(self.chunks, scores)
-        return {"repo": self.repo, "text": text, "order": order, "code": code}
+        return function_candidates(self.chunks, scores, leave_out)
 
-    def investigate(self, llm: LLM, text: str, query_vector: np.ndarray) -> dict:
-        [answer] = investigate(llm, [self.candidates(text, query_vector)], INVESTIGATOR_EFFORT)
-        return {"missing": answer["missing"].strip(), "picks": [
-            {"path": p["path"], "name": p["function"], "search_rank": p["candidate"], "reason": p["reason"],
-             "quote": p["quote"], **self._definition(p["path"], p["function"], p["quote"])} for p in answer["picks"]]}
+    def investigate(self, llm: LLM, text: str, embed: Callable[[str], np.ndarray]) -> Iterator[dict]:
+        """Yields each step of the workflow as it starts, then the result."""
+        workflow = build_workflow(lambda query, leave_out: self.ranked_functions(embed(query), leave_out), llm)
+        state = {}
+        for kind, value in workflow.stream({"repo": self.repo, "text": text}, stream_mode=["custom", "values"]):
+            if kind == "custom":
+                yield value
+            else:
+                state = value
+        yield {"result": {"missing": state["missing"], "picks": [
+            {"path": p["path"], "name": p["function"], "search_rank": p["search_rank"], "reason": p["reason"],
+             "quote": p["quote"], **self._definition(p["path"], p["function"], p["quote"])} for p in state["picks"]]}}
 
     def _definition(self, path: str, name: str, quote: str) -> dict:
         """Lines and code of a function. Of several with one name, such as a property's getter and setter,

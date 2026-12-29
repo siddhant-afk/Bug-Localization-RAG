@@ -1,0 +1,199 @@
+{
+ "model": "gpt-6-luna",
+ "effort": "medium",
+ "single_pass": {
+  "hit@1": 0.784688995215311,
+  "hit@5": 0.8803827751196173,
+  "hit@10": 0.8995215311004785,
+  "mrr": 0.8307718766844853,
+  "n": 209
+ },
+ "with_extra_steps": {
+  "hit@1": 0.7942583732057417,
+  "hit@5": 0.8899521531100478,
+  "hit@10": 0.9090909090909091,
+  "mrr": 0.8400267438681183,
+  "n": 209
+ },
+ "mrr_change": {
+  "diff": 0.009254867183633065,
+  "low": 0.0,
+  "high": 0.023144901831380963
+ },
+ "keep": true,
+ "issues_with_extra_steps": [
+  {
+   "instance_id": "marshmallow-code__marshmallow-2123",
+   "steps": [
+    "search",
+    "investigate",
+    "check_quotes",
+    "ask_again",
+    "check_quotes"
+   ],
+   "rank_before": 1,
+   "rank_after": 1,
+   "asked_for": "",
+   "picks": [
+    [
+     "src/marshmallow/validate.py",
+     "URL.RegexMemoizer._regex_generator",
+     true
+    ],
+    [
+     "src/marshmallow/validate.py",
+     "URL.__call__",
+     true
+    ],
+    [
+     "src/marshmallow/validate.py",
+     "URL.__init__",
+     true
+    ],
+    [
+     "src/marshmallow/fields.py",
+     "Url.__init__",
+     true
+    ]
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1616",
+   "steps": [
+    "search",
+    "investigate",
+    "check_quotes",
+    "search_again",
+    "investigate",
+    "check_quotes"
+   ],
+   "rank_before": 2,
+   "rank_after": 2,
+   "asked_for": "Search `pvlib/iam.py` for where IAM models are defined and add a new `fresnel_ar` function implementing Fresnel reflection across the air\u2013AR-coating and AR-coating\u2013glass interfaces.",
+   "picks": []
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1741",
+   "steps": [
+    "search",
+    "investigate",
+    "check_quotes",
+    "search_again",
+    "investigate",
+    "check_quotes"
+   ],
+   "rank_before": 2,
+   "rank_after": 2,
+   "asked_for": "Search for the `Uninferable` class and its singleton assignment in `astroid/util.py`; the typing issue is caused by how that sentinel is declared, which is not shown in these candidates.",
+   "picks": []
+  },
+  {
+   "instance_id": "pylint-dev__astroid-2309",
+   "steps": [
+    "search",
+    "investigate",
+    "check_quotes",
+    "search_again",
+    "investigate",
+    "check_quotes"
+   ],
+   "rank_before": 49,
+   "rank_after": 49,
+   "asked_for": "Search for the code that substitutes TypeVar parameters from a specialized generic base into inherited dataclass field annotations; none of the candidates implements that substitution.",
+   "picks": [
+    [
+     "astroid/brain/brain_dataclasses.py",
+     "_infer_instance_from_annotation",
+     true
+    ]
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-4853",
+   "steps": [
+    "search",
+    "investigate",
+    "check_quotes",
+    "search_again",
+    "investigate",
+    "check_quotes"
+   ],
+   "rank_before": 32,
+   "rank_after": 1,
+   "asked_for": "Search for the shared `translate` helper used by parametric-object constructors; its direction-to-rotation logic likely mishandles the exact `[0, 1, 0]` vector.",
+   "picks": [
+    [
+     "pyvista/core/utilities/geometric_objects.py",
+     "translate",
+     true
+    ]
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-897",
+   "steps": [
+    "search",
+    "investigate",
+    "check_quotes",
+    "search_again",
+    "investigate",
+    "check_quotes"
+   ],
+   "rank_before": 1,
+   "rank_after": 1,
+   "asked_for": "Search for the PersonName3 class definition and add boolean/length behavior so an empty PersonName3 evaluates as false.",
+   "picks": []
+  },
+  {
+   "instance_id": "pydicom__pydicom-965",
+   "steps": [
+    "search",
+    "investigate",
+    "check_quotes",
+    "search_again",
+    "investigate",
+    "check_quotes"
+   ],
+   "rank_before": 29,
+   "rank_after": 1,
+   "asked_for": "Search for `empty_value_for_VR`; its handling of VR `SQ` should return an empty sequence (`[]`) rather than `None`.",
+   "picks": [
+    [
+     "pydicom/dataelem.py",
+     "empty_value_for_VR",
+     true
+    ]
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-958",
+   "steps": [
+    "search",
+    "investigate",
+    "check_quotes",
+    "search_again",
+    "investigate",
+    "check_quotes"
+   ],
+   "rank_before": 1,
+   "rank_after": 1,
+   "asked_for": "Search for the `python_encoding` mapping and ISO 2022 encoder registration in `charset.py`; `ISO 2022 IR 159` needs to map to an encoder that supports JIS X 0212, with the corresponding escape-sequence handling.",
+   "picks": []
+  },
+  {
+   "instance_id": "pydicom__pydicom-901",
+   "steps": [
+    "search",
+    "investigate",
+    "check_quotes",
+    "search_again",
+    "investigate",
+    "check_quotes"
+   ],
+   "rank_before": 1,
+   "rank_after": 1,
+   "asked_for": "Search `pydicom/config.py` for module-level logger initialization that creates and attaches a handler, sets its formatter, or changes the logger level; that setup is not shown in the candidates.",
+   "picks": []
+  }
+ ]
+}
