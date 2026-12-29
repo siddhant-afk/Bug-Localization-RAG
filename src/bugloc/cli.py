@@ -193,6 +193,8 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("tune", help="search settings on dev").add_argument("system", choices=SYSTEMS)
     sub.add_parser("functions", help="measure function-level accuracy on dev")
+    sub.add_parser("rewrite", help="test the rewrite agent on dev").add_argument(
+        "--limit", type=int, help="only print rewrites for this many issues")
     for name, text in (("tokens", "count tokens left to embed; sends nothing"), ("embed", "embed what is missing")):
         sub.add_parser(name, help=text).add_argument("split", choices=["dev", *HELD_OUT])
     sub.add_parser("freeze", help="write configs/frozen.yaml from the dev choices")
@@ -205,6 +207,9 @@ def main():
         tune(args.system)
     elif args.command == "functions":
         score_functions()
+    elif args.command == "rewrite":
+        from .rewrite import experiment
+        experiment(args.limit)
     elif args.command in ("tokens", "embed"):
         from . import embed
         embed.prepare(args.split, send=args.command == "embed")

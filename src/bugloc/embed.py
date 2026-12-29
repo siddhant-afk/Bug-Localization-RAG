@@ -84,15 +84,16 @@ def _repo_texts(repo: str, commits: list[str]) -> tuple[str, dict[str, str], int
     return repo, texts, total
 
 
-def _api_key() -> str:
-    value = os.environ.get("VOYAGE_API_KEY", "")
+def env_key(name: str) -> str:
+    """A key from the environment or .env."""
+    value = os.environ.get(name, "")
     env = ROOT / ".env"
     if not value and env.exists():
         for line in env.read_text().splitlines():
-            if line.startswith("VOYAGE_API_KEY="):
+            if line.startswith(f"{name}="):
                 value = line.split("=", 1)[1].strip().strip("\"'")
     if not value:
-        raise SystemExit("No Voyage key: put VOYAGE_API_KEY=... in .env")
+        raise SystemExit(f"No key found: put {name}=... in .env")
     return value
 
 
@@ -115,19 +116,27 @@ def _request(client: httpx.Client, kind: str, texts: list[str], attempts: int = 
     raise RuntimeError(f"Voyage kept failing after {attempts} attempts; try again to resume from the cache.")
 
 
-def embed_query(text: str) -> np.ndarray:
-    """One query vector, from the cache when this text has been embedded before."""
+def embed_texts(kind: str, texts: list[str], attempts: int = 8) -> np.ndarray:
+    """Vectors for a few texts, sending only those that aren't stored yet."""
     store = VectorStore()
     try:
-        if text_hash(text) not in store.have("query"):
-            if store.tokens_used() + len(text) > TOKEN_BUDGET:  # a token is at least one character
-                raise RuntimeError("The Voyage token budget is used up.")
-            with httpx.Client(headers={"Authorization": f"Bearer {_api_key()}"}, timeout=20) as client:
-                vectors, tokens = _request(client, "query", [text], attempts=2)
-            store.add("query", [text_hash(text)], vectors, tokens)
-        return store.queries([text])[0]
+        have = store.have(kind)
+        missing = list({text_hash(t): t for t in texts if text_hash(t) not in have}.items())
+        # A token is at least one byte, so this can't underestimate.
+        if store.tokens_used() + sum(len(t.encode()) for _, t in missing) > TOKEN_BUDGET:
+            raise RuntimeError("The Voyage token budget is used up.")
+        if missing:
+            with httpx.Client(headers={"Authorization": f"Bearer {env_key('VOYAGE_API_KEY')}"}, timeout=60) as client:
+                for batch in batches([(h, t, len(t.encode())) for h, t in missing]):
+                    vectors, tokens = _request(client, kind, [t for _, t, _ in batch], attempts)
+                    store.add(kind, [h for h, _, _ in batch], vectors, tokens)
+        return store.get(kind, [text_hash(t) for t in texts])
     finally:
         store.db.close()
+
+
+def embed_query(text: str) -> np.ndarray:
+    return embed_texts("query", [text], attempts=2)[0]
 
 
 def batches(items: list[tuple[str, str, int]]):
@@ -183,7 +192,7 @@ def prepare(split: str, send: bool):
         raise SystemExit("That would go over the token budget, so nothing was sent.")
 
     start, done = time.time(), 0
-    headers = {"Authorization": f"Bearer {_api_key()}"}
+    headers = {"Authorization": f"Bearer {env_key('VOYAGE_API_KEY')}"}
     with httpx.Client(headers=headers, timeout=120) as client, ThreadPoolExecutor(CONCURRENCY) as pool:
         queue, running = iter(work), {}
         while True:

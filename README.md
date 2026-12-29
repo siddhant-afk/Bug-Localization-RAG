@@ -36,6 +36,19 @@ Ranking individual functions instead of files, on the 209 dev issues whose fix c
 
 Dense beats BM25 by 21.1 points on Hit@5 (95% interval: 15.3 to 26.8). These are development results, not held-out ones: BM25 and fusion settings were picked on the same issues. Dense's top 10 contains 49% of all changed functions, since many fixes change several.
 
+### Tried and dropped: rewriting the issue with an LLM
+
+An LLM (`gpt-6-luna`) rewrote each issue into search queries, which were blended with the original text. The rule, set beforehand, was to keep it only if function MRR reliably improved on dev. It didn't:
+
+| Version | Hit@1 | Hit@5 | MRR | MRR change (95% interval) |
+| --- | --- | --- | --- | --- |
+| Dense, no rewriting | 68.4% | 84.2% | 0.759 | |
+| Symptom + queries | 67.5% | 87.1% | 0.765 | +0.006 (-0.016 to +0.028) |
+| Code sketch | 68.9% | 85.6% | 0.757 | -0.001 (-0.034 to +0.031) |
+| Both | 67.9% | 85.6% | 0.766 | +0.007 (-0.014 to +0.029) |
+
+It helped a little when issues didn't name the function, and hurt when they did. Asked to name the fix from memory, with no search, the LLM got a changed function right for 42% of issues, so LLM gains on these older issues need checking on newer ones. Details are in [rewrite-v1.json](results/dev/rewrite-v1.json).
+
 ### Limits
 
 - The recent set is small, so it can't rule out some effect from training exposure.
@@ -72,6 +85,7 @@ uv run bugloc embed dev
 uv run bugloc tune dense
 uv run bugloc tune hybrid
 uv run bugloc functions      # function-level accuracy on dev
+uv run bugloc rewrite        # the dropped LLM experiment; needs OPENAI_API_KEY
 uv run bugloc freeze          # writes configs/frozen.yaml; commit it
 uv run bugloc collect-recent  # already built: benchmarks/recent.json
 uv run bugloc embed test

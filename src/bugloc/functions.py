@@ -113,6 +113,11 @@ def dev_function_gold() -> list[dict]:
     return out
 
 
+def names_a_function(issue: dict) -> bool:
+    """Whether the issue text contains the name of a function its fix changed."""
+    return any(name.split(".")[-1] in issue["text"] for _, name in issue["functions"])
+
+
 def _demo_view(chunks: list, scores: np.ndarray) -> list[list[tuple[str, str]]]:
     """(path, qualified name) of what the demo shows, per file."""
     rows = defaultdict(list)
@@ -134,7 +139,7 @@ def _run_repo(repo: str, issues: list[dict], configs: list[dict]) -> list[dict]:
     from .embed import VectorStore
     index, store = RepoIndex(repo), VectorStore()
     vectors = store.repo_matrix(index, [i["commit"] for i in issues])
-    queries = store.queries([i["text"] for i in issues])
+    queries = [i["query"] if "query" in i else store.queries([i["text"]])[0] for i in issues]
     counters = term_counters(index.files)
     records = []
     for issue, query in zip(issues, queries):
