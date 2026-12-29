@@ -5,7 +5,7 @@ from dataclasses import astuple, dataclass
 import numpy as np
 import yaml
 
-from ..chunking import Chunk
+from ..chunking import FUNCTION_KINDS, Chunk
 from ..data import DATA, ROOT
 from ..embed import Matrix, VectorStore
 from ..evaluate import Scorer, term_counters
@@ -38,6 +38,16 @@ def build():
         _stem(repo).with_suffix(".json").write_text(
             json.dumps({"repo": repo, "commit": commit, "date": date, "chunks": [astuple(c) for c in chunks]}))
         print(f"{repo:<28}{commit[:9]} {date}{len(chunks):>8,} chunks")
+
+
+def best_matches(chunks: list[Chunk], scores: np.ndarray) -> list[Chunk]:
+    """The chunks to show for one file: its best functions, then class or top-level code if there's room."""
+    order = sorted(range(len(chunks)), key=lambda i: (chunks[i].kind not in FUNCTION_KINDS, -scores[i], i))
+    matches: dict[str, Chunk] = {}
+    for i in order:
+        if len(matches) < MAX_MATCHES:
+            matches.setdefault(chunks[i].qualified_name, chunks[i])
+    return list(matches.values())
 
 
 @dataclass
@@ -82,12 +92,6 @@ class DemoIndex:
         return out
 
     def _matches(self, path: str, scores: np.ndarray) -> list[dict]:
-        found = sorted((-scores[i], i) for i, c in enumerate(self.chunks) if c.path == path)
-        matches, seen = [], set()
-        for _, i in found:
-            c = self.chunks[i]
-            if c.qualified_name not in seen and len(matches) < MAX_MATCHES:
-                seen.add(c.qualified_name)
-                matches.append({"kind": c.kind, "name": c.qualified_name, "start": c.start_line, "end": c.end_line,
-                                "code": c.code})
-        return matches
+        rows = [i for i, c in enumerate(self.chunks) if c.path == path]
+        return [{"kind": c.kind, "name": c.qualified_name, "start": c.start_line, "end": c.end_line, "code": c.code}
+                for c in best_matches([self.chunks[i] for i in rows], scores[rows])]

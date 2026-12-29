@@ -24,6 +24,18 @@ The embedding model was trained on data mined from pull requests, so it may have
 - **The gain over BM25 holds on recent issues.** It is 25.9 points on Hit@1, against 21.0 on test. On Hit@5 it is smaller, at 10.3 points (3.4 to 19.0), where BM25 leaves only 13.8 points to gain.
 - **Embeddings do the work, not fusion.** Dense retrieval alone matches hybrid on Hit@5, and hybrid is 4.7 points worse on Hit@1 on test (1.7 to 8.0 worse).
 
+### Functions (dev only)
+
+Ranking individual functions instead of files, on the 209 dev issues whose fix changed an existing function. A hit needs any one changed function.
+
+| System | Hit@1 | Hit@5 | Hit@10 | MRR |
+| --- | --- | --- | --- | --- |
+| BM25 | 45.5% | 63.2% | 71.3% | 0.542 |
+| Dense only | **68.4%** | 84.2% | **88.0%** | **0.759** |
+| Hybrid | 65.1% | **85.6%** | 87.6% | 0.741 |
+
+Dense beats BM25 by 21.1 points on Hit@5 (95% interval: 15.3 to 26.8). These are development results, not held-out ones: BM25 and fusion settings were picked on the same issues. Dense's top 10 contains 49% of all changed functions, since many fixes change several.
+
 ### Limits
 
 - The recent set is small, so it can't rule out some effect from training exposure.
@@ -45,7 +57,7 @@ uv run bugloc demo            # then open http://localhost:8000
 
 - **Ranking** is the evaluated dense search, with BM25 one click away. A test checks that the demo's top 10 matches the final evaluation.
 - **Example issues** come from the recent set and include one miss and one where BM25 does better. Each repository is pinned to a commit from before those fixes.
-- **Functions** are the best-matching chunks in each file. Only file ranking has been evaluated.
+- **Functions** are listed under each file, best match first. On dev, the first one under the top file was changed by the fix 68% of the time.
 - **Pasted issues** are sent to Voyage to be embedded. If Voyage can't be reached, only BM25 results are shown.
 
 ## Running the evaluation
@@ -59,6 +71,7 @@ uv run bugloc tokens dev      # count tokens; sends nothing
 uv run bugloc embed dev
 uv run bugloc tune dense
 uv run bugloc tune hybrid
+uv run bugloc functions      # function-level accuracy on dev
 uv run bugloc freeze          # writes configs/frozen.yaml; commit it
 uv run bugloc collect-recent  # already built: benchmarks/recent.json
 uv run bugloc embed test

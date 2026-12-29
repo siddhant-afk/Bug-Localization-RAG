@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from bugloc.chunking import chunk_source
 from bugloc.data import RECENT, ROOT
 from bugloc.demo import app as demo
-from bugloc.demo.index import INDEX_DIR, REPOS, DemoIndex
+from bugloc.demo.index import INDEX_DIR, REPOS, DemoIndex, best_matches
 from bugloc.embed import Matrix
 
 
@@ -32,6 +32,12 @@ def test_search_ranks_files_and_cites_lines(client):
     assert r["dense"][0]["ranks"] == {"dense": 1, "bm25": None}
     match = r["bm25"][0]["matches"][0]
     assert (match["name"], match["start"], match["end"]) == ("parse_date", 1, 2)
+
+
+def test_functions_are_listed_before_class_and_module_code():
+    chunks = chunk_source("m.py", "import os\n\nclass A:\n    def low(self): pass\n    def high(self): pass\n")
+    scores = np.array([{"A.low": 0.1, "A.high": 0.5, "A": 0.9, "<module>": 0.8}[c.qualified_name] for c in chunks])
+    assert [c.qualified_name for c in best_matches(chunks, scores)] == ["A.high", "A.low", "A"]
 
 
 def test_falls_back_to_keywords_without_leaking_the_error(client, monkeypatch):

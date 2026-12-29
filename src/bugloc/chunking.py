@@ -7,6 +7,7 @@ from tree_sitter import Language, Parser
 
 CHUNKER_VERSION = 1
 MAX_CHARS = 3500  # roughly 1,024 tokens of code
+FUNCTION_KINDS = ("function", "method")
 
 _parser = Parser(Language(tree_sitter_python.language()))
 

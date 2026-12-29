@@ -98,6 +98,56 @@ def tune(system: str):
             "issues": [{k: v for k, v in results[best][i].items() if k != "config"} for i in everyone]})
 
 
+def score_functions():
+    """Function-level accuracy on dev. BM25 and fusion settings are re-picked for functions, by MRR."""
+    from .functions import dev_function_gold, run as run_functions
+    every = dev_function_gold()
+    issues = [i for i in every if i["functions"]]
+    options = yaml.safe_load((CONFIGS / "dev_grid.yaml").read_text())
+    ids = [i["instance_id"] for i in issues]
+
+    def ranks(records):
+        return [records[i]["rank"] for i in ids]
+
+    def pick(results):
+        return max(results, key=lambda k: summarize(ranks(results[k]))["mrr"])
+
+    bm25 = [{"system": "bm25", "unit": "chunk", "k1": k1, "b": b} for k1 in options["bm25"]["k1"] for b in options["bm25"]["b"]]
+    results = {"bm25": run_functions(issues, bm25), "dense": run_functions(issues, [{"system": "dense"}])}
+    chosen = json.loads(pick(results["bm25"]))
+    results["hybrid"] = run_functions(issues, [{"system": "hybrid", "bm25": chosen, **c} for c in _expand(options["hybrid"])])
+    best = {s: pick(r) for s, r in results.items()}
+    final = {s: results[s][best[s]] for s in SYSTEMS}
+
+    subsets = {"all": ids, "one function changed": [i["instance_id"] for i in issues if len(i["functions"]) == 1]}
+    subsets.update({r: [i["instance_id"] for i in issues if i["repo"] == r] for r in sorted({i["repo"] for i in issues})})
+    summary = {name: {s: summarize([final[s][i]["rank"] for i in chosen_ids]) for s in SYSTEMS} for name, chosen_ids in subsets.items()}
+    total = sum(len(i["functions"]) for i in issues)
+    pairs = (("dense", "bm25"), ("hybrid", "bm25"), ("hybrid", "dense"))
+    demo = {}
+    for name in final["dense"][ids[0]]["demo"]:
+        values = [v for i in ids if (v := final["dense"][i]["demo"][name]) is not None]
+        demo[name] = {"share": sum(values) / len(values), "n": len(values)}
+    report = {
+        "issues_without_a_gold_function": sorted(i["instance_id"] for i in every if not i["functions"]),
+        "configs": {s: json.loads(best[s]) for s in SYSTEMS}, "summary": summary,
+        "share_of_gold_functions_in_top_10": {s: sum(final[s][i]["found_in_top_10"] for i in ids) / total for s in SYSTEMS},
+        "differences": {f"{a}_minus_{b}": {m: paired_bootstrap(ranks(final[a]), ranks(final[b]), m) for m in METRICS} for a, b in pairs},
+        "demo": demo,
+        "issues": {s: [{k: v for k, v in final[s][i].items() if k not in ("config", "demo")} for i in ids] for s in SYSTEMS},
+    }
+    _write(RESULTS / "dev" / "functions.json", report)
+    print(f"{len(issues)} of {len(every)} dev issues have a gold function; {total} functions in all\n")
+    print(f"{'':<28}{'n':>5}" + "".join(f"{m:>9}" for m in METRICS))
+    for name, by_system in summary.items():
+        for s in SYSTEMS:
+            _row(f"{name[:20]} {s}", by_system[s])
+    for name in ("configs", "share_of_gold_functions_in_top_10", "demo"):
+        print(f"\n{name}: {json.dumps(report[name])}")
+    for pair, d in report["differences"].items():
+        print(pair, {m: [round(100 * v[x], 1) for x in ("diff", "low", "high")] for m, v in d.items()})
+
+
 def freeze():
     chosen = json.loads((RESULTS / "dev" / "chosen.json").read_text())
     missing = {"bm25", "dense", "hybrid"} - set(chosen)
@@ -142,6 +192,7 @@ def main():
     parser = argparse.ArgumentParser(prog="bugloc")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("tune", help="search settings on dev").add_argument("system", choices=SYSTEMS)
+    sub.add_parser("functions", help="measure function-level accuracy on dev")
     for name, text in (("tokens", "count tokens left to embed; sends nothing"), ("embed", "embed what is missing")):
         sub.add_parser(name, help=text).add_argument("split", choices=["dev", *HELD_OUT])
     sub.add_parser("freeze", help="write configs/frozen.yaml from the dev choices")
@@ -152,6 +203,8 @@ def main():
     args = parser.parse_args()
     if args.command == "tune":
         tune(args.system)
+    elif args.command == "functions":
+        score_functions()
     elif args.command in ("tokens", "embed"):
         from . import embed
         embed.prepare(args.split, send=args.command == "embed")
