@@ -211,6 +211,7 @@ def main():
     sub.add_parser("check-fresh", help="check that the final test's code reproduces the published recent results")
     sub.add_parser("evaluate-fresh", help="run the final test, once")
     sub.add_parser("demo-index", help="build the demo's index from stored embeddings; sends nothing")
+    sub.add_parser("demo-seed", help="store the example answers for the public site")
     sub.add_parser("demo", help="serve the demo on this machine").add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     if args.command == "tune":
@@ -252,6 +253,11 @@ def main():
     elif args.command == "demo-index":
         from .demo.index import build
         build()
+    elif args.command == "demo-seed":
+        from .data import RECENT
+        from .demo import index, public
+        recent = {r["instance_id"]: r for r in json.loads(RECENT.read_text())}
+        public.build_seed({r: index.DemoIndex.load(r) for r in index.REPOS}, {i: recent[i] for i in index.EXAMPLES})
     elif args.command == "demo":
         from .demo.app import serve
         serve(args.port)

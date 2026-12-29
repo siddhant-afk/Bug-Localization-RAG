@@ -85,6 +85,7 @@ function renderPick(pick) {
 }
 
 const STEPS = {
+  wait: "Waiting for another investigation to finish",
   search: "Searching the code",
   investigate: "Reading 20 functions",
   check_quotes: "Checking its quotes against the code",
@@ -254,6 +255,7 @@ request("/api/repos").then((data) => {
   // A textarea turns CRLF into LF, so do the same here to recognise unedited examples.
   repos.forEach((r) => r.examples.forEach((e) => { e.text = e.text.replaceAll("\r\n", "\n"); }));
   $("text").maxLength = data.max_chars;
+  $("limits").hidden = !data.public;
   $("repo").replaceChildren(...repos.map((r) => el("option", { value: r.repo, textContent: r.repo })));
   chooseRepo();
 }).catch(() => setStatus("Can't load the repositories. Is the demo server running?", true));

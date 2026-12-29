@@ -24,7 +24,7 @@ def client(monkeypatch):
     index = DemoIndex("o/r", "c" * 40, "2026-01-01", files, Matrix({c.content_hash: i for i, c in enumerate(chunks)}, values))
     monkeypatch.setattr(demo, "indexes", {"o/r": index})
     monkeypatch.setattr(demo, "examples", {"e": {"repo": "o/r", "gold": ["a.py"], "functions": [["a.py", "parse_date"]], "fix_commit": "f", "url": "u", "problem_statement": "t"}})
-    monkeypatch.setattr(demo, "embed_query", lambda text: np.array([1.0, 0.0], dtype=np.float32))
+    monkeypatch.setattr(demo, "embed_query", lambda text, before_send=None: np.array([1.0, 0.0], dtype=np.float32))
     return TestClient(demo.app)  # not entered, so the real indexes aren't loaded
 
 
@@ -44,7 +44,7 @@ def test_functions_are_listed_before_class_and_module_code():
 
 
 def test_falls_back_to_keywords_without_leaking_the_error(client, monkeypatch):
-    def fail(text):
+    def fail(text, before_send=None):
         raise RuntimeError("secret detail")
     monkeypatch.setattr(demo, "embed_query", fail)
     r = client.post("/api/search", json={"repo": "o/r", "text": "parse_date"})
@@ -82,7 +82,7 @@ def events(response):
 
 def test_investigate_returns_the_quoted_lines(client, monkeypatch):
     fake = FakeLLM([{"candidate": 2, "reason": "r", "quote": "return x"}, {"candidate": 1, "reason": "r", "quote": "invented"}])
-    monkeypatch.setattr(demo, "LLM", lambda attempts: fake)
+    monkeypatch.setattr(demo, "LLM", lambda **options: fake)
     monkeypatch.setattr(fake, "ask", lambda *args: fake.answer, raising=False)  # asked again about the invented quote
     *steps, last = events(client.post("/api/investigate", json={"repo": "o/r", "text": "parse_date fails"}))
     assert [s["step"] for s in steps] == ["search", "investigate", "check_quotes", "ask_again", "check_quotes"]
@@ -93,7 +93,7 @@ def test_investigate_returns_the_quoted_lines(client, monkeypatch):
 
 @pytest.mark.parametrize("error,words", [(SpendingCap("x"), "spending cap"), (SystemExit("x"), "key"), (RuntimeError("secret"), "didn't answer")])
 def test_investigate_failures_are_explained_without_details(client, monkeypatch, error, words):
-    monkeypatch.setattr(demo, "LLM", lambda attempts: FakeLLM(error=error))
+    monkeypatch.setattr(demo, "LLM", lambda **options: FakeLLM(error=error))
     r = client.post("/api/investigate", json={"repo": "o/r", "text": "a"})
     assert words in events(r)[-1]["error"] and "secret" not in r.text
 

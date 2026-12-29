@@ -2,6 +2,8 @@
 
 Given a GitHub issue, find the files and functions most likely to need the fix. Embedding search picks 20 functions, then an LLM agent, built as a LangGraph workflow, reads their code and explains its choice.
 
+**[Try the live demo](https://bug-locator.fly.dev/)**
+
 **On 159 fresh GitHub issues, scored once, the first function it names was changed by the real fix 86.2% of the time, against 47.2% for a tuned BM25 baseline and 63.5% for embedding search alone.** The issues were opened after the LLM's knowledge cutoff. Details are under [Final test](#final-test-fresh-issues-scored-once).
 
 ## Results
@@ -127,7 +129,7 @@ Without a verifier, 80.1% of first picks are right. Many wrong picks are hard to
 
 ![The demo's investigator picking the scikit-learn function that was really fixed, which search had ranked second, with the faulty line highlighted](assets/demo.jpg)
 
-Paste an issue about Django, scikit-learn or pytest to see the ten most likely files, their best-matching functions, and links to the exact lines on GitHub. Then click **Investigate** to have the investigator agent read the top 20 functions and explain its picks. It runs on your machine only.
+Paste an issue about Django, scikit-learn or pytest to see the ten most likely files, their best-matching functions, and links to the exact lines on GitHub. Then click **Investigate** to have the investigator agent read the top 20 functions and explain its picks. To run it on your machine:
 
 ```bash
 uv run bugloc demo-index      # needs the embeddings from `bugloc embed recent`; sends nothing
@@ -139,6 +141,22 @@ uv run bugloc demo            # then open http://localhost:8000
 - **Functions** are listed under each file, best match first. On dev, the first one under the top file was changed by the fix 68% of the time.
 - **Investigate** runs the LangGraph workflow and shows each step as it happens. It uses the evaluated prompt and settings, and a test checks that the LLM gets the same input. The line it quotes is highlighted, or marked as not found if it isn't in the code. Its reasons aren't checked. It needs an OpenAI key; on the nine examples it took about 2.5 seconds (median) and cost about $0.0013 each.
 - **Pasted issues** are sent to Voyage to be embedded, and to OpenAI only if you click Investigate. If Voyage can't be reached, only BM25 results are shown.
+
+### Public site
+
+The same demo runs at [bug-locator.fly.dev](https://bug-locator.fly.dev/), hosted on Fly.io, with limits that keep it cheap to leave open:
+
+- **Spending:** $0.10 a day and $1 a month of OpenAI credit for the whole site, checked before each call. The example issues use stored answers, so they cost nothing.
+- **Per visitor:** 5 new investigations and 30 new searches an hour. Past the search limit, keyword results still work.
+- **Privacy:** pasted issue text isn't logged or saved by the site. The LLM's answers are stored so that repeats are free, and they can describe the issue.
+- **One investigation runs at a time.** Others see that they're waiting, for up to 45 seconds.
+
+```bash
+uv run bugloc demo-seed       # store the example answers; needs both keys
+fly deploy --ha=false         # after `fly apps create` and `fly secrets import`; set your app name in fly.toml
+```
+
+The index isn't in the repository, so deploys are run by hand from a machine that has it. GitHub Actions runs the tests on every push.
 
 ## Running the evaluation
 

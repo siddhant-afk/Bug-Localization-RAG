@@ -1,5 +1,6 @@
 """Load SWE-bench issues and the files their merged fixes changed."""
 import json
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -9,6 +10,7 @@ from huggingface_hub import hf_hub_download
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
+STATE = Path(os.environ.get("BUGLOC_STATE", DATA))  # caches and spending records
 RECENT = ROOT / "benchmarks" / "recent.json"
 FRESH = ROOT / "benchmarks" / "fresh.json"
 COLLECTED = {"recent": RECENT, "fresh": FRESH}

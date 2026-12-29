@@ -11,14 +11,15 @@ import numpy as np
 from huggingface_hub import hf_hub_download
 from tokenizers import Tokenizer
 
-from .data import DATA, ROOT, load_issues
+from .data import DATA, ROOT, STATE, load_issues
 from .snapshots import RepoIndex, ensure_clone
 
 MODEL, DIM = "voyage-code-4", 1024
 TOKENIZER = ("MongoDB/voyage-code-4", "ac780b405e54ff8b3aff681270e0e03840fed2f3")
 URL = "https://api.voyageai.com/v1/embeddings"
 MAX_BATCH_TOKENS, MAX_BATCH_TEXTS, CONCURRENCY = 80_000, 500, 4
-TOKEN_BUDGET = 190_000_000  # stay inside the 200M free tokens
+# Of the 200M free tokens, 140M are for this machine and 50M for the public site.
+TOKEN_BUDGET = int(os.environ.get("BUGLOC_VOYAGE_TOKENS", 140_000_000))
 
 
 def text_hash(text: str) -> str:
@@ -35,7 +36,7 @@ class Matrix:
 
 class VectorStore:
     def __init__(self, path=None):
-        path = path or DATA / "vectors" / f"{MODEL}-{DIM}.sqlite"
+        path = path or STATE / "vectors" / f"{MODEL}-{DIM}.sqlite"
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path, timeout=60)
         self.db.execute("CREATE TABLE IF NOT EXISTS vectors (kind TEXT, hash TEXT, vector BLOB, PRIMARY KEY (kind, hash))")
@@ -116,8 +117,8 @@ def _request(client: httpx.Client, kind: str, texts: list[str], attempts: int = 
     raise RuntimeError(f"Voyage kept failing after {attempts} attempts; try again to resume from the cache.")
 
 
-def embed_texts(kind: str, texts: list[str], attempts: int = 8) -> np.ndarray:
-    """Vectors for a few texts, sending only those that aren't stored yet."""
+def embed_texts(kind: str, texts: list[str], attempts: int = 8, before_send=None) -> np.ndarray:
+    """Vectors for a few texts, sending only those that aren't stored yet. `before_send` may raise to stop that."""
     store = VectorStore()
     try:
         have = store.have(kind)
@@ -126,6 +127,8 @@ def embed_texts(kind: str, texts: list[str], attempts: int = 8) -> np.ndarray:
         if store.tokens_used() + sum(len(t.encode()) for _, t in missing) > TOKEN_BUDGET:
             raise RuntimeError("The Voyage token budget is used up.")
         if missing:
+            if before_send:
+                before_send()
             with httpx.Client(headers={"Authorization": f"Bearer {env_key('VOYAGE_API_KEY')}"}, timeout=60) as client:
                 for batch in batches([(h, t, len(t.encode())) for h, t in missing]):
                     vectors, tokens = _request(client, kind, [t for _, t, _ in batch], attempts)
@@ -135,8 +138,8 @@ def embed_texts(kind: str, texts: list[str], attempts: int = 8) -> np.ndarray:
         store.db.close()
 
 
-def embed_query(text: str) -> np.ndarray:
-    return embed_texts("query", [text], attempts=2)[0]
+def embed_query(text: str, before_send=None) -> np.ndarray:
+    return embed_texts("query", [text], attempts=2, before_send=before_send)[0]
 
 
 def batches(items: list[tuple[str, str, int]]):

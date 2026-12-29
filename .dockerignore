@@ -1,0 +1,9 @@
+# Only what the site needs. Keys (.env) and local data stay out.
+*
+!pyproject.toml
+!uv.lock
+!src
+!configs
+!benchmarks/recent.json
+!data/demo
+**/__pycache__
