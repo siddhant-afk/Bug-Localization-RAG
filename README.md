@@ -39,3 +39,7 @@ Source is split into function, method, class and module chunks with tree-sitter.
 BM25 is a small NumPy implementation of the Lucene formula, tested against `bm25s`.
 Embeddings are Voyage `voyage-code-4` (1,024 dimensions), cached by content hash so each unique chunk is embedded once, and searched exactly.
 Hybrid combines the two file rankings with weighted reciprocal rank fusion.
+
+## Which commit was scored
+
+The files in `results/test` and `results/recent` record commit `f821fcf`. The history was later rewritten to remove private notes and an email address, so that commit is now `b167542`. The code, settings and data are identical.

@@ -1,0 +1,3314 @@
+{
+ "bm25": [
+  {
+   "instance_id": "astropy__astropy-20257",
+   "rank": 1,
+   "gold": [
+    "astropy/table/column.py"
+   ],
+   "top": [
+    "astropy/table/column.py",
+    "astropy/io/misc/ecsv.py",
+    "astropy/table/table.py",
+    "astropy/io/ascii/ecsv.py",
+    "astropy/table/pprint.py",
+    "astropy/io/fits/convenience.py",
+    "astropy/convolution/convolve.py",
+    "astropy/table/operations.py",
+    "astropy/utils/masked/core.py",
+    "astropy/utils/masked/function_helpers.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-20455",
+   "rank": 1,
+   "gold": [
+    "astropy/uncertainty/core.py"
+   ],
+   "top": [
+    "astropy/uncertainty/core.py",
+    "astropy/uncertainty/function_helpers.py",
+    "astropy/uncertainty/distributions.py",
+    "astropy/stats/funcs.py",
+    "astropy/stats/biweight.py",
+    "astropy/units/quantity.py",
+    "astropy/timeseries/periodograms/lombscargle/core.py",
+    "astropy/utils/masked/core.py",
+    "astropy/timeseries/periodograms/lombscargle/_statistics.py",
+    "astropy/table/column.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-20525",
+   "rank": 15,
+   "gold": [
+    "astropy/io/fits/file.py"
+   ],
+   "top": [
+    "astropy/io/fits/hdu/hdulist.py",
+    "astropy/io/fits/convenience.py",
+    "astropy/io/fits/hdu/base.py",
+    "astropy/io/fits/diff.py",
+    "astropy/nddata/ccddata.py",
+    "astropy/io/fits/header.py",
+    "astropy/wcs/wcs.py",
+    "astropy/io/fits/hdu/nonstandard.py",
+    "astropy/io/fits/hdu/image.py",
+    "astropy/io/fits/hdu/streaming.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-20664",
+   "rank": 1,
+   "gold": [
+    "astropy/modeling/fitting.py"
+   ],
+   "top": [
+    "astropy/modeling/fitting.py",
+    "astropy/modeling/functional_models.py",
+    "astropy/modeling/core.py",
+    "astropy/modeling/parameters.py",
+    "astropy/modeling/optimizers.py",
+    "astropy/stats/info_theory.py",
+    "astropy/modeling/spline.py",
+    "astropy/modeling/powerlaws.py",
+    "astropy/modeling/_fitting_parallel.py",
+    "astropy/modeling/polynomial.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-20767",
+   "rank": 2,
+   "gold": [
+    "astropy/units/quantity_helper/scipy_special.py"
+   ],
+   "top": [
+    "astropy/units/quantity_helper/converters.py",
+    "astropy/units/quantity_helper/scipy_special.py",
+    "astropy/units/quantity_helper/helpers.py",
+    "astropy/units/function/core.py",
+    "astropy/units/quantity.py",
+    "astropy/units/quantity_helper/erfa.py",
+    "astropy/units/function/logarithmic.py",
+    "astropy/uncertainty/core.py",
+    "astropy/coordinates/angles/core.py",
+    "astropy/modeling/math_functions.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-21046",
+   "rank": 1,
+   "gold": [
+    "astropy/utils/masked/core.py"
+   ],
+   "top": [
+    "astropy/utils/masked/core.py",
+    "astropy/table/column.py",
+    "astropy/utils/masked/function_helpers.py",
+    "astropy/io/misc/ecsv.py",
+    "astropy/table/_dataframes.py",
+    "astropy/table/table.py",
+    "astropy/stats/sigma_clipping.py",
+    "astropy/units/quantity.py",
+    "astropy/table/operations.py",
+    "astropy/time/core.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-21066",
+   "rank": 2,
+   "gold": [
+    "astropy/io/ascii/html.py"
+   ],
+   "top": [
+    "astropy/cosmology/_src/io/builtin/html.py",
+    "astropy/io/ascii/html.py",
+    "astropy/io/votable/validator/html.py",
+    "astropy/io/ascii/ui.py",
+    "astropy/io/ascii/latex.py",
+    "astropy/io/votable/tree.py",
+    "astropy/io/ascii/ipac.py",
+    "astropy/io/ascii/docs.py",
+    "astropy/table/jsviewer.py",
+    "astropy/io/votable/exceptions.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-21170",
+   "rank": 1,
+   "gold": [
+    "astropy/io/ascii/mrt.py"
+   ],
+   "top": [
+    "astropy/io/ascii/mrt.py",
+    "astropy/cosmology/_src/io/builtin/mrt.py",
+    "astropy/table/table.py",
+    "astropy/coordinates/sky_coordinate.py",
+    "astropy/units/format/generic_parsetab.py",
+    "astropy/coordinates/attributes.py",
+    "astropy/coordinates/erfa_astrom.py",
+    "astropy/coordinates/baseframe.py",
+    "astropy/time/formats.py",
+    "astropy/utils/system_info.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37317",
+   "rank": 1,
+   "gold": [
+    "django/core/management/commands/createcachetable.py"
+   ],
+   "top": [
+    "django/core/management/commands/createcachetable.py",
+    "django/core/management/commands/inspectdb.py",
+    "django/core/management/base.py",
+    "django/contrib/gis/management/commands/inspectdb.py",
+    "django/core/management/commands/squashmigrations.py",
+    "django/core/management/commands/sqlmigrate.py",
+    "django/core/management/__init__.py",
+    "django/core/management/commands/dbshell.py",
+    "django/db/backends/mysql/introspection.py",
+    "django/core/management/commands/optimizemigration.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37377",
+   "rank": 1,
+   "gold": [
+    "django/db/models/fields/json.py"
+   ],
+   "top": [
+    "django/db/models/fields/json.py",
+    "django/db/models/expressions.py",
+    "django/db/models/functions/json.py",
+    "django/db/models/functions/comparison.py",
+    "django/forms/fields.py",
+    "django/db/backends/sqlite3/introspection.py",
+    "django/db/backends/mysql/introspection.py",
+    "django/db/backends/sqlite3/operations.py",
+    "django/core/serializers/xml_serializer.py",
+    "django/forms/utils.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37419",
+   "rank": 1,
+   "gold": [
+    "django/middleware/csp.py"
+   ],
+   "top": [
+    "django/middleware/csp.py",
+    "django/utils/csp.py",
+    "django/core/checks/security/base.py",
+    "django/views/decorators/csp.py",
+    "django/template/context_processors.py",
+    "django/views/debug.py",
+    "django/test/client.py",
+    "django/test/utils.py",
+    "django/test/testcases.py",
+    "django/http/response.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37436",
+   "rank": 1,
+   "gold": [
+    "django/db/models/query_utils.py"
+   ],
+   "top": [
+    "django/db/models/query_utils.py",
+    "django/db/models/fetch_modes.py",
+    "django/contrib/contenttypes/fields.py",
+    "django/db/models/fields/related_descriptors.py",
+    "django/db/models/base.py",
+    "django/db/models/query.py",
+    "django/db/models/deletion.py",
+    "django/db/models/fields/related.py",
+    "django/forms/models.py",
+    "django/db/models/fields/files.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37438",
+   "rank": 7,
+   "gold": [
+    "django/db/models/sql/query.py"
+   ],
+   "top": [
+    "django/views/generic/detail.py",
+    "django/contrib/admindocs/views.py",
+    "django/views/generic/dates.py",
+    "django/db/models/query.py",
+    "django/views/generic/edit.py",
+    "django/db/models/base.py",
+    "django/db/models/sql/query.py",
+    "django/contrib/admin/filters.py",
+    "django/db/models/sql/subqueries.py",
+    "django/db/models/query_utils.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37506",
+   "rank": 1,
+   "gold": [
+    "django/db/backends/oracle/base.py"
+   ],
+   "top": [
+    "django/db/backends/oracle/base.py",
+    "django/db/backends/oracle/introspection.py",
+    "django/db/backends/oracle/operations.py",
+    "django/db/models/sql/compiler.py",
+    "django/db/backends/base/features.py",
+    "django/db/backends/oracle/features.py",
+    "django/db/backends/mysql/introspection.py",
+    "django/db/backends/oracle/creation.py",
+    "django/db/backends/base/introspection.py",
+    "django/db/backends/sqlite3/introspection.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37531",
+   "rank": 2,
+   "gold": [
+    "django/forms/models.py"
+   ],
+   "top": [
+    "django/db/models/query.py",
+    "django/forms/models.py",
+    "django/contrib/admin/options.py",
+    "django/contrib/contenttypes/forms.py",
+    "django/forms/formsets.py",
+    "django/db/models/sql/query.py",
+    "django/shortcuts.py",
+    "django/db/models/fields/related_descriptors.py",
+    "django/test/testcases.py",
+    "django/contrib/contenttypes/fields.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37574",
+   "rank": 1,
+   "gold": [
+    "django/conf/__init__.py"
+   ],
+   "top": [
+    "django/conf/__init__.py",
+    "django/core/management/__init__.py",
+    "django/core/management/base.py",
+    "django/core/management/commands/startproject.py",
+    "django/core/management/commands/shell.py",
+    "django/db/migrations/loader.py",
+    "django/core/management/commands/diffsettings.py",
+    "django/core/management/commands/makemessages.py",
+    "django/contrib/sessions/management/commands/clearsessions.py",
+    "django/template/backends/django.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32222",
+   "rank": 3,
+   "gold": [
+    "lib/matplotlib/widgets.py"
+   ],
+   "top": [
+    "lib/matplotlib/backends/backend_qt.py",
+    "lib/matplotlib/backends/_backend_tk.py",
+    "lib/matplotlib/widgets.py",
+    "doc/conf.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/testing/__init__.py",
+    "lib/matplotlib/__init__.py",
+    "lib/matplotlib/backend_bases.py",
+    "galleries/examples/widgets/annotated_cursor.py",
+    "galleries/users_explain/text/pgf.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32240",
+   "rank": 3,
+   "gold": [
+    "lib/matplotlib/image.py"
+   ],
+   "top": [
+    "galleries/examples/images_contours_and_fields/image_antialiasing.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/image.py",
+    "lib/matplotlib/cbook.py",
+    "galleries/examples/images_contours_and_fields/image_demo.py",
+    "lib/matplotlib/pyplot.py",
+    "lib/matplotlib/font_manager.py",
+    "lib/matplotlib/colors.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/colorizer.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32413",
+   "rank": 5,
+   "gold": [
+    "lib/matplotlib/text.py"
+   ],
+   "top": [
+    "galleries/users_explain/text/pgf.py",
+    "lib/matplotlib/backends/backend_pgf.py",
+    "galleries/users_explain/text/usetex.py",
+    "lib/matplotlib/texmanager.py",
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/textpath.py",
+    "lib/matplotlib/backends/backend_ps.py",
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/backends/backend_agg.py",
+    "lib/matplotlib/widgets.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32611",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/artist.py"
+   ],
+   "top": [
+    "lib/matplotlib/artist.py",
+    "lib/matplotlib/_api/__init__.py",
+    "lib/matplotlib/cbook.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/widgets.py",
+    "lib/matplotlib/axes/_axes.py",
+    "galleries/tutorials/artists.py",
+    "lib/matplotlib/legend.py",
+    "lib/matplotlib/rcsetup.py",
+    "lib/mpl_toolkits/axisartist/axis_artist.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32656",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/table.py"
+   ],
+   "top": [
+    "lib/matplotlib/table.py",
+    "lib/matplotlib/pyplot.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/patches.py",
+    "galleries/users_explain/axes/autoscale.py",
+    "galleries/examples/text_labels_and_annotations/font_table.py",
+    "lib/matplotlib/artist.py",
+    "lib/matplotlib/contour.py",
+    "lib/matplotlib/tri/_triangulation.py",
+    "lib/matplotlib/axes/_base.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32707",
+   "rank": 4,
+   "gold": [
+    "lib/matplotlib/image.py"
+   ],
+   "top": [
+    "galleries/users_explain/axes/tight_layout_guide.py",
+    "lib/matplotlib/artist.py",
+    "galleries/users_explain/axes/constrainedlayout_guide.py",
+    "lib/matplotlib/image.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/animation.py",
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/_tight_layout.py",
+    "lib/matplotlib/_tight_bbox.py",
+    "lib/matplotlib/colors.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32807",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/axes/_axes.py"
+   ],
+   "top": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/pyplot.py",
+    "lib/mpl_toolkits/axes_grid1/anchored_artists.py",
+    "lib/matplotlib/container.py",
+    "lib/mpl_toolkits/axisartist/axis_artist.py",
+    "galleries/examples/lines_bars_and_markers/horizontal_barchart_distribution.py",
+    "galleries/examples/lines_bars_and_markers/hat_graph.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/widgets.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32837",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/axes/_axes.py"
+   ],
+   "top": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/pyplot.py",
+    "lib/matplotlib/tri/_triinterpolate.py",
+    "lib/matplotlib/cbook.py",
+    "lib/matplotlib/rcsetup.py",
+    "galleries/examples/images_contours_and_fields/image_transparency_blend.py",
+    "lib/matplotlib/image.py",
+    "lib/matplotlib/testing/__init__.py",
+    "galleries/users_explain/quick_start.py",
+    "galleries/users_explain/artists/transforms_tutorial.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11560",
+   "rank": 9,
+   "gold": [
+    "xarray/computation/weighted.py"
+   ],
+   "top": [
+    "xarray/core/common.py",
+    "xarray/core/dataset.py",
+    "xarray/core/dataarray.py",
+    "xarray/core/_aggregations.py",
+    "xarray/structure/alignment.py",
+    "xarray/structure/merge.py",
+    "xarray/computation/computation.py",
+    "asv_bench/benchmarks/dataset_io.py",
+    "xarray/computation/weighted.py",
+    "xarray/structure/combine.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11672",
+   "rank": 3,
+   "gold": [
+    "xarray/core/datatree.py"
+   ],
+   "top": [
+    "xarray/core/dataarray.py",
+    "xarray/backends/writers.py",
+    "xarray/core/datatree.py",
+    "xarray/backends/api.py",
+    "xarray/util/print_versions.py",
+    "xarray/backends/netCDF4_.py",
+    "xarray/backends/h5netcdf_.py",
+    "xarray/core/dataset.py",
+    "asv_bench/benchmarks/dataset_io.py",
+    "xarray/backends/scipy_.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11702",
+   "rank": 3,
+   "gold": [
+    "xarray/core/dataset.py"
+   ],
+   "top": [
+    "xarray/core/dataarray.py",
+    "xarray/util/print_versions.py",
+    "xarray/core/dataset.py",
+    "doc/conf.py",
+    "xarray/testing/assertions.py",
+    "xarray/core/formatting.py",
+    "xarray/plot/utils.py",
+    "xarray/core/utils.py",
+    "xarray/core/groupby.py",
+    "xarray/backends/netCDF4_.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11799",
+   "rank": 16,
+   "gold": [
+    "xarray/core/utils.py"
+   ],
+   "top": [
+    "xarray/backends/api.py",
+    "xarray/backends/zarr.py",
+    "xarray/backends/netCDF4_.py",
+    "xarray/backends/scipy_.py",
+    "xarray/backends/h5netcdf_.py",
+    "xarray/backends/common.py",
+    "asv_bench/benchmarks/dataset_io.py",
+    "xarray/backends/writers.py",
+    "xarray/tutorial.py",
+    "xarray/backends/plugins.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11867",
+   "rank": 1,
+   "gold": [
+    "xarray/computation/weighted.py"
+   ],
+   "top": [
+    "xarray/computation/weighted.py",
+    "xarray/computation/computation.py",
+    "xarray/core/dataarray.py",
+    "xarray/core/dataset.py",
+    "xarray/core/_aggregations.py",
+    "xarray/computation/rolling_exp.py",
+    "xarray/namedarray/_aggregations.py",
+    "xarray/computation/rolling.py",
+    "xarray/core/variable.py",
+    "xarray/core/common.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11946",
+   "rank": 16,
+   "gold": [
+    "xarray/core/missing.py"
+   ],
+   "top": [
+    "xarray/coding/times.py",
+    "xarray/core/dataset.py",
+    "xarray/core/dataarray.py",
+    "xarray/core/_aggregations.py",
+    "xarray/core/duck_array_ops.py",
+    "xarray/coding/cftimeindex.py",
+    "xarray/coding/cftime_offsets.py",
+    "xarray/backends/api.py",
+    "xarray/coding/calendar_ops.py",
+    "xarray/util/print_versions.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11964",
+   "rank": 16,
+   "gold": [
+    "xarray/core/duck_array_ops.py"
+   ],
+   "top": [
+    "xarray/core/_aggregations.py",
+    "xarray/coding/times.py",
+    "xarray/util/print_versions.py",
+    "xarray/core/dataarray.py",
+    "xarray/coding/cftimeindex.py",
+    "xarray/core/dataset.py",
+    "xarray/computation/computation.py",
+    "xarray/coding/cftime_offsets.py",
+    "xarray/core/variable.py",
+    "xarray/backends/api.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11981",
+   "rank": 1,
+   "gold": [
+    "xarray/core/indexing.py"
+   ],
+   "top": [
+    "xarray/core/indexing.py",
+    "xarray/indexes/range_index.py",
+    "xarray/core/variable.py",
+    "xarray/core/dataset.py",
+    "xarray/core/indexes.py",
+    "xarray/backends/common.py",
+    "xarray/core/dataarray.py",
+    "xarray/util/print_versions.py",
+    "xarray/core/nputils.py",
+    "asv_bench/benchmarks/indexing.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__pylint-11656",
+   "rank": 3,
+   "gold": [
+    "pylint/constants.py"
+   ],
+   "top": [
+    "pylint/testutils/_primer/comparator.py",
+    "pylint/utils/file_state.py",
+    "pylint/constants.py",
+    "pylint/checkers/deprecated.py",
+    "pylint/checkers/imports.py",
+    "pylint/lint/pylinter.py",
+    "doc/data/messages/u/useless-suppression/bad.py",
+    "doc/exts/pylint_messages.py",
+    "examples/deprecation_checker.py",
+    "pylint/lint/message_state_handler.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__pylint-11937",
+   "rank": 1,
+   "gold": [
+    "pylint/checkers/stdlib.py"
+   ],
+   "top": [
+    "pylint/checkers/stdlib.py",
+    "doc/data/messages/r/redundant-unittest-assert/bad.py",
+    "doc/data/messages/r/redundant-unittest-assert/good.py",
+    "pylint/testutils/unittest_linter.py",
+    "pylint/testutils/checker_test_case.py",
+    "pylint/checkers/utils.py",
+    "pylint/reporters/junit_reporter.py",
+    "pylint/checkers/deprecated.py",
+    "examples/deprecation_checker.py",
+    "doc/exts/pylint_messages.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__pylint-12240",
+   "rank": 1,
+   "gold": [
+    "pylint/checkers/symilar.py"
+   ],
+   "top": [
+    "pylint/checkers/symilar.py",
+    "pylint/checkers/refactoring/refactoring_checker.py",
+    "pylint/checkers/base/basic_checker.py",
+    "pylint/checkers/utils.py",
+    "pylint/checkers/typecheck.py",
+    "pylint/testutils/_primer/comparator.py",
+    "pylint/config/config_initialization.py",
+    "pylint/checkers/base/comparison_checker.py",
+    "pylint/checkers/nested_min_max.py",
+    "pylint/lint/base_options.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15254",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/tmpdir.py"
+   ],
+   "top": [
+    "src/_pytest/tmpdir.py",
+    "src/_pytest/legacypath.py",
+    "testing/python/fixtures.py",
+    "src/_pytest/pathlib.py",
+    "src/_pytest/pytester.py",
+    "src/_pytest/_py/path.py",
+    "src/_pytest/assertion/rewrite.py",
+    "src/_pytest/main.py",
+    "scripts/diff-assert-rewrite.py",
+    "src/_pytest/cacheprovider.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15341",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/pathlib.py"
+   ],
+   "top": [
+    "src/_pytest/pathlib.py",
+    "src/_pytest/tmpdir.py",
+    "src/_pytest/_py/path.py",
+    "src/_pytest/cacheprovider.py",
+    "src/_pytest/assertion/rewrite.py",
+    "src/_pytest/config/__init__.py",
+    "src/_pytest/python.py",
+    "src/_pytest/main.py",
+    "src/_pytest/pytester.py",
+    "src/_pytest/hookspec.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15410",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/_io/terminalwriter.py"
+   ],
+   "top": [
+    "src/_pytest/_io/terminalwriter.py",
+    "doc/en/conf.py",
+    "src/_pytest/logging.py",
+    "src/_pytest/terminal.py",
+    "src/_pytest/_code/code.py",
+    "src/_pytest/config/__init__.py",
+    "testing/python/approx.py",
+    "src/_pytest/deprecated.py",
+    "testing/python/collect.py",
+    "src/_pytest/python.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15471",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/pytester.py"
+   ],
+   "top": [
+    "src/_pytest/pytester.py",
+    "src/_pytest/config/__init__.py",
+    "scripts/diff-assert-rewrite.py",
+    "src/_pytest/_py/path.py",
+    "src/_pytest/legacypath.py",
+    "src/_pytest/compat.py",
+    "src/_pytest/monkeypatch.py",
+    "scripts/release.py",
+    "testing/python/fixtures.py",
+    "src/_pytest/_io/terminalwriter.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15483",
+   "rank": 8,
+   "gold": [
+    "src/_pytest/runner.py"
+   ],
+   "top": [
+    "src/_pytest/raises.py",
+    "testing/python/raises_group.py",
+    "testing/python/raises.py",
+    "src/_pytest/_code/code.py",
+    "testing/python/collect.py",
+    "testing/python/fixtures.py",
+    "src/_pytest/unittest.py",
+    "src/_pytest/runner.py",
+    "testing/python/metafunc.py",
+    "src/_pytest/fixtures.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15487",
+   "rank": 2,
+   "gold": [
+    "src/_pytest/main.py"
+   ],
+   "top": [
+    "src/_pytest/pathlib.py",
+    "src/_pytest/main.py",
+    "src/_pytest/tmpdir.py",
+    "src/_pytest/_py/path.py",
+    "src/_pytest/config/__init__.py",
+    "src/_pytest/cacheprovider.py",
+    "src/_pytest/fixtures.py",
+    "src/_pytest/hookspec.py",
+    "src/_pytest/assertion/rewrite.py",
+    "src/_pytest/pytester.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15583",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/outcomes.py"
+   ],
+   "top": [
+    "src/_pytest/outcomes.py",
+    "src/_pytest/skipping.py",
+    "src/_pytest/unittest.py",
+    "src/_pytest/fixtures.py",
+    "src/_pytest/mark/structures.py",
+    "src/_pytest/raises.py",
+    "src/_pytest/python.py",
+    "doc/en/example/xfail_demo.py",
+    "testing/python/metafunc.py",
+    "testing/python/fixtures.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15704",
+   "rank": 8,
+   "gold": [
+    "src/_pytest/_code/source.py"
+   ],
+   "top": [
+    "testing/python/raises_group.py",
+    "src/_pytest/raises.py",
+    "testing/python/raises.py",
+    "testing/python/collect.py",
+    "src/_pytest/config/__init__.py",
+    "src/_pytest/approx.py",
+    "src/_pytest/unittest.py",
+    "src/_pytest/_code/source.py",
+    "src/_pytest/pytester.py",
+    "src/_pytest/pathlib.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-34816",
+   "rank": 5,
+   "gold": [
+    "sklearn/callback/_scoring_monitor.py"
+   ],
+   "top": [
+    "build_tools/update_environments_and_lock_files.py",
+    "sklearn/utils/_testing.py",
+    "sklearn/model_selection/_search.py",
+    "sklearn/utils/parallel.py",
+    "sklearn/callback/_scoring_monitor.py",
+    "sklearn/datasets/_twenty_newsgroups.py",
+    "examples/callbacks/plot_scoring_monitor.py",
+    "sklearn/datasets/_species_distributions.py",
+    "sklearn/datasets/_openml.py",
+    "sklearn/externals/array_api_extra/_lib/_utils/_helpers.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-34822",
+   "rank": 1,
+   "gold": [
+    "sklearn/preprocessing/_encoders.py"
+   ],
+   "top": [
+    "sklearn/preprocessing/_encoders.py",
+    "examples/ensemble/plot_gradient_boosting_categorical.py",
+    "sklearn/preprocessing/_target_encoder.py",
+    "examples/preprocessing/plot_target_encoder.py",
+    "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+    "sklearn/tree/_classes.py",
+    "examples/applications/plot_cyclical_feature_engineering.py",
+    "examples/compose/plot_column_transformer_mixed_types.py",
+    "sklearn/utils/estimator_checks.py",
+    "examples/release_highlights/plot_release_highlights_1_1_0.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-34883",
+   "rank": 1,
+   "gold": [
+    "sklearn/utils/class_weight.py"
+   ],
+   "top": [
+    "sklearn/utils/class_weight.py",
+    "sklearn/ensemble/_forest.py",
+    "sklearn/linear_model/_logistic.py",
+    "sklearn/svm/_base.py",
+    "sklearn/linear_model/_stochastic_gradient.py",
+    "sklearn/linear_model/_passive_aggressive.py",
+    "sklearn/tree/_classes.py",
+    "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+    "sklearn/linear_model/_ridge.py",
+    "sklearn/svm/_classes.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-35115",
+   "rank": 1,
+   "gold": [
+    "sklearn/neural_network/_multilayer_perceptron.py"
+   ],
+   "top": [
+    "sklearn/neural_network/_multilayer_perceptron.py",
+    "examples/inspection/plot_partial_dependence.py",
+    "sklearn/utils/_test_common/instance_generator.py",
+    "build_tools/update_environments_and_lock_files.py",
+    "sklearn/multioutput.py",
+    "sklearn/linear_model/_glm/glm.py",
+    "sklearn/neural_network/_rbm.py",
+    "sklearn/linear_model/_passive_aggressive.py",
+    "sklearn/utils/estimator_checks.py",
+    "sklearn/multiclass.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-35341",
+   "rank": 1,
+   "gold": [
+    "sklearn/frozen/_frozen.py"
+   ],
+   "top": [
+    "sklearn/frozen/_frozen.py",
+    "sklearn/calibration.py",
+    "examples/frozen/plot_frozen_examples.py",
+    "sklearn/utils/_testing.py",
+    "sklearn/utils/estimator_checks.py",
+    "examples/calibration/plot_calibration_multiclass.py",
+    "examples/release_highlights/plot_release_highlights_1_6_0.py",
+    "sklearn/pipeline.py",
+    "examples/model_selection/plot_cost_sensitive_learning.py",
+    "sklearn/base.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-35440",
+   "rank": 2,
+   "gold": [
+    "sklearn/utils/validation.py"
+   ],
+   "top": [
+    "build_tools/update_environments_and_lock_files.py",
+    "sklearn/utils/validation.py",
+    "sklearn/datasets/_base.py",
+    "doc/conf.py",
+    "examples/release_highlights/plot_release_highlights_1_6_0.py",
+    "sklearn/utils/_show_versions.py",
+    "maint_tools/bump-dependencies-versions.py",
+    "sklearn/datasets/_arff_parser.py",
+    "sklearn/utils/estimator_checks.py",
+    "sklearn/_config.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-35483",
+   "rank": 2,
+   "gold": [
+    "sklearn/linear_model/_glm/_newton_solver.py"
+   ],
+   "top": [
+    "sklearn/linear_model/_glm/glm.py",
+    "sklearn/linear_model/_glm/_newton_solver.py",
+    "sklearn/utils/optimize.py",
+    "sklearn/linear_model/_logistic.py",
+    "sklearn/utils/_test_common/instance_generator.py",
+    "examples/linear_model/plot_poisson_regression_non_normal_loss.py",
+    "examples/linear_model/plot_tweedie_regression_insurance_claims.py",
+    "sklearn/linear_model/_ridge.py",
+    "sklearn/linear_model/_huber.py",
+    "sklearn/linear_model/_least_angle.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-30268",
+   "rank": 1,
+   "gold": [
+    "sympy/tensor/array/expressions/array_expressions.py"
+   ],
+   "top": [
+    "sympy/tensor/array/expressions/array_expressions.py",
+    "sympy/tensor/array/expressions/from_array_to_matrix.py",
+    "sympy/tensor/array/expressions/__init__.py",
+    "sympy/tensor/array/expressions/arrayexpr_derivatives.py",
+    "sympy/tensor/array/arrayop.py",
+    "sympy/printing/pycode.py",
+    "sympy/matrices/expressions/hadamard.py",
+    "sympy/tensor/array/expressions/from_indexed_to_array.py",
+    "sympy/matrices/expressions/matexpr.py",
+    "sympy/tensor/array/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-30473",
+   "rank": 1,
+   "gold": [
+    "sympy/assumptions/refine.py"
+   ],
+   "top": [
+    "sympy/assumptions/refine.py",
+    "sympy/assumptions/handlers/sets.py",
+    "sympy/assumptions/handlers/order.py",
+    "sympy/assumptions/handlers/ntheory.py",
+    "sympy/core/power.py",
+    "sympy/assumptions/handlers/matrices.py",
+    "sympy/assumptions/sathandlers.py",
+    "sympy/functions/elementary/exponential.py",
+    "sympy/functions/elementary/complexes.py",
+    "sympy/assumptions/handlers/calculus.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-30770",
+   "rank": 1,
+   "gold": [
+    "sympy/discrete/convolutions.py"
+   ],
+   "top": [
+    "sympy/discrete/convolutions.py",
+    "sympy/codegen/fnodes.py",
+    "sympy/series/formal.py",
+    "isympy.py",
+    "sympy/testing/runtests.py",
+    "sympy/testing/runtests_pytest.py",
+    "sympy/solvers/diophantine/diophantine.py",
+    "sympy/discrete/__init__.py",
+    "sympy/utilities/iterables.py",
+    "sympy/polys/domains/pythonintegerring.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-30980",
+   "rank": 1,
+   "gold": [
+    "sympy/stats/stochastic_process_types.py"
+   ],
+   "top": [
+    "sympy/stats/stochastic_process_types.py",
+    "sympy/stats/__init__.py",
+    "sympy/stats/rv.py",
+    "sympy/stats/matrix_distributions.py",
+    "sympy/stats/joint_rv_types.py",
+    "sympy/matrices/expressions/_shape.py",
+    "sympy/stats/compound_rv.py",
+    "sympy/physics/control/lti.py",
+    "sympy/stats/crv_types.py",
+    "sympy/stats/crv.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-31155",
+   "rank": 1,
+   "gold": [
+    "sympy/physics/optics/waves.py"
+   ],
+   "top": [
+    "sympy/physics/optics/waves.py",
+    "sympy/physics/optics/polarization.py",
+    "sympy/physics/optics/medium.py",
+    "sympy/physics/optics/gaussopt.py",
+    "sympy/physics/vector/functions.py",
+    "sympy/physics/quantum/gate.py",
+    "sympy/physics/optics/utils.py",
+    "sympy/physics/control/lti.py",
+    "sympy/polys/series/ring.py",
+    "sympy/integrals/manualintegrate.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-31177",
+   "rank": 1,
+   "gold": [
+    "sympy/ntheory/modular.py"
+   ],
+   "top": [
+    "sympy/ntheory/modular.py",
+    "sympy/polys/galoistools.py",
+    "sympy/ntheory/residue_ntheory.py",
+    "sympy/crypto/crypto.py",
+    "sympy/ntheory/primetest.py",
+    "sympy/polys/modulargcd.py",
+    "sympy/polys/domains/finitefield.py",
+    "sympy/solvers/solveset.py",
+    "sympy/polys/euclidtools.py",
+    "sympy/ntheory/factor_.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-31657",
+   "rank": 1,
+   "gold": [
+    "sympy/geometry/polygon.py"
+   ],
+   "top": [
+    "sympy/geometry/polygon.py",
+    "sympy/geometry/entity.py",
+    "sympy/geometry/ellipse.py",
+    "sympy/geometry/util.py",
+    "sympy/integrals/intpoly.py",
+    "sympy/geometry/line.py",
+    "sympy/polys/rootisolation.py",
+    "sympy/categories/diagram_drawing.py",
+    "sympy/geometry/plane.py",
+    "sympy/combinatorics/polyhedron.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-31900",
+   "rank": 1,
+   "gold": [
+    "sympy/polys/domains/polynomialring.py"
+   ],
+   "top": [
+    "sympy/polys/domains/polynomialring.py",
+    "sympy/polys/domains/domain.py",
+    "sympy/polys/domains/old_polynomialring.py",
+    "sympy/polys/domains/fractionfield.py",
+    "sympy/polys/domains/old_fractionfield.py",
+    "sympy/polys/domains/powerseriesring.py",
+    "sympy/polys/fields.py",
+    "sympy/polys/domains/expressiondomain.py",
+    "sympy/polys/modulargcd.py",
+    "sympy/polys/constructor.py"
+   ]
+  }
+ ],
+ "dense": [
+  {
+   "instance_id": "astropy__astropy-20257",
+   "rank": 1,
+   "gold": [
+    "astropy/table/column.py"
+   ],
+   "top": [
+    "astropy/table/column.py",
+    "astropy/utils/masked/core.py",
+    "astropy/utils/masked/function_helpers.py",
+    "astropy/table/pprint.py",
+    "astropy/io/misc/ecsv.py",
+    "astropy/table/table.py",
+    "astropy/time/formats.py",
+    "astropy/utils/data_info.py",
+    "astropy/io/ascii/core.py",
+    "astropy/table/operations.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-20455",
+   "rank": 1,
+   "gold": [
+    "astropy/uncertainty/core.py"
+   ],
+   "top": [
+    "astropy/uncertainty/core.py",
+    "astropy/units/quantity.py",
+    "astropy/table/column.py",
+    "astropy/uncertainty/distributions.py",
+    "astropy/utils/masked/core.py",
+    "astropy/nddata/nduncertainty.py",
+    "astropy/utils/masked/function_helpers.py",
+    "astropy/time/core.py",
+    "astropy/nddata/nddata.py",
+    "astropy/timeseries/periodograms/lombscargle/core.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-20525",
+   "rank": 7,
+   "gold": [
+    "astropy/io/fits/file.py"
+   ],
+   "top": [
+    "astropy/io/fits/hdu/hdulist.py",
+    "astropy/utils/misc.py",
+    "astropy/io/fits/scripts/fitscheck.py",
+    "astropy/io/fits/header.py",
+    "astropy/io/fits/hdu/base.py",
+    "astropy/io/fits/util.py",
+    "astropy/io/fits/file.py",
+    "astropy/io/fits/hdu/image.py",
+    "astropy/io/fits/convenience.py",
+    "astropy/io/fits/hdu/streaming.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-20664",
+   "rank": 1,
+   "gold": [
+    "astropy/modeling/fitting.py"
+   ],
+   "top": [
+    "astropy/modeling/fitting.py",
+    "astropy/modeling/core.py",
+    "astropy/modeling/optimizers.py",
+    "astropy/modeling/_fitting_parallel.py",
+    "astropy/modeling/parameters.py",
+    "astropy/modeling/functional_models.py",
+    "astropy/timeseries/periodograms/lombscargle_multiband/implementations/mle.py",
+    "astropy/modeling/spline.py",
+    "astropy/modeling/statistic.py",
+    "astropy/timeseries/periodograms/lombscargle_multiband/core.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-20767",
+   "rank": 1,
+   "gold": [
+    "astropy/units/quantity_helper/scipy_special.py"
+   ],
+   "top": [
+    "astropy/units/quantity_helper/scipy_special.py",
+    "astropy/units/quantity_helper/converters.py",
+    "astropy/units/quantity_helper/__init__.py",
+    "astropy/units/quantity_helper/helpers.py",
+    "astropy/units/quantity.py",
+    "astropy/units/quantity_helper/function_helpers.py",
+    "astropy/units/function/core.py",
+    "astropy/units/quantity_helper/erfa.py",
+    "astropy/units/core.py",
+    "astropy/utils/compat/optional_deps.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-21046",
+   "rank": 1,
+   "gold": [
+    "astropy/utils/masked/core.py"
+   ],
+   "top": [
+    "astropy/utils/masked/core.py",
+    "astropy/units/quantity.py",
+    "astropy/utils/masked/function_helpers.py",
+    "astropy/table/column.py",
+    "astropy/time/core.py",
+    "astropy/utils/shapes.py",
+    "astropy/io/votable/converters.py",
+    "astropy/io/ascii/core.py",
+    "astropy/coordinates/representation/base.py",
+    "astropy/nddata/compat.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-21066",
+   "rank": 1,
+   "gold": [
+    "astropy/io/ascii/html.py"
+   ],
+   "top": [
+    "astropy/io/ascii/html.py",
+    "astropy/io/ascii/ui.py",
+    "astropy/cosmology/_src/io/builtin/html.py",
+    "astropy/io/ascii/__init__.py",
+    "astropy/io/ascii/core.py",
+    "astropy/table/pprint.py",
+    "astropy/io/ascii/connect.py",
+    "astropy/io/votable/validator/html.py",
+    "astropy/io/misc/pandas/connect.py",
+    "astropy/table/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-21170",
+   "rank": 1,
+   "gold": [
+    "astropy/io/ascii/mrt.py"
+   ],
+   "top": [
+    "astropy/io/ascii/mrt.py",
+    "astropy/cosmology/_src/io/builtin/mrt.py",
+    "astropy/coordinates/sky_coordinate.py",
+    "astropy/io/fits/fitsrec.py",
+    "astropy/coordinates/angles/formats.py",
+    "astropy/io/fits/hdu/table.py",
+    "astropy/coordinates/angles/core.py",
+    "astropy/io/ascii/core.py",
+    "astropy/io/ascii/ui.py",
+    "astropy/coordinates/sky_coordinate_parsers.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37317",
+   "rank": 1,
+   "gold": [
+    "django/core/management/commands/createcachetable.py"
+   ],
+   "top": [
+    "django/core/management/commands/createcachetable.py",
+    "django/core/management/commands/migrate.py",
+    "django/db/backends/base/creation.py",
+    "django/contrib/contenttypes/management/__init__.py",
+    "django/contrib/contenttypes/management/commands/remove_stale_contenttypes.py",
+    "django/core/management/commands/makemessages.py",
+    "django/contrib/auth/management/commands/createsuperuser.py",
+    "django/core/management/commands/inspectdb.py",
+    "django/contrib/auth/management/__init__.py",
+    "django/core/management/commands/flush.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37377",
+   "rank": 1,
+   "gold": [
+    "django/db/models/fields/json.py"
+   ],
+   "top": [
+    "django/db/models/fields/json.py",
+    "django/db/backends/mysql/operations.py",
+    "django/db/models/functions/json.py",
+    "django/db/backends/base/features.py",
+    "django/db/models/functions/comparison.py",
+    "django/db/backends/base/operations.py",
+    "django/forms/fields.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/expressions.py",
+    "django/db/models/lookups.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37419",
+   "rank": 1,
+   "gold": [
+    "django/middleware/csp.py"
+   ],
+   "top": [
+    "django/middleware/csp.py",
+    "django/utils/csp.py",
+    "django/middleware/security.py",
+    "django/template/context_processors.py",
+    "django/core/handlers/asgi.py",
+    "django/http/response.py",
+    "django/middleware/cache.py",
+    "django/core/checks/security/base.py",
+    "django/views/decorators/csp.py",
+    "django/middleware/csrf.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37436",
+   "rank": 1,
+   "gold": [
+    "django/db/models/query_utils.py"
+   ],
+   "top": [
+    "django/db/models/query_utils.py",
+    "django/db/models/query.py",
+    "django/db/models/base.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/fields/related_descriptors.py",
+    "django/db/models/fetch_modes.py",
+    "django/contrib/contenttypes/fields.py",
+    "django/core/serializers/base.py",
+    "django/db/models/fields/files.py",
+    "django/db/models/deletion.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37438",
+   "rank": 1,
+   "gold": [
+    "django/db/models/sql/query.py"
+   ],
+   "top": [
+    "django/db/models/sql/query.py",
+    "django/db/models/sql/where.py",
+    "django/db/models/query_utils.py",
+    "django/db/models/expressions.py",
+    "django/db/models/sql/datastructures.py",
+    "django/db/models/query.py",
+    "django/utils/tree.py",
+    "django/db/models/lookups.py",
+    "django/contrib/postgres/search.py",
+    "django/db/backends/base/operations.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37506",
+   "rank": 1,
+   "gold": [
+    "django/db/backends/oracle/base.py"
+   ],
+   "top": [
+    "django/db/backends/oracle/base.py",
+    "django/db/backends/oracle/operations.py",
+    "django/contrib/gis/db/backends/oracle/operations.py",
+    "django/db/backends/oracle/features.py",
+    "django/db/backends/oracle/utils.py",
+    "django/db/backends/base/operations.py",
+    "django/contrib/gis/db/backends/oracle/adapter.py",
+    "django/db/models/sql/compiler.py",
+    "django/db/models/functions/text.py",
+    "django/db/backends/sqlite3/base.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37531",
+   "rank": 1,
+   "gold": [
+    "django/forms/models.py"
+   ],
+   "top": [
+    "django/forms/models.py",
+    "django/forms/formsets.py",
+    "django/db/models/query.py",
+    "django/db/models/base.py",
+    "django/views/generic/list.py",
+    "django/db/models/sql/compiler.py",
+    "django/db/models/sql/query.py",
+    "django/contrib/admin/views/main.py",
+    "django/contrib/admin/options.py",
+    "django/db/models/manager.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37574",
+   "rank": 1,
+   "gold": [
+    "django/conf/__init__.py"
+   ],
+   "top": [
+    "django/conf/__init__.py",
+    "django/core/management/__init__.py",
+    "django/core/management/base.py",
+    "django/core/management/commands/makemessages.py",
+    "django/db/backends/base/base.py",
+    "django/core/management/commands/diffsettings.py",
+    "django/db/utils.py",
+    "django/conf/global_settings.py",
+    "django/core/management/commands/migrate.py",
+    "django/core/management/commands/shell.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32222",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/widgets.py"
+   ],
+   "top": [
+    "lib/matplotlib/widgets.py",
+    "lib/matplotlib/testing/widgets.py",
+    "lib/matplotlib/offsetbox.py",
+    "lib/matplotlib/backends/backend_wx.py",
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/backends/backend_qt.py",
+    "lib/matplotlib/cbook.py",
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/backend_tools.py",
+    "lib/matplotlib/figure.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32240",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/image.py"
+   ],
+   "top": [
+    "lib/matplotlib/image.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/colorizer.py",
+    "lib/matplotlib/backends/backend_pdf.py",
+    "lib/matplotlib/cbook.py",
+    "lib/matplotlib/colors.py",
+    "lib/matplotlib/testing/compare.py",
+    "lib/matplotlib/backends/backend_webagg_core.py",
+    "lib/matplotlib/backends/backend_agg.py",
+    "lib/matplotlib/backends/backend_svg.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32413",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/text.py"
+   ],
+   "top": [
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/texmanager.py",
+    "lib/matplotlib/rcsetup.py",
+    "lib/matplotlib/backends/backend_pgf.py",
+    "lib/matplotlib/mathtext.py",
+    "lib/matplotlib/backends/backend_agg.py",
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/font_manager.py",
+    "lib/matplotlib/backends/backend_cairo.py",
+    "lib/matplotlib/backends/backend_ps.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32611",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/artist.py"
+   ],
+   "top": [
+    "lib/matplotlib/artist.py",
+    "lib/matplotlib/cbook.py",
+    "lib/matplotlib/patches.py",
+    "lib/matplotlib/collections.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/lines.py",
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/widgets.py",
+    "lib/mpl_toolkits/axisartist/axis_artist.py",
+    "lib/matplotlib/figure.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32656",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/table.py"
+   ],
+   "top": [
+    "lib/matplotlib/table.py",
+    "lib/matplotlib/pyplot.py",
+    "lib/matplotlib/patches.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/collections.py",
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/backends/backend_agg.py",
+    "lib/matplotlib/artist.py",
+    "galleries/examples/text_labels_and_annotations/font_table.py",
+    "galleries/examples/misc/table_demo.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32707",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/image.py"
+   ],
+   "top": [
+    "lib/matplotlib/image.py",
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/_tight_bbox.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/artist.py",
+    "lib/matplotlib/animation.py",
+    "lib/matplotlib/offsetbox.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32807",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/axes/_axes.py"
+   ],
+   "top": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/pyplot.py",
+    "galleries/examples/lines_bars_and_markers/bar_label_demo.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/axis.py",
+    "lib/mpl_toolkits/mplot3d/axes3d.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/__init__.py",
+    "lib/matplotlib/colorbar.py",
+    "lib/matplotlib/container.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32837",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/axes/_axes.py"
+   ],
+   "top": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/pyplot.py",
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/cbook.py",
+    "lib/matplotlib/__init__.py",
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/lines.py",
+    "lib/matplotlib/legend.py",
+    "lib/matplotlib/figure.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11560",
+   "rank": 1,
+   "gold": [
+    "xarray/computation/weighted.py"
+   ],
+   "top": [
+    "xarray/computation/weighted.py",
+    "xarray/core/dataset.py",
+    "xarray/core/dataarray.py",
+    "xarray/namedarray/core.py",
+    "xarray/core/groupby.py",
+    "xarray/core/common.py",
+    "xarray/core/duck_array_ops.py",
+    "xarray/core/_aggregations.py",
+    "xarray/core/variable.py",
+    "xarray/core/datatree.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11672",
+   "rank": 1,
+   "gold": [
+    "xarray/core/datatree.py"
+   ],
+   "top": [
+    "xarray/core/datatree.py",
+    "xarray/backends/writers.py",
+    "xarray/backends/api.py",
+    "xarray/core/treenode.py",
+    "xarray/core/formatting.py",
+    "xarray/core/datatree_mapping.py",
+    "xarray/core/coordinates.py",
+    "xarray/backends/common.py",
+    "xarray/structure/merge.py",
+    "xarray/core/dataset.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11702",
+   "rank": 1,
+   "gold": [
+    "xarray/core/dataset.py"
+   ],
+   "top": [
+    "xarray/core/dataset.py",
+    "xarray/core/dataarray.py",
+    "xarray/core/datatree.py",
+    "xarray/core/indexing.py",
+    "xarray/core/variable.py",
+    "xarray/core/common.py",
+    "xarray/core/indexes.py",
+    "xarray/namedarray/core.py",
+    "xarray/core/formatting.py",
+    "xarray/core/nputils.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11799",
+   "rank": 1,
+   "gold": [
+    "xarray/core/utils.py"
+   ],
+   "top": [
+    "xarray/core/utils.py",
+    "xarray/backends/netCDF4_.py",
+    "xarray/backends/plugins.py",
+    "xarray/backends/h5netcdf_.py",
+    "xarray/backends/scipy_.py",
+    "xarray/backends/common.py",
+    "xarray/backends/api.py",
+    "xarray/backends/zarr.py",
+    "xarray/backends/writers.py",
+    "xarray/backends/store.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11867",
+   "rank": 1,
+   "gold": [
+    "xarray/computation/weighted.py"
+   ],
+   "top": [
+    "xarray/computation/weighted.py",
+    "xarray/core/dataarray.py",
+    "xarray/computation/computation.py",
+    "xarray/core/dataset.py",
+    "xarray/core/duck_array_ops.py",
+    "xarray/namedarray/core.py",
+    "xarray/core/groupby.py",
+    "xarray/core/_aggregations.py",
+    "xarray/computation/rolling.py",
+    "xarray/core/common.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11946",
+   "rank": 1,
+   "gold": [
+    "xarray/core/missing.py"
+   ],
+   "top": [
+    "xarray/core/missing.py",
+    "xarray/core/dataset.py",
+    "xarray/core/dtypes.py",
+    "xarray/core/dataarray.py",
+    "xarray/computation/ops.py",
+    "xarray/core/duck_array_ops.py",
+    "xarray/coding/times.py",
+    "xarray/computation/computation.py",
+    "xarray/core/variable.py",
+    "xarray/coding/variables.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11964",
+   "rank": 2,
+   "gold": [
+    "xarray/core/duck_array_ops.py"
+   ],
+   "top": [
+    "xarray/core/_aggregations.py",
+    "xarray/core/duck_array_ops.py",
+    "xarray/namedarray/_aggregations.py",
+    "xarray/core/dataset.py",
+    "xarray/core/nputils.py",
+    "xarray/computation/nanops.py",
+    "xarray/core/common.py",
+    "xarray/core/variable.py",
+    "xarray/util/generate_aggregations.py",
+    "xarray/core/dataarray.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11981",
+   "rank": 1,
+   "gold": [
+    "xarray/core/indexing.py"
+   ],
+   "top": [
+    "xarray/core/indexing.py",
+    "xarray/core/indexes.py",
+    "xarray/core/variable.py",
+    "xarray/core/nputils.py",
+    "xarray/indexes/range_index.py",
+    "xarray/core/utils.py",
+    "xarray/namedarray/utils.py",
+    "xarray/core/groupby.py",
+    "xarray/core/dataset.py",
+    "xarray/backends/zarr.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__pylint-11656",
+   "rank": 1,
+   "gold": [
+    "pylint/constants.py"
+   ],
+   "top": [
+    "pylint/constants.py",
+    "pylint/checkers/imports.py",
+    "pylint/utils/file_state.py",
+    "pylint/checkers/deprecated.py",
+    "pylint/checkers/stdlib.py",
+    "pylint/lint/message_state_handler.py",
+    "pylint/lint/pylinter.py",
+    "pylint/message/_deleted_message_ids.py",
+    "pylint/checkers/base/basic_checker.py",
+    "pylint/config/_breaking_changes/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__pylint-11937",
+   "rank": 1,
+   "gold": [
+    "pylint/checkers/stdlib.py"
+   ],
+   "top": [
+    "pylint/checkers/stdlib.py",
+    "pylint/checkers/deprecated.py",
+    "pylint/checkers/imports.py",
+    "pylint/constants.py",
+    "pylint/extensions/bad_builtin.py",
+    "examples/deprecation_checker.py",
+    "doc/exts/pylint_messages.py",
+    "pylint/message/_deleted_message_ids.py",
+    "pylint/checkers/design_analysis.py",
+    "pylint/extensions/typing.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__pylint-12240",
+   "rank": 1,
+   "gold": [
+    "pylint/checkers/symilar.py"
+   ],
+   "top": [
+    "pylint/checkers/symilar.py",
+    "pylint/checkers/typecheck.py",
+    "pylint/testutils/_primer/comparator.py",
+    "pylint/checkers/variables.py",
+    "pylint/checkers/base/comparison_checker.py",
+    "pylint/checkers/utils.py",
+    "pylint/__init__.py",
+    "pylint/checkers/refactoring/refactoring_checker.py",
+    "pylint/graph.py",
+    "pylint/checkers/imports.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15254",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/tmpdir.py"
+   ],
+   "top": [
+    "src/_pytest/tmpdir.py",
+    "src/_pytest/_py/path.py",
+    "src/_pytest/pathlib.py",
+    "src/_pytest/cacheprovider.py",
+    "src/_pytest/legacypath.py",
+    "src/_pytest/pytester.py",
+    "src/_pytest/main.py",
+    "src/_pytest/assertion/rewrite.py",
+    "src/_pytest/config/__init__.py",
+    "src/_pytest/fixtures.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15341",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/pathlib.py"
+   ],
+   "top": [
+    "src/_pytest/pathlib.py",
+    "src/_pytest/_py/path.py",
+    "src/_pytest/tmpdir.py",
+    "src/_pytest/cacheprovider.py",
+    "src/_pytest/assertion/rewrite.py",
+    "src/_pytest/_py/error.py",
+    "src/_pytest/unraisableexception.py",
+    "src/_pytest/runner.py",
+    "src/_pytest/fixtures.py",
+    "src/_pytest/legacypath.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15410",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/_io/terminalwriter.py"
+   ],
+   "top": [
+    "src/_pytest/_io/terminalwriter.py",
+    "src/_pytest/config/__init__.py",
+    "src/_pytest/terminal.py",
+    "src/_pytest/_code/code.py",
+    "src/_pytest/logging.py",
+    "src/_pytest/helpconfig.py",
+    "src/_pytest/terminalprogress.py",
+    "src/_pytest/runner.py",
+    "src/_pytest/reports.py",
+    "src/_pytest/pastebin.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15471",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/pytester.py"
+   ],
+   "top": [
+    "src/_pytest/pytester.py",
+    "src/_pytest/legacypath.py",
+    "src/_pytest/_py/path.py",
+    "src/_pytest/monkeypatch.py",
+    "src/_pytest/pathlib.py",
+    "src/_pytest/cacheprovider.py",
+    "scripts/diff-assert-rewrite.py",
+    "src/_pytest/pastebin.py",
+    "src/_pytest/tmpdir.py",
+    "src/_pytest/_py/error.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15483",
+   "rank": 6,
+   "gold": [
+    "src/_pytest/runner.py"
+   ],
+   "top": [
+    "src/_pytest/python.py",
+    "src/_pytest/fixtures.py",
+    "src/_pytest/mark/structures.py",
+    "src/_pytest/_code/code.py",
+    "src/_pytest/unittest.py",
+    "src/_pytest/runner.py",
+    "src/_pytest/nodes.py",
+    "src/_pytest/reports.py",
+    "src/_pytest/unraisableexception.py",
+    "src/_pytest/threadexception.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15487",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/main.py"
+   ],
+   "top": [
+    "src/_pytest/main.py",
+    "src/_pytest/runner.py",
+    "src/_pytest/python.py",
+    "src/_pytest/pathlib.py",
+    "src/_pytest/fixtures.py",
+    "src/_pytest/config/__init__.py",
+    "src/_pytest/nodes.py",
+    "src/_pytest/cacheprovider.py",
+    "src/_pytest/_py/path.py",
+    "src/_pytest/legacypath.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15583",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/outcomes.py"
+   ],
+   "top": [
+    "src/_pytest/outcomes.py",
+    "src/_pytest/skipping.py",
+    "src/pytest/__init__.py",
+    "src/_pytest/unittest.py",
+    "src/_pytest/subtests.py",
+    "src/_pytest/reports.py",
+    "src/_pytest/nodes.py",
+    "src/_pytest/runner.py",
+    "src/_pytest/python.py",
+    "src/_pytest/_code/code.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15704",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/_code/source.py"
+   ],
+   "top": [
+    "src/_pytest/_code/source.py",
+    "src/_pytest/_code/code.py",
+    "src/_pytest/nodes.py",
+    "src/_pytest/python.py",
+    "src/_pytest/compat.py",
+    "src/_pytest/_io/terminalwriter.py",
+    "src/_pytest/assertion/rewrite.py",
+    "src/_pytest/debugging.py",
+    "src/_pytest/pytester.py",
+    "src/_pytest/fixtures.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-34816",
+   "rank": 1,
+   "gold": [
+    "sklearn/callback/_scoring_monitor.py"
+   ],
+   "top": [
+    "sklearn/callback/_scoring_monitor.py",
+    "sklearn/callback/_progressbar.py",
+    "sklearn/callback/_transport.py",
+    "examples/release_highlights/plot_release_highlights_1_9_0.py",
+    "examples/callbacks/plot_scoring_monitor.py",
+    "sklearn/model_selection/_search.py",
+    "sklearn/model_selection/_validation.py",
+    "sklearn/_min_dependencies.py",
+    "sklearn/utils/parallel.py",
+    "sklearn/callback/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-34822",
+   "rank": 1,
+   "gold": [
+    "sklearn/preprocessing/_encoders.py"
+   ],
+   "top": [
+    "sklearn/preprocessing/_encoders.py",
+    "sklearn/utils/_encode.py",
+    "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+    "sklearn/preprocessing/_target_encoder.py",
+    "sklearn/preprocessing/_function_transformer.py",
+    "sklearn/tree/_classes.py",
+    "sklearn/compose/_column_transformer.py",
+    "sklearn/utils/validation.py",
+    "sklearn/preprocessing/_label.py",
+    "sklearn/preprocessing/_discretization.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-34883",
+   "rank": 2,
+   "gold": [
+    "sklearn/utils/class_weight.py"
+   ],
+   "top": [
+    "sklearn/ensemble/_forest.py",
+    "sklearn/utils/class_weight.py",
+    "sklearn/tree/_classes.py",
+    "sklearn/utils/validation.py",
+    "sklearn/linear_model/_logistic.py",
+    "sklearn/ensemble/_weight_boosting.py",
+    "sklearn/utils/estimator_checks.py",
+    "sklearn/metrics/_classification.py",
+    "sklearn/ensemble/_base.py",
+    "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-35115",
+   "rank": 1,
+   "gold": [
+    "sklearn/neural_network/_multilayer_perceptron.py"
+   ],
+   "top": [
+    "sklearn/neural_network/_multilayer_perceptron.py",
+    "sklearn/linear_model/_glm/glm.py",
+    "sklearn/neural_network/__init__.py",
+    "sklearn/linear_model/_logistic.py",
+    "sklearn/linear_model/_stochastic_gradient.py",
+    "sklearn/gaussian_process/_gpr.py",
+    "sklearn/neural_network/_stochastic_optimizers.py",
+    "sklearn/multioutput.py",
+    "sklearn/linear_model/_huber.py",
+    "sklearn/base.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-35341",
+   "rank": 1,
+   "gold": [
+    "sklearn/frozen/_frozen.py"
+   ],
+   "top": [
+    "sklearn/frozen/_frozen.py",
+    "sklearn/frozen/__init__.py",
+    "sklearn/base.py",
+    "examples/frozen/plot_frozen_examples.py",
+    "examples/release_highlights/plot_release_highlights_1_6_0.py",
+    "sklearn/utils/estimator_checks.py",
+    "sklearn/utils/metaestimators.py",
+    "sklearn/utils/_param_validation.py",
+    "sklearn/ensemble/_base.py",
+    "sklearn/utils/_metadata_requests.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-35440",
+   "rank": 1,
+   "gold": [
+    "sklearn/utils/validation.py"
+   ],
+   "top": [
+    "sklearn/utils/validation.py",
+    "sklearn/utils/estimator_checks.py",
+    "sklearn/preprocessing/_encoders.py",
+    "sklearn/preprocessing/_data.py",
+    "sklearn/compose/_column_transformer.py",
+    "sklearn/feature_selection/_base.py",
+    "sklearn/linear_model/_base.py",
+    "sklearn/impute/_base.py",
+    "sklearn/utils/_dataframe.py",
+    "sklearn/metrics/pairwise.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-35483",
+   "rank": 1,
+   "gold": [
+    "sklearn/linear_model/_glm/_newton_solver.py"
+   ],
+   "top": [
+    "sklearn/linear_model/_glm/_newton_solver.py",
+    "sklearn/linear_model/_glm/glm.py",
+    "sklearn/utils/optimize.py",
+    "sklearn/linear_model/_logistic.py",
+    "sklearn/gaussian_process/_gpr.py",
+    "sklearn/linear_model/_linear_loss.py",
+    "sklearn/ensemble/_gb.py",
+    "sklearn/linear_model/_least_angle.py",
+    "sklearn/linear_model/_coordinate_descent.py",
+    "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-30268",
+   "rank": 1,
+   "gold": [
+    "sympy/tensor/array/expressions/array_expressions.py"
+   ],
+   "top": [
+    "sympy/tensor/array/expressions/array_expressions.py",
+    "sympy/tensor/array/expressions/arrayexpr_derivatives.py",
+    "sympy/tensor/array/arrayop.py",
+    "sympy/tensor/functions.py",
+    "sympy/tensor/array/expressions/from_array_to_matrix.py",
+    "sympy/physics/quantum/tensorproduct.py",
+    "sympy/tensor/array/expressions/from_matrix_to_array.py",
+    "sympy/printing/pycode.py",
+    "sympy/tensor/array/expressions/from_indexed_to_array.py",
+    "sympy/tensor/array/expressions/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-30473",
+   "rank": 1,
+   "gold": [
+    "sympy/assumptions/refine.py"
+   ],
+   "top": [
+    "sympy/assumptions/refine.py",
+    "sympy/core/power.py",
+    "sympy/functions/elementary/exponential.py",
+    "sympy/assumptions/handlers/sets.py",
+    "sympy/functions/elementary/complexes.py",
+    "sympy/assumptions/sathandlers.py",
+    "sympy/assumptions/handlers/order.py",
+    "sympy/logic/boolalg.py",
+    "sympy/assumptions/handlers/calculus.py",
+    "sympy/core/assumptions.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-30770",
+   "rank": 1,
+   "gold": [
+    "sympy/discrete/convolutions.py"
+   ],
+   "top": [
+    "sympy/discrete/convolutions.py",
+    "sympy/discrete/__init__.py",
+    "sympy/series/sequences.py",
+    "sympy/integrals/integrals.py",
+    "sympy/discrete/recurrences.py",
+    "sympy/core/intfunc.py",
+    "sympy/sets/handlers/functions.py",
+    "sympy/discrete/transforms.py",
+    "sympy/concrete/summations.py",
+    "sympy/utilities/misc.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-30980",
+   "rank": 1,
+   "gold": [
+    "sympy/stats/stochastic_process_types.py"
+   ],
+   "top": [
+    "sympy/stats/stochastic_process_types.py",
+    "sympy/stats/crv.py",
+    "sympy/codegen/rewriting.py",
+    "sympy/physics/control/lti.py",
+    "sympy/assumptions/handlers/matrices.py",
+    "sympy/stats/crv_types.py",
+    "sympy/stats/rv.py",
+    "sympy/matrices/common.py",
+    "sympy/assumptions/ask_generated.py",
+    "sympy/stats/symbolic_multivariate_probability.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-31155",
+   "rank": 1,
+   "gold": [
+    "sympy/physics/optics/waves.py"
+   ],
+   "top": [
+    "sympy/physics/optics/waves.py",
+    "sympy/physics/optics/__init__.py",
+    "sympy/physics/optics/utils.py",
+    "sympy/tensor/tensor.py",
+    "sympy/vector/basisdependent.py",
+    "sympy/physics/vector/vector.py",
+    "sympy/simplify/fu.py",
+    "sympy/core/add.py",
+    "sympy/functions/elementary/trigonometric.py",
+    "sympy/physics/optics/medium.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-31177",
+   "rank": 1,
+   "gold": [
+    "sympy/ntheory/modular.py"
+   ],
+   "top": [
+    "sympy/ntheory/modular.py",
+    "sympy/polys/galoistools.py",
+    "sympy/ntheory/residue_ntheory.py",
+    "sympy/polys/modulargcd.py",
+    "sympy/solvers/solveset.py",
+    "sympy/core/mod.py",
+    "sympy/polys/euclidtools.py",
+    "sympy/crypto/crypto.py",
+    "sympy/polys/zippel.py",
+    "sympy/core/intfunc.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-31657",
+   "rank": 1,
+   "gold": [
+    "sympy/geometry/polygon.py"
+   ],
+   "top": [
+    "sympy/geometry/polygon.py",
+    "sympy/geometry/entity.py",
+    "sympy/geometry/ellipse.py",
+    "sympy/functions/elementary/trigonometric.py",
+    "sympy/integrals/intpoly.py",
+    "sympy/solvers/solvers.py",
+    "sympy/geometry/util.py",
+    "sympy/polys/polytools.py",
+    "sympy/polys/rings.py",
+    "sympy/geometry/point.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-31900",
+   "rank": 1,
+   "gold": [
+    "sympy/polys/domains/polynomialring.py"
+   ],
+   "top": [
+    "sympy/polys/domains/polynomialring.py",
+    "sympy/polys/domains/fractionfield.py",
+    "sympy/polys/fields.py",
+    "sympy/polys/rings.py",
+    "sympy/polys/domains/old_polynomialring.py",
+    "sympy/polys/domains/domain.py",
+    "sympy/polys/domains/old_fractionfield.py",
+    "sympy/polys/polytools.py",
+    "sympy/polys/domains/pythonintegerring.py",
+    "sympy/polys/domains/powerseriesring.py"
+   ]
+  }
+ ],
+ "hybrid": [
+  {
+   "instance_id": "astropy__astropy-20257",
+   "rank": 1,
+   "gold": [
+    "astropy/table/column.py"
+   ],
+   "top": [
+    "astropy/table/column.py",
+    "astropy/utils/masked/core.py",
+    "astropy/io/misc/ecsv.py",
+    "astropy/table/pprint.py",
+    "astropy/utils/masked/function_helpers.py",
+    "astropy/table/table.py",
+    "astropy/table/operations.py",
+    "astropy/time/formats.py",
+    "astropy/io/ascii/core.py",
+    "astropy/utils/data_info.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-20455",
+   "rank": 1,
+   "gold": [
+    "astropy/uncertainty/core.py"
+   ],
+   "top": [
+    "astropy/uncertainty/core.py",
+    "astropy/units/quantity.py",
+    "astropy/uncertainty/distributions.py",
+    "astropy/table/column.py",
+    "astropy/utils/masked/core.py",
+    "astropy/uncertainty/function_helpers.py",
+    "astropy/utils/masked/function_helpers.py",
+    "astropy/timeseries/periodograms/lombscargle/core.py",
+    "astropy/nddata/nduncertainty.py",
+    "astropy/time/core.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-20525",
+   "rank": 9,
+   "gold": [
+    "astropy/io/fits/file.py"
+   ],
+   "top": [
+    "astropy/io/fits/hdu/hdulist.py",
+    "astropy/io/fits/hdu/base.py",
+    "astropy/io/fits/header.py",
+    "astropy/io/fits/scripts/fitscheck.py",
+    "astropy/utils/misc.py",
+    "astropy/io/fits/convenience.py",
+    "astropy/io/fits/util.py",
+    "astropy/io/fits/hdu/image.py",
+    "astropy/io/fits/file.py",
+    "astropy/io/fits/hdu/streaming.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-20664",
+   "rank": 1,
+   "gold": [
+    "astropy/modeling/fitting.py"
+   ],
+   "top": [
+    "astropy/modeling/fitting.py",
+    "astropy/modeling/core.py",
+    "astropy/modeling/optimizers.py",
+    "astropy/modeling/functional_models.py",
+    "astropy/modeling/parameters.py",
+    "astropy/modeling/_fitting_parallel.py",
+    "astropy/modeling/spline.py",
+    "astropy/modeling/polynomial.py",
+    "astropy/timeseries/periodograms/lombscargle_multiband/implementations/mle.py",
+    "astropy/timeseries/periodograms/lombscargle_multiband/core.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-20767",
+   "rank": 1,
+   "gold": [
+    "astropy/units/quantity_helper/scipy_special.py"
+   ],
+   "top": [
+    "astropy/units/quantity_helper/scipy_special.py",
+    "astropy/units/quantity_helper/converters.py",
+    "astropy/units/quantity_helper/helpers.py",
+    "astropy/units/quantity.py",
+    "astropy/units/quantity_helper/__init__.py",
+    "astropy/units/function/core.py",
+    "astropy/units/quantity_helper/erfa.py",
+    "astropy/units/quantity_helper/function_helpers.py",
+    "astropy/modeling/parameters.py",
+    "astropy/units/core.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-21046",
+   "rank": 1,
+   "gold": [
+    "astropy/utils/masked/core.py"
+   ],
+   "top": [
+    "astropy/utils/masked/core.py",
+    "astropy/utils/masked/function_helpers.py",
+    "astropy/table/column.py",
+    "astropy/units/quantity.py",
+    "astropy/time/core.py",
+    "astropy/io/votable/converters.py",
+    "astropy/table/table.py",
+    "astropy/utils/shapes.py",
+    "astropy/coordinates/representation/base.py",
+    "astropy/io/ascii/core.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-21066",
+   "rank": 1,
+   "gold": [
+    "astropy/io/ascii/html.py"
+   ],
+   "top": [
+    "astropy/io/ascii/html.py",
+    "astropy/cosmology/_src/io/builtin/html.py",
+    "astropy/io/ascii/ui.py",
+    "astropy/io/votable/validator/html.py",
+    "astropy/io/ascii/core.py",
+    "astropy/table/pprint.py",
+    "astropy/io/ascii/__init__.py",
+    "astropy/table/table.py",
+    "astropy/table/jsviewer.py",
+    "astropy/io/ascii/connect.py"
+   ]
+  },
+  {
+   "instance_id": "astropy__astropy-21170",
+   "rank": 1,
+   "gold": [
+    "astropy/io/ascii/mrt.py"
+   ],
+   "top": [
+    "astropy/io/ascii/mrt.py",
+    "astropy/cosmology/_src/io/builtin/mrt.py",
+    "astropy/coordinates/sky_coordinate.py",
+    "astropy/io/fits/fitsrec.py",
+    "astropy/coordinates/angles/formats.py",
+    "astropy/coordinates/angles/core.py",
+    "astropy/io/fits/hdu/table.py",
+    "astropy/coordinates/sky_coordinate_parsers.py",
+    "astropy/time/formats.py",
+    "astropy/coordinates/baseframe.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37317",
+   "rank": 1,
+   "gold": [
+    "django/core/management/commands/createcachetable.py"
+   ],
+   "top": [
+    "django/core/management/commands/createcachetable.py",
+    "django/core/management/commands/migrate.py",
+    "django/core/management/commands/inspectdb.py",
+    "django/db/backends/base/creation.py",
+    "django/core/management/base.py",
+    "django/core/management/commands/makemessages.py",
+    "django/contrib/contenttypes/management/commands/remove_stale_contenttypes.py",
+    "django/contrib/contenttypes/management/__init__.py",
+    "django/contrib/auth/management/commands/createsuperuser.py",
+    "django/core/management/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37377",
+   "rank": 1,
+   "gold": [
+    "django/db/models/fields/json.py"
+   ],
+   "top": [
+    "django/db/models/fields/json.py",
+    "django/db/models/functions/json.py",
+    "django/db/models/functions/comparison.py",
+    "django/db/backends/mysql/operations.py",
+    "django/db/models/expressions.py",
+    "django/forms/fields.py",
+    "django/db/backends/base/features.py",
+    "django/db/backends/base/operations.py",
+    "django/db/backends/sqlite3/operations.py",
+    "django/db/models/sql/query.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37419",
+   "rank": 1,
+   "gold": [
+    "django/middleware/csp.py"
+   ],
+   "top": [
+    "django/middleware/csp.py",
+    "django/utils/csp.py",
+    "django/template/context_processors.py",
+    "django/middleware/security.py",
+    "django/core/checks/security/base.py",
+    "django/http/response.py",
+    "django/views/decorators/csp.py",
+    "django/core/handlers/asgi.py",
+    "django/middleware/cache.py",
+    "django/middleware/common.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37436",
+   "rank": 1,
+   "gold": [
+    "django/db/models/query_utils.py"
+   ],
+   "top": [
+    "django/db/models/query_utils.py",
+    "django/db/models/query.py",
+    "django/db/models/base.py",
+    "django/db/models/fetch_modes.py",
+    "django/db/models/fields/related_descriptors.py",
+    "django/contrib/contenttypes/fields.py",
+    "django/db/models/sql/query.py",
+    "django/core/serializers/base.py",
+    "django/db/models/deletion.py",
+    "django/db/models/fields/files.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37438",
+   "rank": 1,
+   "gold": [
+    "django/db/models/sql/query.py"
+   ],
+   "top": [
+    "django/db/models/sql/query.py",
+    "django/db/models/query_utils.py",
+    "django/db/models/sql/where.py",
+    "django/db/models/query.py",
+    "django/db/models/expressions.py",
+    "django/db/models/sql/datastructures.py",
+    "django/db/models/lookups.py",
+    "django/utils/tree.py",
+    "django/db/backends/base/operations.py",
+    "django/db/models/base.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37506",
+   "rank": 1,
+   "gold": [
+    "django/db/backends/oracle/base.py"
+   ],
+   "top": [
+    "django/db/backends/oracle/base.py",
+    "django/db/backends/oracle/operations.py",
+    "django/db/backends/oracle/features.py",
+    "django/db/models/sql/compiler.py",
+    "django/db/backends/base/operations.py",
+    "django/contrib/gis/db/backends/oracle/operations.py",
+    "django/db/backends/oracle/utils.py",
+    "django/db/backends/utils.py",
+    "django/db/backends/sqlite3/base.py",
+    "django/contrib/gis/db/backends/oracle/adapter.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37531",
+   "rank": 1,
+   "gold": [
+    "django/forms/models.py"
+   ],
+   "top": [
+    "django/forms/models.py",
+    "django/db/models/query.py",
+    "django/forms/formsets.py",
+    "django/db/models/base.py",
+    "django/db/models/sql/query.py",
+    "django/contrib/admin/options.py",
+    "django/views/generic/list.py",
+    "django/db/models/sql/compiler.py",
+    "django/contrib/admin/views/main.py",
+    "django/contrib/contenttypes/forms.py"
+   ]
+  },
+  {
+   "instance_id": "django__django-37574",
+   "rank": 1,
+   "gold": [
+    "django/conf/__init__.py"
+   ],
+   "top": [
+    "django/conf/__init__.py",
+    "django/core/management/__init__.py",
+    "django/core/management/base.py",
+    "django/core/management/commands/makemessages.py",
+    "django/core/management/commands/diffsettings.py",
+    "django/db/backends/base/base.py",
+    "django/core/management/commands/shell.py",
+    "django/db/utils.py",
+    "django/test/utils.py",
+    "django/conf/global_settings.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32222",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/widgets.py"
+   ],
+   "top": [
+    "lib/matplotlib/widgets.py",
+    "lib/matplotlib/backends/backend_qt.py",
+    "lib/matplotlib/testing/widgets.py",
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/backends/backend_wx.py",
+    "lib/matplotlib/offsetbox.py",
+    "lib/matplotlib/backends/_backend_tk.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/cbook.py",
+    "lib/matplotlib/text.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32240",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/image.py"
+   ],
+   "top": [
+    "lib/matplotlib/image.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/colorizer.py",
+    "lib/matplotlib/cbook.py",
+    "lib/matplotlib/colors.py",
+    "lib/matplotlib/backends/backend_pdf.py",
+    "lib/matplotlib/backends/backend_agg.py",
+    "galleries/examples/images_contours_and_fields/image_antialiasing.py",
+    "lib/matplotlib/testing/compare.py",
+    "lib/matplotlib/backends/backend_webagg_core.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32413",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/text.py"
+   ],
+   "top": [
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/texmanager.py",
+    "lib/matplotlib/backends/backend_pgf.py",
+    "lib/matplotlib/rcsetup.py",
+    "lib/matplotlib/backends/backend_agg.py",
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/mathtext.py",
+    "lib/matplotlib/backends/backend_ps.py",
+    "lib/matplotlib/textpath.py",
+    "galleries/users_explain/text/usetex.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32611",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/artist.py"
+   ],
+   "top": [
+    "lib/matplotlib/artist.py",
+    "lib/matplotlib/cbook.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/patches.py",
+    "lib/matplotlib/widgets.py",
+    "lib/matplotlib/_api/__init__.py",
+    "lib/matplotlib/collections.py",
+    "lib/mpl_toolkits/axisartist/axis_artist.py",
+    "lib/matplotlib/lines.py",
+    "lib/matplotlib/axes/_axes.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32656",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/table.py"
+   ],
+   "top": [
+    "lib/matplotlib/table.py",
+    "lib/matplotlib/pyplot.py",
+    "lib/matplotlib/patches.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/collections.py",
+    "lib/matplotlib/artist.py",
+    "galleries/examples/text_labels_and_annotations/font_table.py",
+    "lib/matplotlib/backends/backend_agg.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/text.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32707",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/image.py"
+   ],
+   "top": [
+    "lib/matplotlib/image.py",
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/_tight_bbox.py",
+    "lib/matplotlib/artist.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/animation.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/_tight_layout.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32807",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/axes/_axes.py"
+   ],
+   "top": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/pyplot.py",
+    "lib/matplotlib/axes/_base.py",
+    "galleries/examples/lines_bars_and_markers/bar_label_demo.py",
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/container.py",
+    "lib/mpl_toolkits/mplot3d/axes3d.py",
+    "lib/mpl_toolkits/axisartist/axis_artist.py",
+    "lib/matplotlib/colorbar.py"
+   ]
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-32837",
+   "rank": 1,
+   "gold": [
+    "lib/matplotlib/axes/_axes.py"
+   ],
+   "top": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/pyplot.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/cbook.py",
+    "lib/matplotlib/__init__.py",
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/lines.py",
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/mlab.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11560",
+   "rank": 2,
+   "gold": [
+    "xarray/computation/weighted.py"
+   ],
+   "top": [
+    "xarray/core/dataset.py",
+    "xarray/computation/weighted.py",
+    "xarray/core/dataarray.py",
+    "xarray/core/common.py",
+    "xarray/core/_aggregations.py",
+    "xarray/core/groupby.py",
+    "xarray/namedarray/core.py",
+    "xarray/computation/computation.py",
+    "xarray/core/datatree.py",
+    "xarray/core/variable.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11672",
+   "rank": 1,
+   "gold": [
+    "xarray/core/datatree.py"
+   ],
+   "top": [
+    "xarray/core/datatree.py",
+    "xarray/backends/writers.py",
+    "xarray/backends/api.py",
+    "xarray/core/treenode.py",
+    "xarray/core/datatree_mapping.py",
+    "xarray/core/formatting.py",
+    "xarray/core/dataset.py",
+    "xarray/core/dataarray.py",
+    "xarray/backends/common.py",
+    "xarray/backends/netCDF4_.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11702",
+   "rank": 1,
+   "gold": [
+    "xarray/core/dataset.py"
+   ],
+   "top": [
+    "xarray/core/dataset.py",
+    "xarray/core/dataarray.py",
+    "xarray/core/datatree.py",
+    "xarray/core/indexing.py",
+    "xarray/core/formatting.py",
+    "xarray/core/variable.py",
+    "xarray/core/common.py",
+    "xarray/core/utils.py",
+    "xarray/core/indexes.py",
+    "xarray/namedarray/core.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11799",
+   "rank": 2,
+   "gold": [
+    "xarray/core/utils.py"
+   ],
+   "top": [
+    "xarray/backends/netCDF4_.py",
+    "xarray/core/utils.py",
+    "xarray/backends/h5netcdf_.py",
+    "xarray/backends/plugins.py",
+    "xarray/backends/api.py",
+    "xarray/backends/scipy_.py",
+    "xarray/backends/zarr.py",
+    "xarray/backends/common.py",
+    "xarray/backends/writers.py",
+    "xarray/backends/store.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11867",
+   "rank": 1,
+   "gold": [
+    "xarray/computation/weighted.py"
+   ],
+   "top": [
+    "xarray/computation/weighted.py",
+    "xarray/core/dataarray.py",
+    "xarray/computation/computation.py",
+    "xarray/core/dataset.py",
+    "xarray/core/duck_array_ops.py",
+    "xarray/core/_aggregations.py",
+    "xarray/computation/rolling.py",
+    "xarray/core/groupby.py",
+    "xarray/core/common.py",
+    "xarray/namedarray/core.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11946",
+   "rank": 2,
+   "gold": [
+    "xarray/core/missing.py"
+   ],
+   "top": [
+    "xarray/core/dataset.py",
+    "xarray/core/missing.py",
+    "xarray/core/dataarray.py",
+    "xarray/coding/times.py",
+    "xarray/core/duck_array_ops.py",
+    "xarray/core/dtypes.py",
+    "xarray/computation/computation.py",
+    "xarray/core/variable.py",
+    "xarray/computation/ops.py",
+    "xarray/coding/calendar_ops.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11964",
+   "rank": 2,
+   "gold": [
+    "xarray/core/duck_array_ops.py"
+   ],
+   "top": [
+    "xarray/core/_aggregations.py",
+    "xarray/core/duck_array_ops.py",
+    "xarray/core/dataset.py",
+    "xarray/namedarray/_aggregations.py",
+    "xarray/core/dataarray.py",
+    "xarray/core/variable.py",
+    "xarray/core/common.py",
+    "xarray/core/nputils.py",
+    "xarray/computation/computation.py",
+    "xarray/computation/nanops.py"
+   ]
+  },
+  {
+   "instance_id": "pydata__xarray-11981",
+   "rank": 1,
+   "gold": [
+    "xarray/core/indexing.py"
+   ],
+   "top": [
+    "xarray/core/indexing.py",
+    "xarray/core/indexes.py",
+    "xarray/core/variable.py",
+    "xarray/indexes/range_index.py",
+    "xarray/core/nputils.py",
+    "xarray/core/dataset.py",
+    "xarray/core/groupby.py",
+    "xarray/core/dataarray.py",
+    "xarray/core/utils.py",
+    "xarray/backends/zarr.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__pylint-11656",
+   "rank": 1,
+   "gold": [
+    "pylint/constants.py"
+   ],
+   "top": [
+    "pylint/constants.py",
+    "pylint/utils/file_state.py",
+    "pylint/checkers/imports.py",
+    "pylint/checkers/deprecated.py",
+    "pylint/checkers/stdlib.py",
+    "pylint/lint/pylinter.py",
+    "pylint/testutils/_primer/comparator.py",
+    "pylint/lint/message_state_handler.py",
+    "pylint/message/_deleted_message_ids.py",
+    "doc/exts/pylint_messages.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__pylint-11937",
+   "rank": 1,
+   "gold": [
+    "pylint/checkers/stdlib.py"
+   ],
+   "top": [
+    "pylint/checkers/stdlib.py",
+    "pylint/checkers/deprecated.py",
+    "pylint/checkers/imports.py",
+    "pylint/constants.py",
+    "examples/deprecation_checker.py",
+    "doc/exts/pylint_messages.py",
+    "pylint/extensions/bad_builtin.py",
+    "pylint/checkers/utils.py",
+    "pylint/extensions/typing.py",
+    "pylint/checkers/design_analysis.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__pylint-12240",
+   "rank": 1,
+   "gold": [
+    "pylint/checkers/symilar.py"
+   ],
+   "top": [
+    "pylint/checkers/symilar.py",
+    "pylint/checkers/typecheck.py",
+    "pylint/testutils/_primer/comparator.py",
+    "pylint/checkers/utils.py",
+    "pylint/checkers/refactoring/refactoring_checker.py",
+    "pylint/checkers/base/comparison_checker.py",
+    "pylint/checkers/variables.py",
+    "pylint/checkers/base/basic_checker.py",
+    "pylint/checkers/imports.py",
+    "pylint/checkers/classes/class_checker.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15254",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/tmpdir.py"
+   ],
+   "top": [
+    "src/_pytest/tmpdir.py",
+    "src/_pytest/_py/path.py",
+    "src/_pytest/pathlib.py",
+    "src/_pytest/legacypath.py",
+    "src/_pytest/cacheprovider.py",
+    "src/_pytest/pytester.py",
+    "src/_pytest/main.py",
+    "src/_pytest/assertion/rewrite.py",
+    "src/_pytest/config/__init__.py",
+    "src/_pytest/fixtures.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15341",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/pathlib.py"
+   ],
+   "top": [
+    "src/_pytest/pathlib.py",
+    "src/_pytest/_py/path.py",
+    "src/_pytest/tmpdir.py",
+    "src/_pytest/cacheprovider.py",
+    "src/_pytest/assertion/rewrite.py",
+    "src/_pytest/fixtures.py",
+    "src/_pytest/_py/error.py",
+    "src/_pytest/config/__init__.py",
+    "src/_pytest/legacypath.py",
+    "src/_pytest/main.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15410",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/_io/terminalwriter.py"
+   ],
+   "top": [
+    "src/_pytest/_io/terminalwriter.py",
+    "src/_pytest/config/__init__.py",
+    "src/_pytest/terminal.py",
+    "src/_pytest/_code/code.py",
+    "src/_pytest/logging.py",
+    "src/_pytest/helpconfig.py",
+    "src/_pytest/reports.py",
+    "src/_pytest/terminalprogress.py",
+    "doc/en/conf.py",
+    "src/_pytest/runner.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15471",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/pytester.py"
+   ],
+   "top": [
+    "src/_pytest/pytester.py",
+    "src/_pytest/legacypath.py",
+    "src/_pytest/_py/path.py",
+    "src/_pytest/monkeypatch.py",
+    "scripts/diff-assert-rewrite.py",
+    "src/_pytest/cacheprovider.py",
+    "src/_pytest/pathlib.py",
+    "src/_pytest/config/__init__.py",
+    "src/_pytest/tmpdir.py",
+    "src/_pytest/compat.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15483",
+   "rank": 6,
+   "gold": [
+    "src/_pytest/runner.py"
+   ],
+   "top": [
+    "src/_pytest/python.py",
+    "src/_pytest/fixtures.py",
+    "src/_pytest/_code/code.py",
+    "src/_pytest/unittest.py",
+    "src/_pytest/mark/structures.py",
+    "src/_pytest/runner.py",
+    "src/_pytest/nodes.py",
+    "src/_pytest/unraisableexception.py",
+    "src/_pytest/raises.py",
+    "src/_pytest/threadexception.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15487",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/main.py"
+   ],
+   "top": [
+    "src/_pytest/main.py",
+    "src/_pytest/pathlib.py",
+    "src/_pytest/python.py",
+    "src/_pytest/runner.py",
+    "src/_pytest/fixtures.py",
+    "src/_pytest/config/__init__.py",
+    "src/_pytest/_py/path.py",
+    "src/_pytest/cacheprovider.py",
+    "src/_pytest/nodes.py",
+    "src/_pytest/hookspec.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15583",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/outcomes.py"
+   ],
+   "top": [
+    "src/_pytest/outcomes.py",
+    "src/_pytest/skipping.py",
+    "src/_pytest/unittest.py",
+    "src/_pytest/subtests.py",
+    "src/pytest/__init__.py",
+    "src/_pytest/python.py",
+    "src/_pytest/reports.py",
+    "src/_pytest/nodes.py",
+    "src/_pytest/runner.py",
+    "src/_pytest/_code/code.py"
+   ]
+  },
+  {
+   "instance_id": "pytest-dev__pytest-15704",
+   "rank": 1,
+   "gold": [
+    "src/_pytest/_code/source.py"
+   ],
+   "top": [
+    "src/_pytest/_code/source.py",
+    "src/_pytest/_code/code.py",
+    "src/_pytest/nodes.py",
+    "src/_pytest/python.py",
+    "src/_pytest/_io/terminalwriter.py",
+    "src/_pytest/assertion/rewrite.py",
+    "src/_pytest/compat.py",
+    "src/_pytest/pytester.py",
+    "src/_pytest/unittest.py",
+    "src/_pytest/raises.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-34816",
+   "rank": 1,
+   "gold": [
+    "sklearn/callback/_scoring_monitor.py"
+   ],
+   "top": [
+    "sklearn/callback/_scoring_monitor.py",
+    "sklearn/model_selection/_search.py",
+    "sklearn/callback/_progressbar.py",
+    "examples/callbacks/plot_scoring_monitor.py",
+    "examples/release_highlights/plot_release_highlights_1_9_0.py",
+    "sklearn/callback/_transport.py",
+    "sklearn/utils/parallel.py",
+    "sklearn/utils/_testing.py",
+    "sklearn/model_selection/_validation.py",
+    "build_tools/update_environments_and_lock_files.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-34822",
+   "rank": 1,
+   "gold": [
+    "sklearn/preprocessing/_encoders.py"
+   ],
+   "top": [
+    "sklearn/preprocessing/_encoders.py",
+    "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+    "sklearn/preprocessing/_target_encoder.py",
+    "sklearn/utils/_encode.py",
+    "sklearn/tree/_classes.py",
+    "sklearn/preprocessing/_function_transformer.py",
+    "sklearn/compose/_column_transformer.py",
+    "sklearn/utils/estimator_checks.py",
+    "sklearn/preprocessing/_label.py",
+    "sklearn/utils/validation.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-34883",
+   "rank": 2,
+   "gold": [
+    "sklearn/utils/class_weight.py"
+   ],
+   "top": [
+    "sklearn/ensemble/_forest.py",
+    "sklearn/utils/class_weight.py",
+    "sklearn/tree/_classes.py",
+    "sklearn/linear_model/_logistic.py",
+    "sklearn/ensemble/_weight_boosting.py",
+    "sklearn/utils/estimator_checks.py",
+    "sklearn/svm/_base.py",
+    "sklearn/utils/validation.py",
+    "sklearn/metrics/_classification.py",
+    "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-35115",
+   "rank": 1,
+   "gold": [
+    "sklearn/neural_network/_multilayer_perceptron.py"
+   ],
+   "top": [
+    "sklearn/neural_network/_multilayer_perceptron.py",
+    "sklearn/linear_model/_glm/glm.py",
+    "sklearn/linear_model/_logistic.py",
+    "sklearn/linear_model/_stochastic_gradient.py",
+    "sklearn/neural_network/__init__.py",
+    "sklearn/multioutput.py",
+    "sklearn/neural_network/_stochastic_optimizers.py",
+    "sklearn/gaussian_process/_gpr.py",
+    "sklearn/neural_network/_rbm.py",
+    "sklearn/multiclass.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-35341",
+   "rank": 1,
+   "gold": [
+    "sklearn/frozen/_frozen.py"
+   ],
+   "top": [
+    "sklearn/frozen/_frozen.py",
+    "examples/frozen/plot_frozen_examples.py",
+    "sklearn/base.py",
+    "examples/release_highlights/plot_release_highlights_1_6_0.py",
+    "sklearn/utils/estimator_checks.py",
+    "sklearn/frozen/__init__.py",
+    "sklearn/utils/metaestimators.py",
+    "sklearn/ensemble/_base.py",
+    "sklearn/pipeline.py",
+    "sklearn/utils/_param_validation.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-35440",
+   "rank": 1,
+   "gold": [
+    "sklearn/utils/validation.py"
+   ],
+   "top": [
+    "sklearn/utils/validation.py",
+    "sklearn/utils/estimator_checks.py",
+    "sklearn/preprocessing/_data.py",
+    "sklearn/compose/_column_transformer.py",
+    "sklearn/preprocessing/_encoders.py",
+    "sklearn/utils/_dataframe.py",
+    "sklearn/feature_selection/_base.py",
+    "sklearn/linear_model/_base.py",
+    "sklearn/impute/_base.py",
+    "sklearn/utils/_array_api.py"
+   ]
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-35483",
+   "rank": 1,
+   "gold": [
+    "sklearn/linear_model/_glm/_newton_solver.py"
+   ],
+   "top": [
+    "sklearn/linear_model/_glm/_newton_solver.py",
+    "sklearn/linear_model/_glm/glm.py",
+    "sklearn/utils/optimize.py",
+    "sklearn/linear_model/_logistic.py",
+    "sklearn/linear_model/_least_angle.py",
+    "sklearn/gaussian_process/_gpr.py",
+    "sklearn/linear_model/_coordinate_descent.py",
+    "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+    "sklearn/linear_model/_linear_loss.py",
+    "sklearn/ensemble/_gb.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-30268",
+   "rank": 1,
+   "gold": [
+    "sympy/tensor/array/expressions/array_expressions.py"
+   ],
+   "top": [
+    "sympy/tensor/array/expressions/array_expressions.py",
+    "sympy/tensor/array/expressions/arrayexpr_derivatives.py",
+    "sympy/tensor/array/arrayop.py",
+    "sympy/tensor/array/expressions/from_array_to_matrix.py",
+    "sympy/tensor/functions.py",
+    "sympy/tensor/array/expressions/__init__.py",
+    "sympy/printing/pycode.py",
+    "sympy/physics/quantum/tensorproduct.py",
+    "sympy/tensor/array/expressions/from_matrix_to_array.py",
+    "sympy/tensor/array/expressions/from_indexed_to_array.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-30473",
+   "rank": 1,
+   "gold": [
+    "sympy/assumptions/refine.py"
+   ],
+   "top": [
+    "sympy/assumptions/refine.py",
+    "sympy/core/power.py",
+    "sympy/assumptions/handlers/sets.py",
+    "sympy/functions/elementary/exponential.py",
+    "sympy/assumptions/handlers/order.py",
+    "sympy/functions/elementary/complexes.py",
+    "sympy/assumptions/sathandlers.py",
+    "sympy/assumptions/handlers/ntheory.py",
+    "sympy/assumptions/handlers/calculus.py",
+    "sympy/logic/boolalg.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-30770",
+   "rank": 1,
+   "gold": [
+    "sympy/discrete/convolutions.py"
+   ],
+   "top": [
+    "sympy/discrete/convolutions.py",
+    "sympy/discrete/__init__.py",
+    "sympy/series/sequences.py",
+    "sympy/core/intfunc.py",
+    "sympy/integrals/integrals.py",
+    "sympy/discrete/transforms.py",
+    "sympy/discrete/recurrences.py",
+    "sympy/utilities/iterables.py",
+    "sympy/sets/handlers/functions.py",
+    "sympy/concrete/summations.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-30980",
+   "rank": 1,
+   "gold": [
+    "sympy/stats/stochastic_process_types.py"
+   ],
+   "top": [
+    "sympy/stats/stochastic_process_types.py",
+    "sympy/stats/crv.py",
+    "sympy/physics/control/lti.py",
+    "sympy/stats/rv.py",
+    "sympy/stats/crv_types.py",
+    "sympy/codegen/rewriting.py",
+    "sympy/assumptions/handlers/matrices.py",
+    "sympy/stats/__init__.py",
+    "sympy/stats/symbolic_multivariate_probability.py",
+    "sympy/stats/matrix_distributions.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-31155",
+   "rank": 1,
+   "gold": [
+    "sympy/physics/optics/waves.py"
+   ],
+   "top": [
+    "sympy/physics/optics/waves.py",
+    "sympy/physics/optics/utils.py",
+    "sympy/tensor/tensor.py",
+    "sympy/physics/optics/__init__.py",
+    "sympy/physics/optics/medium.py",
+    "sympy/vector/basisdependent.py",
+    "sympy/physics/vector/vector.py",
+    "sympy/simplify/fu.py",
+    "sympy/physics/control/lti.py",
+    "sympy/physics/optics/polarization.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-31177",
+   "rank": 1,
+   "gold": [
+    "sympy/ntheory/modular.py"
+   ],
+   "top": [
+    "sympy/ntheory/modular.py",
+    "sympy/polys/galoistools.py",
+    "sympy/ntheory/residue_ntheory.py",
+    "sympy/polys/modulargcd.py",
+    "sympy/solvers/solveset.py",
+    "sympy/crypto/crypto.py",
+    "sympy/polys/euclidtools.py",
+    "sympy/core/mod.py",
+    "sympy/polys/zippel.py",
+    "sympy/polys/domains/finitefield.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-31657",
+   "rank": 1,
+   "gold": [
+    "sympy/geometry/polygon.py"
+   ],
+   "top": [
+    "sympy/geometry/polygon.py",
+    "sympy/geometry/entity.py",
+    "sympy/geometry/ellipse.py",
+    "sympy/integrals/intpoly.py",
+    "sympy/geometry/util.py",
+    "sympy/functions/elementary/trigonometric.py",
+    "sympy/geometry/line.py",
+    "sympy/geometry/point.py",
+    "sympy/combinatorics/polyhedron.py",
+    "sympy/solvers/solvers.py"
+   ]
+  },
+  {
+   "instance_id": "sympy__sympy-31900",
+   "rank": 1,
+   "gold": [
+    "sympy/polys/domains/polynomialring.py"
+   ],
+   "top": [
+    "sympy/polys/domains/polynomialring.py",
+    "sympy/polys/domains/fractionfield.py",
+    "sympy/polys/fields.py",
+    "sympy/polys/domains/old_polynomialring.py",
+    "sympy/polys/domains/domain.py",
+    "sympy/polys/rings.py",
+    "sympy/polys/domains/old_fractionfield.py",
+    "sympy/polys/domains/powerseriesring.py",
+    "sympy/polys/domains/pythonintegerring.py",
+    "sympy/polys/constructor.py"
+   ]
+  }
+ ]
+}
