@@ -1,0 +1,7248 @@
+[
+ {
+  "instance_id": "astropy__astropy-20328",
+  "repo": "astropy/astropy",
+  "gold_files": [
+   "astropy/coordinates/baseframe.py"
+  ],
+  "gold_functions": [
+   [
+    "astropy/coordinates/baseframe.py",
+    "BaseCoordinateFrame.replicate"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 5,
+     "reason": "`replicate` unconditionally accesses `self.data`, which raises for a frame without data, instead of passing `None` through to `_replicate`.",
+     "quote": "return self._replicate(self.data, copy=copy, **kwargs)",
+     "path": "astropy/coordinates/baseframe.py",
+     "function": "BaseCoordinateFrame.replicate",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 8,
+   "dense": 5,
+   "hybrid": 3,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "astropy__astropy-20360",
+  "repo": "astropy/astropy",
+  "gold_files": [
+   "astropy/nddata/blocks.py"
+  ],
+  "gold_functions": [
+   [
+    "astropy/nddata/blocks.py",
+    "block_replicate"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The conservation branch divides the repeated input by an integer product, and that operation promotes narrow floating-point and complex dtypes under NumPy 2.",
+     "quote": "data = data / np.prod(block_size)",
+     "path": "astropy/nddata/blocks.py",
+     "function": "block_replicate",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "astropy__astropy-20403",
+  "repo": "astropy/astropy",
+  "gold_files": [
+   "astropy/convolution/convolve.py"
+  ],
+  "gold_functions": [
+   [
+    "astropy/convolution/convolve.py",
+    "convolve_fft"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The interpolation weight map is convolved with the signed kernel, so valid negative weights can occur; this branch treats every weight below a positive epsilon as having no weight and forces the result to zero.",
+     "quote": "rifft[bigimwt < 10 * np.finfo(bigimwt.dtype).eps] = 0.0",
+     "path": "astropy/convolution/convolve.py",
+     "function": "convolve_fft",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "astropy__astropy-20489",
+  "repo": "astropy/astropy",
+  "gold_files": [
+   "astropy/time/formats.py"
+  ],
+  "gold_functions": [
+   [
+    "astropy/time/formats.py",
+    "TimeString.str_kwargs"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 4,
+     "reason": "`np.nditer` defaults to memory order, so its yielded elements can differ from the C-order sequence assumed by callers that collect and reshape them.",
+     "quote": "        for iy, im, id, ihr, imin, isec, ifracsec in np.nditer(",
+     "path": "astropy/time/formats.py",
+     "function": "TimeString.str_kwargs",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 42,
+   "dense": 4,
+   "hybrid": 4,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "astropy__astropy-20789",
+  "repo": "astropy/astropy",
+  "gold_files": [
+   "astropy/io/fits/hdu/base.py"
+  ],
+  "gold_functions": [
+   [
+    "astropy/io/fits/hdu/base.py",
+    "_ValidHDU.add_checksum"
+   ],
+   [
+    "astropy/io/fits/hdu/base.py",
+    "_ValidHDU.add_datasum"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`_update_checksum()` recalculates checksums by calling `add_checksum()` without the existing custom comment, so `add_checksum()` supplies a new default timestamp comment during flush.",
+     "quote": "self.add_checksum(",
+     "path": "astropy/io/fits/hdu/base.py",
+     "function": "_ValidHDU._update_checksum",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 2
+  }
+ },
+ {
+  "instance_id": "astropy__astropy-20897",
+  "repo": "astropy/astropy",
+  "gold_files": [
+   "astropy/io/votable/converters.py"
+  ],
+  "gold_functions": [
+   [
+    "astropy/io/votable/converters.py",
+    "Complex.output"
+   ],
+   [
+    "astropy/io/votable/converters.py",
+    "VarArray.output"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 9,
+     "reason": "`NumericArray.output` converts the variable-length masked value with `np.asarray`, which drops its element mask, then formats using the separate field mask instead.",
+     "quote": "        value = np.asarray(value)",
+     "path": "astropy/io/votable/converters.py",
+     "function": "NumericArray.output",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 305,
+   "dense": 50,
+   "hybrid": 70,
+   "investigator": 50
+  }
+ },
+ {
+  "instance_id": "astropy__astropy-20968",
+  "repo": "astropy/astropy",
+  "gold_files": [
+   "astropy/coordinates/baseframe.py"
+  ],
+  "gold_functions": [
+   [
+    "astropy/coordinates/baseframe.py",
+    "BaseCoordinateFrame._infer_data"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 3,
+   "hybrid": 3,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 3,
+     "reason": "`_infer_data` uses the differential object's truth value to decide whether to attach it, so a zero-length differential is skipped.",
+     "quote": "        if differential_data:",
+     "path": "astropy/coordinates/baseframe.py",
+     "function": "BaseCoordinateFrame._infer_data",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 55,
+   "dense": 3,
+   "hybrid": 5,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37278",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/query.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/query.py",
+    "QuerySet.totally_ordered"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`totally_ordered` treats an `F()` annotation alias as a model field, so `get_field()` fails and the unique underlying field is never recognized.",
+     "quote": "                    field = opts.get_field(field_name)",
+     "path": "django/db/models/query.py",
+     "function": "QuerySet.totally_ordered",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37279",
+  "repo": "django/django",
+  "gold_files": [
+   "django/core/validators.py"
+  ],
+  "gold_functions": [],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "URLValidator checks the input against `unsafe_chars`, but that set currently omits the null character, allowing URLs containing `\\x00` through this validation path.",
+     "quote": "        if self.unsafe_chars.intersection(value):",
+     "path": "django/core/validators.py",
+     "function": "URLValidator.__call__",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  }
+ },
+ {
+  "instance_id": "django__django-37286",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/backends/base/schema.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/backends/base/schema.py",
+    "BaseDatabaseSchemaEditor._alter_field"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The `db_index` removal branch matches any BTREE index on the field but excludes only `Meta.indexes`, so MySQL also selects and drops the unique index backing the unchanged `UniqueConstraint`.",
+     "quote": "exclude=meta_index_names,",
+     "path": "django/db/backends/base/schema.py",
+     "function": "BaseDatabaseSchemaEditor._alter_field",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37289",
+  "repo": "django/django",
+  "gold_files": [
+   "django/contrib/gis/gdal/raster/source.py"
+  ],
+  "gold_functions": [
+   [
+    "django/contrib/gis/gdal/raster/source.py",
+    "GDALRaster.__del__"
+   ],
+   [
+    "django/contrib/gis/gdal/raster/source.py",
+    "GDALRaster.vsi_buffer"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The destructor unlinks every VSI-backed raster, regardless of whether it was opened read-only; it should limit deletion to writable rasters or in-memory VSI files.",
+     "quote": "        if self.is_vsi_based:",
+     "path": "django/contrib/gis/gdal/raster/source.py",
+     "function": "GDALRaster.__del__",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37291",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/fields/tuple_lookups.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/fields/tuple_lookups.py",
+    "TupleLookupMixin.get_lhs_str"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 4,
+     "reason": "This dispatch treats a QuerySet RHS as a direct value, sending it into tuple validation instead of resolving it as a subquery; the resulting error formatting iterates the F-expression lhs and hangs.",
+     "quote": "        if self.rhs_is_direct_value():",
+     "path": "django/db/models/fields/tuple_lookups.py",
+     "function": "TupleIn.get_prep_lookup",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 9,
+   "dense": 22,
+   "hybrid": 17,
+   "investigator": 22
+  }
+ },
+ {
+  "instance_id": "django__django-37296",
+  "repo": "django/django",
+  "gold_files": [
+   "django/urls/conf.py"
+  ],
+  "gold_functions": [
+   [
+    "django/urls/conf.py",
+    "_path"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The final branch in `_path()` raises the generic invalid-view error without including the received view\u2019s type.",
+     "quote": "\"view must be a callable or a list/tuple in the case of include().\"",
+     "path": "django/urls/conf.py",
+     "function": "_path",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37297",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/fields/json.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/fields/json.py",
+    "KeyTransform.as_oracle"
+   ],
+   [
+    "django/db/models/fields/json.py",
+    "KeyTransform.as_postgresql"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This converts a numeric key segment to an unrestricted Python integer and binds it to PostgreSQL\u2019s `jsonb ->` operator, so an oversized value is sent as `bigint` and causes the operator error.",
+     "quote": "            lookup = int(self.key_name)",
+     "path": "django/db/models/fields/json.py",
+     "function": "KeyTransform.as_postgresql",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 5,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37300",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/fields/related_descriptors.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/fields/related_descriptors.py",
+    "ForwardManyToOneDescriptor.get_prefetch_querysets"
+   ],
+   [
+    "django/db/models/fields/related_descriptors.py",
+    "ReverseOneToOneDescriptor.get_prefetch_querysets"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The forward FK prefetch path accepts a custom queryset without adding the parent instance hint, so routing can fall back to the default database.",
+     "quote": "            queryset = querysets[0]",
+     "path": "django/db/models/fields/related_descriptors.py",
+     "function": "ForwardManyToOneDescriptor.get_prefetch_querysets",
+     "quote_found": true
+    },
+    {
+     "candidate": 3,
+     "reason": "The reverse O2O prefetch path likewise accepts a custom queryset without adding the parent instance hint, causing it to miss the parent database routing.",
+     "quote": "            queryset = querysets[0]",
+     "path": "django/db/models/fields/related_descriptors.py",
+     "function": "ReverseOneToOneDescriptor.get_prefetch_querysets",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37304",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/migrations/serializer.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/migrations/serializer.py",
+    "TypeSerializer.serialize"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 56,
+   "dense": 7,
+   "hybrid": 8,
+   "investigator": 7
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [],
+   "missing": "Search for `TypeSerializer.serialize()` in `django/db/migrations/serializer.py`: it should reject or otherwise handle classes whose qualified name contains `<locals>` rather than emitting an invalid import path."
+  },
+  "function_ranks": {
+   "bm25": 3337,
+   "dense": 63,
+   "hybrid": 87,
+   "investigator": 63
+  }
+ },
+ {
+  "instance_id": "django__django-37309",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/base.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/base.py",
+    "Model.__eq__"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The equality check treats only `None` as an unset primary key, so composite tuples and `DatabaseDefault` values are compared as if the instances had set primary keys.",
+     "quote": "        if my_pk is None:",
+     "path": "django/db/models/base.py",
+     "function": "Model.__eq__",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 42,
+   "dense": 1,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37310",
+  "repo": "django/django",
+  "gold_files": [
+   "django/forms/widgets.py"
+  ],
+  "gold_functions": [
+   [
+    "django/forms/widgets.py",
+    "MediaAsset.__eq__"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The hash includes attributes while `__eq__()` can still consider an attributed asset equal to a string with the same path, producing unequal hashes for equal objects.",
+     "quote": "return hash(self._path) ^ hash(frozenset(self.attributes.items()))",
+     "path": "django/forms/widgets.py",
+     "function": "MediaAsset.__hash__",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 2
+  }
+ },
+ {
+  "instance_id": "django__django-37311",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/lookups.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/lookups.py",
+    "FieldGetDbPrepValueIterableMixin.get_prep_lookup"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The `any()` check iterates `self.rhs`, exhausting an iterator before the later loops attempt to prepare its values.",
+     "quote": "if any(hasattr(value, \"resolve_expression\") for value in self.rhs):",
+     "path": "django/db/models/lookups.py",
+     "function": "FieldGetDbPrepValueIterableMixin.get_prep_lookup",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37312",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/query.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/query.py",
+    "QuerySet.in_bulk"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "When the key field is absent, `in_bulk()` rebuilds the projection using only `values_select`, omitting selected annotations that are stored separately.",
+     "quote": "qs = qs.values(field_name, *self.query.values_select)",
+     "path": "django/db/models/query.py",
+     "function": "QuerySet.in_bulk",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37330",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/sql/query.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/sql/query.py",
+    "Query.set_values"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "`setup_joins()` builds the final transformer with `field.get_col(alias)`, which dereferences `field.model` and crashes for an unbound annotation output field.",
+     "quote": "            return field.get_col(alias)",
+     "path": "django/db/models/sql/query.py",
+     "function": "Query.setup_joins",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 6,
+   "dense": 6,
+   "hybrid": 6,
+   "investigator": 6
+  }
+ },
+ {
+  "instance_id": "django__django-37339",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/fields/__init__.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/fields/__init__.py",
+    "GenericIPAddressField.get_prep_value"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`get_prep_value()` checks whether the value contains a colon before converting it to a string, so an `IPv4Address` raises `TypeError` during save.",
+     "quote": "        if value and \":\" in value:",
+     "path": "django/db/models/fields/__init__.py",
+     "function": "GenericIPAddressField.get_prep_value",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37344",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/query.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/query.py",
+    "RelatedPopulator.__init__"
+   ],
+   [
+    "django/db/models/query.py",
+    "RelatedPopulator.populate"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 7,
+     "reason": "RelatedPopulator constructs the instances loaded through select_related() and passes along FETCH_PEERS, but does not establish shared peer tracking for those related instances.",
+     "quote": "        self.fetch_mode = fetch_mode",
+     "path": "django/db/models/query.py",
+     "function": "RelatedPopulator.__init__",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 3,
+   "dense": 7,
+   "hybrid": 6,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37348",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/fields/generated.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/fields/generated.py",
+    "GeneratedField.__init__"
+   ],
+   [
+    "django/db/models/fields/generated.py",
+    "GeneratedField._check_ignored_options"
+   ],
+   [
+    "django/db/models/fields/generated.py",
+    "GeneratedField.check"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 17,
+     "reason": "GeneratedField.deconstruct() inherits the explicit `null=True` option from the base field, so removing it appears as a field change to the migration autodetector even though nullability has no effect on generated columns.",
+     "quote": "name, path, args, kwargs = super().deconstruct()",
+     "path": "django/db/models/fields/generated.py",
+     "function": "GeneratedField.deconstruct",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 3,
+   "dense": 3,
+   "hybrid": 2,
+   "investigator": 4
+  }
+ },
+ {
+  "instance_id": "django__django-37352",
+  "repo": "django/django",
+  "gold_files": [
+   "django/utils/log.py"
+  ],
+  "gold_functions": [
+   [
+    "django/utils/log.py",
+    "ServerFormatter.uses_server_time"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This method detects `server_time` only in brace-style format strings, so percent-style formats never trigger its injection.",
+     "quote": "return self._fmt.find(\"{server_time}\") >= 0",
+     "path": "django/utils/log.py",
+     "function": "ServerFormatter.uses_server_time",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37357",
+  "repo": "django/django",
+  "gold_files": [
+   "django/contrib/admin/views/main.py"
+  ],
+  "gold_functions": [
+   [
+    "django/contrib/admin/views/main.py",
+    "ChangeList.get_filters"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`get_filters()` catches only `ValueError` from `datetime()` and computes the next year outside the `try`, so out-of-range years can escape as unhandled exceptions.",
+     "quote": "                    to_date = from_date.replace(year=from_date.year + 1)",
+     "path": "django/contrib/admin/views/main.py",
+     "function": "ChangeList.get_filters",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37361",
+  "repo": "django/django",
+  "gold_files": [
+   "django/contrib/auth/management/__init__.py"
+  ],
+  "gold_functions": [
+   [
+    "django/contrib/auth/management/__init__.py",
+    "rename_permissions_after_model_rename"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This function collects permissions for every rename before applying any updates, so a later rename in a chain queries for an intermediate codename that does not yet exist in the database.",
+     "quote": "        perms = Permission.objects.using(db).filter(",
+     "path": "django/contrib/auth/management/__init__.py",
+     "function": "rename_permissions_after_model_rename",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37376",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/functions/uuid.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/functions/uuid.py",
+    "UUID4.as_oracle"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "Oracle UUID4() is emitted directly as UUID(), whose uppercase hex result is stored differently from Django\u2019s lowercase UUID value used for the foreign key.",
+     "quote": "        return self.as_sql(compiler, connection, function=\"UUID\", **extra_context)",
+     "path": "django/db/models/functions/uuid.py",
+     "function": "UUID4.as_oracle",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37382",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/transaction.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/transaction.py",
+    "_non_atomic_requests"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "The decorator always creates a synchronous wrapper, so an async view returns a coroutine that the async handler does not await.",
+     "quote": "    def wrapper(*args, **kwargs):",
+     "path": "django/db/transaction.py",
+     "function": "_non_atomic_requests",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 3,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37386",
+  "repo": "django/django",
+  "gold_files": [
+   "django/contrib/admin/options.py"
+  ],
+  "gold_functions": [
+   [
+    "django/contrib/admin/options.py",
+    "InlineModelAdmin.get_formset"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The inline formset converts a configured value of 0 to sys.maxsize, so the protected-object display processes all objects instead of none.",
+     "quote": "            if self.delete_confirmation_max_display\n",
+     "path": "django/contrib/admin/options.py",
+     "function": "InlineModelAdmin.get_formset",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 5,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37395",
+  "repo": "django/django",
+  "gold_files": [
+   "django/utils/csp.py"
+  ],
+  "gold_functions": [
+   [
+    "django/utils/csp.py",
+    "build_policy"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 2
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [],
+   "missing": "Search for a new registered security check in django/core/checks/security/base.py that inspects SECURE_CSP and SECURE_CSP_REPORT_ONLY for directives whose only source is CSP.NONCE."
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 3,
+   "hybrid": 2,
+   "investigator": 3
+  }
+ },
+ {
+  "instance_id": "django__django-37403",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/fields/json.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/fields/json.py",
+    "JSONIn.resolve_expression_parameter"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This method assumes every SQLite expression has at least one bound parameter, but `Value(None, CharField())` compiles to SQL `NULL` with no parameters; its parameter adaptation can also mismatch the SQL placeholders.",
+     "quote": "and params[0] not in connection.ops.jsonfield_datatype_values",
+     "path": "django/db/models/fields/json.py",
+     "function": "JSONIn.resolve_expression_parameter",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37405",
+  "repo": "django/django",
+  "gold_files": [
+   "django/core/serializers/pyyaml.py"
+  ],
+  "gold_functions": [
+   [
+    "django/core/serializers/pyyaml.py",
+    "Serializer.end_serialization"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`sort_keys` is passed explicitly while `self.options` may also contain the caller\u2019s `sort_keys` value, causing `yaml.dump()` to receive the keyword twice.",
+     "quote": "            sort_keys=False,",
+     "path": "django/core/serializers/pyyaml.py",
+     "function": "Serializer.end_serialization",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37407",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/lookups.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/lookups.py",
+    "UUIDTextMixin.process_rhs"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This method reassigns `self.rhs` to a `Replace` expression during compilation, so compiling the same lookup again wraps the previously transformed rhs again.",
+     "quote": "            self.rhs = Replace(",
+     "path": "django/db/models/lookups.py",
+     "function": "UUIDTextMixin.process_rhs",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37417",
+  "repo": "django/django",
+  "gold_files": [
+   "django/views/generic/dates.py"
+  ],
+  "gold_functions": [
+   [
+    "django/views/generic/dates.py",
+    "DateMixin._make_single_date_lookup"
+   ],
+   [
+    "django/views/generic/dates.py",
+    "DayMixin._get_next_day"
+   ],
+   [
+    "django/views/generic/dates.py",
+    "WeekMixin._get_current_week"
+   ],
+   [
+    "django/views/generic/dates.py",
+    "_get_next_prev"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "For previous periods with `allow_empty=True`, subtracting one day from the interval start can overflow at `date.min` and is not caught.",
+     "quote": "            result = get_current(start - datetime.timedelta(days=1))",
+     "path": "django/views/generic/dates.py",
+     "function": "_get_next_prev",
+     "quote_found": true
+    },
+    {
+     "candidate": 5,
+     "reason": "At `date.max`, adding one day in `_get_next_day()` raises `OverflowError` without handling it.",
+     "quote": "        return date + datetime.timedelta(days=1)",
+     "path": "django/views/generic/dates.py",
+     "function": "DayMixin._get_next_day",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37423",
+  "repo": "django/django",
+  "gold_files": [
+   "django/contrib/sessions/backends/file.py"
+  ],
+  "gold_functions": [
+   [
+    "django/contrib/sessions/backends/file.py",
+    "SessionStore._expiry_date"
+   ],
+   [
+    "django/contrib/sessions/backends/file.py",
+    "SessionStore.load"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`_expiry_date()` returns a stored integer timeout directly instead of converting it to an absolute expiry date based on the file\u2019s last modification time, so the caller treats the timeout as remaining seconds.",
+     "quote": "return session_data.get(\"_session_expiry\") or (",
+     "path": "django/contrib/sessions/backends/file.py",
+     "function": "SessionStore._expiry_date",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37424",
+  "repo": "django/django",
+  "gold_files": [
+   "django/utils/cache.py"
+  ],
+  "gold_functions": [
+   [
+    "django/utils/cache.py",
+    "_to_tuple"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 3,
+     "reason": "`_to_tuple()` leaves whitespace before `=` in the directive name, so `max-age =300` is parsed under a different key and `get_max_age()` cannot find it.",
+     "quote": "        return t[0].lower(), t[1]",
+     "path": "django/utils/cache.py",
+     "function": "_to_tuple",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 106,
+   "dense": 3,
+   "hybrid": 5,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37427",
+  "repo": "django/django",
+  "gold_files": [
+   "django/contrib/contenttypes/fields.py"
+  ],
+  "gold_functions": [
+   [
+    "django/contrib/contenttypes/fields.py",
+    "create_generic_related_manager"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`_apply_rel_filters()` resolves the read router immediately and binds the queryset to that database, so an implicit routing choice becomes an explicit cross-database subquery constraint.",
+     "quote": "db = self._db or router.db_for_read(self.model, instance=self.instance)",
+     "path": "django/contrib/contenttypes/fields.py",
+     "function": "create_generic_related_manager",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37431",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/migrations/serializer.py"
+  ],
+  "gold_functions": [],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 5,
+   "dense": 1,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The factory dispatches values through the serializer registry, where frozendict falls through to the generic iterable serializer; it needs dedicated frozendict handling before that fallback.",
+     "quote": "    for type_, serializer_cls in Serializer._registry.items():",
+     "path": "django/db/migrations/serializer.py",
+     "function": "serializer_factory",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  }
+ },
+ {
+  "instance_id": "django__django-37432",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/query.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/query.py",
+    "QuerySet.select_for_update"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 9,
+     "reason": "`select_for_update()` sets the locking flag without first rejecting combined queries, so combined querysets reach compilation without the intended `NotSupportedError`.",
+     "quote": "        obj.query.select_for_update = True",
+     "path": "django/db/models/query.py",
+     "function": "QuerySet.select_for_update",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 9,
+   "hybrid": 5,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37433",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/query_utils.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/query_utils.py",
+    "Q.check"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 18,
+   "dense": 2,
+   "hybrid": 3,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 4,
+     "reason": "Q.check() logs the caught DatabaseError directly instead of passing its message through the escaping and trimming helper.",
+     "quote": "            logger.warning(\"Got a database error calling check() on %r: %s\", self, e)",
+     "path": "django/db/models/query_utils.py",
+     "function": "Q.check",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 17,
+   "dense": 4,
+   "hybrid": 6,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37442",
+  "repo": "django/django",
+  "gold_files": [
+   "django/core/serializers/jsonl.py"
+  ],
+  "gold_functions": [
+   [
+    "django/core/serializers/jsonl.py",
+    "Deserializer.__init__"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "For string input, this initializer uses `splitlines()`, which splits on Unicode separators that are valid inside JSON strings instead of only on the JSONL `\\n` record delimiter.",
+     "quote": "            stream_or_string = stream_or_string.splitlines()",
+     "path": "django/core/serializers/jsonl.py",
+     "function": "Deserializer.__init__",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37450",
+  "repo": "django/django",
+  "gold_files": [
+   "django/template/base.py"
+  ],
+  "gold_functions": [],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [],
+   "missing": "Search for the Lexer class-level definitions of `_raw_start_re`, `_comment_end_re`, and `_verbatim_end_re` in `django/template/base.py`; their whitespace requirements need to allow zero whitespace after `{%`."
+  }
+ },
+ {
+  "instance_id": "django__django-37463",
+  "repo": "django/django",
+  "gold_files": [
+   "django/forms/boundfield.py"
+  ],
+  "gold_functions": [
+   [
+    "django/forms/boundfield.py",
+    "BoundField.label_tag"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`label_tag()` appends the required CSS class directly to the caller-provided `attrs`, so repeated `legend_tag()` calls accumulate it.",
+     "quote": "attrs[\"class\"] += \" \" + self.form.required_css_class",
+     "path": "django/forms/boundfield.py",
+     "function": "BoundField.label_tag",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37467",
+  "repo": "django/django",
+  "gold_files": [
+   "django/http/response.py"
+  ],
+  "gold_functions": [
+   [
+    "django/http/response.py",
+    "HttpResponseBase.delete_cookie"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`delete_cookie()` adds `Secure` for existing secure prefixes but never adds `HttpOnly` for `__Http-` or `__Host-Http-`, so browsers reject the deletion cookie.",
+     "quote": "secure = key.startswith((\"__Secure-\", \"__Host-\")) or (",
+     "path": "django/http/response.py",
+     "function": "HttpResponseBase.delete_cookie",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37469",
+  "repo": "django/django",
+  "gold_files": [
+   "django/contrib/postgres/search.py"
+  ],
+  "gold_functions": [
+   [
+    "django/contrib/postgres/search.py",
+    "UTF8Dumper.dump"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 6,
+     "reason": "When escaping removes every character, `normalize_spaces()` can return `None`, which is then passed to the dumper instead of a string.",
+     "quote": "    return normalize_spaces(query)",
+     "path": "django/contrib/postgres/search.py",
+     "function": "psql_escape",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 5,
+   "dense": 4,
+   "hybrid": 4,
+   "investigator": 5
+  }
+ },
+ {
+  "instance_id": "django__django-37471",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/base.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/base.py",
+    "Model._check_related_fields"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 4,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This model-level check detects mixed on_delete variants but treats GenericRelation\u2019s DO_NOTHING as neither variant, so it misses the combination with DB_CASCADE that leaves generic rows orphaned.",
+     "quote": "elif on_delete != DO_NOTHING:",
+     "path": "django/db/models/base.py",
+     "function": "Model._check_related_fields",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 6,
+   "dense": 1,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37474",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/sql/query.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/sql/query.py",
+    "Query.clone"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 5,
+   "dense": 2,
+   "hybrid": 3,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 7,
+     "reason": "The shallow copy of `__dict__` leaves `selected` shared between cloned queries, so mutations made while compiling one clone affect the others.",
+     "quote": "obj.__dict__ = self.__dict__.copy()",
+     "path": "django/db/models/sql/query.py",
+     "function": "Query.clone",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 29,
+   "dense": 7,
+   "hybrid": 9,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37479",
+  "repo": "django/django",
+  "gold_files": [
+   "django/dispatch/dispatcher.py"
+  ],
+  "gold_functions": [
+   [
+    "django/dispatch/dispatcher.py",
+    "Signal.asend"
+   ],
+   [
+    "django/dispatch/dispatcher.py",
+    "Signal.asend_robust"
+   ],
+   [
+    "django/dispatch/dispatcher.py",
+    "Signal.send"
+   ],
+   [
+    "django/dispatch/dispatcher.py",
+    "Signal.send_robust"
+   ],
+   [
+    "django/dispatch/dispatcher.py",
+    "_restore_context"
+   ],
+   [
+    "django/dispatch/dispatcher.py",
+    "_run_parallel"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 8,
+     "reason": "`_run_parallel()` schedules each receiver coroutine as a separate task in a TaskGroup, causing async receivers to run concurrently instead of sequentially in registration order.",
+     "quote": "        async with asyncio.TaskGroup() as tg:",
+     "path": "django/dispatch/dispatcher.py",
+     "function": "_run_parallel",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37480",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/sql/query.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/sql/query.py",
+    "Query.set_values"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The error branch treats an empty `annotation_select` as proof that the alias needs promotion, even when annotations exist but a prior `values()` call masked them all.",
+     "quote": "                            if self.annotation_select:",
+     "path": "django/db/models/sql/query.py",
+     "function": "Query.set_values",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37491",
+  "repo": "django/django",
+  "gold_files": [
+   "django/contrib/gis/gdal/geojson.py"
+  ],
+  "gold_functions": [
+   [
+    "django/contrib/gis/gdal/geojson.py",
+    "ExternalCRSBlocker.check"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 3,
+     "reason": "`check()` calls `json.loads()` without catching `RecursionError`, so deeply nested GeoJSON escapes the validation path instead of becoming a handled `ValueError`.",
+     "quote": "        value_dict = json.loads(value)",
+     "path": "django/contrib/gis/gdal/geojson.py",
+     "function": "ExternalCRSBlocker.check",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 3,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37499",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/query.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/query.py",
+    "QuerySet.contains"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "This is the QuerySet.contains() check whose error text is explicitly named in the issue and should refer to objects without a primary key.",
+     "quote": "raise ValueError(\"QuerySet.contains() cannot be used on unsaved objects.\")",
+     "path": "django/db/models/query.py",
+     "function": "QuerySet.contains",
+     "quote_found": true
+    },
+    {
+     "candidate": 1,
+     "reason": "This method checks a related object's primary key but describes the failure as an unsaved object, matching one of the messages proposed for rewording.",
+     "quote": "\"%s() prohibited to prevent data loss due to unsaved \" ",
+     "path": "django/db/models/base.py",
+     "function": "Model._prepare_related_fields_for_save",
+     "quote_found": true
+    },
+    {
+     "candidate": 3,
+     "reason": "This method checks whether the primary key is set but calls the instance unsaved in its error text.",
+     "quote": "\"Unsaved model instance %r cannot be used in an ORM query.\" % self",
+     "path": "django/db/models/base.py",
+     "function": "Model.prepare_database_save",
+     "quote_found": true
+    },
+    {
+     "candidate": 6,
+     "reason": "This method checks the primary key and uses the listed get_next/get_previous wording that the issue proposes to clarify.",
+     "quote": "raise ValueError(\"get_next/get_previous cannot be used on unsaved objects.\")",
+     "path": "django/db/models/base.py",
+     "function": "Model._get_next_or_previous_by_FIELD",
+     "quote_found": true
+    },
+    {
+     "candidate": 9,
+     "reason": "This descriptor checks whether the primary key is set but describes the instance as unsaved in its deferred-field error.",
+     "quote": "\"from an unsaved model.\"",
+     "path": "django/db/models/query_utils.py",
+     "function": "DeferredAttribute.__get__",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37505",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/sql/compiler.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/sql/compiler.py",
+    "SQLCompiler.get_order_by"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "When combined-query ordering adds a related-field ordering column, this calls add_select_col() even though a default model query can have query.selected set to None, triggering the reported TypeError.",
+     "quote": "                    self.query.add_select_col(resolved, col_alias)",
+     "path": "django/db/models/sql/compiler.py",
+     "function": "SQLCompiler.get_order_by",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 6,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37513",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/fields/related_descriptors.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/fields/related_descriptors.py",
+    "ForwardManyToOneDescriptor.__get__"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The fetch-mode branch returns the cached related value immediately, bypassing the non-null check below when the related row is missing.",
+     "quote": "                return self.field.get_cached_value(instance)",
+     "path": "django/db/models/fields/related_descriptors.py",
+     "function": "ForwardManyToOneDescriptor.__get__",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37519",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/backends/base/schema.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/backends/base/schema.py",
+    "BaseDatabaseSchemaEditor._delete_composed_index"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The deferred-SQL search matches any statement referencing the table and columns, then removes it without checking that its name is the unique_together constraint; it can therefore remove an index or foreign key, or raise when that statement lacks a `columns` part.",
+     "quote": "and deferred.parts[\"columns\"].columns == columns",
+     "path": "django/db/backends/base/schema.py",
+     "function": "BaseDatabaseSchemaEditor._delete_composed_index",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37520",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/expressions.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/expressions.py",
+    "NegatedExpression.as_sql"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 4,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The fallback CASE expression converts a NULL operand to 0 through its ELSE branch, so it should be changed to preserve NULL explicitly.",
+     "quote": "return f\"CASE WHEN {sql} = 0 THEN 1 ELSE 0 END\", params",
+     "path": "django/db/models/expressions.py",
+     "function": "NegatedExpression.as_sql",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 27,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37521",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/backends/sqlite3/base.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/backends/sqlite3/base.py",
+    "DatabaseWrapper.get_new_connection"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "This function treats every non-memory database name as a filesystem path and creates its parent directories before connecting, so a `file:` SQLite URI produces the unwanted directory tree.",
+     "quote": "Path(conn_params[\"database\"]).parent.mkdir(exist_ok=True, parents=True)",
+     "path": "django/db/backends/sqlite3/base.py",
+     "function": "DatabaseWrapper.get_new_connection",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37525",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/sql/query.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/sql/query.py",
+    "Query.names_to_path"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`names_to_path()` resolves any unmatched path component against the base query\u2019s annotations, even after a relation; that annotation lookup must be restricted to `pos == 0`.",
+     "quote": "                if name in self.annotations:",
+     "path": "django/db/models/sql/query.py",
+     "function": "Query.names_to_path",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37536",
+  "repo": "django/django",
+  "gold_files": [
+   "django/contrib/admin/views/main.py"
+  ],
+  "gold_functions": [
+   [
+    "django/contrib/admin/views/main.py",
+    "ChangeList.apply_select_related"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This method adds every displayed many-to-one field to the automatic `select_related()` list without checking whether the root queryset has deferred that field, causing the conflicting query.",
+     "quote": "fields.append(field_name)",
+     "path": "django/contrib/admin/views/main.py",
+     "function": "ChangeList.get_select_related_fields",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 32,
+   "dense": 3,
+   "hybrid": 5,
+   "investigator": 3
+  }
+ },
+ {
+  "instance_id": "django__django-37538",
+  "repo": "django/django",
+  "gold_files": [
+   "django/http/request.py"
+  ],
+  "gold_functions": [
+   [
+    "django/http/request.py",
+    "HttpRequest.accepted_types"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`accepted_types` constructs `MediaType` directly from each client-supplied Accept token without catching `ValueError` or `UnicodeError`, so a malformed range crashes callers that access it.",
+     "quote": "                if token.strip() and (media_type := MediaType(token)).quality != 0",
+     "path": "django/http/request.py",
+     "function": "HttpRequest.accepted_types",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37555",
+  "repo": "django/django",
+  "gold_files": [
+   "django/http/request.py"
+  ],
+  "gold_functions": [
+   [
+    "django/http/request.py",
+    "HttpRequest._load_post_and_files"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 13,
+   "dense": 4,
+   "hybrid": 4,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 5,
+     "reason": "The non-UTF-8 charset check raises `BadRequest` without marking POST parsing as failed, so the CSRF decorator\u2019s later access to `request.POST` retries the same parse and raises again.",
+     "quote": "                raise BadRequest(",
+     "path": "django/http/request.py",
+     "function": "HttpRequest._load_post_and_files",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 13,
+   "dense": 5,
+   "hybrid": 5,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37578",
+  "repo": "django/django",
+  "gold_files": [
+   "django/utils/timesince.py"
+  ],
+  "gold_functions": [
+   [
+    "django/utils/timesince.py",
+    "timesince"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The month-shift pivot uses a fixed month-length table, so it treats February as 28 days even in leap years; that makes the pivot February 28 and adds an extra day to the remainder.",
+     "quote": "            min(MONTHS_DAYS[pivot_month - 1], d.day),",
+     "path": "django/utils/timesince.py",
+     "function": "timesince",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37604",
+  "repo": "django/django",
+  "gold_files": [
+   "django/core/management/commands/listurls.py"
+  ],
+  "gold_functions": [
+   [
+    "django/core/management/commands/listurls.py",
+    "Command.get_url_patterns"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 7,
+   "dense": 1,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`get_url_patterns()` builds the displayed path from `__module__` and `__name__` without unwrapping partials, so it drops enclosing class names and reports `functools.partial` for partial views.",
+     "quote": "                getattr(view_func, \"__name__\", view_func.__class__.__name__),",
+     "path": "django/core/management/commands/listurls.py",
+     "function": "Command.get_url_patterns",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 10,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "django__django-37607",
+  "repo": "django/django",
+  "gold_files": [
+   "django/db/models/lookups.py"
+  ],
+  "gold_functions": [
+   [
+    "django/db/models/lookups.py",
+    "In.get_prep_lookup"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The unhashable-item fallback removes None but never sets rhs_contains_none, so Query.build_filter() does not add the IS NULL clause.",
+     "quote": "                rhs = [r for r in self.rhs if r is not None]",
+     "path": "django/db/models/lookups.py",
+     "function": "In.get_prep_lookup",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "matplotlib__matplotlib-32219",
+  "repo": "matplotlib/matplotlib",
+  "gold_files": [
+   "lib/matplotlib/collections.py"
+  ],
+  "gold_functions": [
+   [
+    "lib/matplotlib/collections.py",
+    "Collection.draw"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 103,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 7,
+     "reason": "Collection.draw sends the collection to a renderer even when its offsets are empty, allowing the single-path marker path to be emitted at the origin when clipping is disabled.",
+     "quote": "            renderer.draw_markers(",
+     "path": "lib/matplotlib/collections.py",
+     "function": "Collection.draw",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 314,
+   "dense": 7,
+   "hybrid": 7,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "matplotlib__matplotlib-32327",
+  "repo": "matplotlib/matplotlib",
+  "gold_files": [
+   "lib/matplotlib/widgets.py"
+  ],
+  "gold_functions": [
+   [
+    "lib/matplotlib/widgets.py",
+    "_SelectorWidget.release"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 5,
+     "reason": "`release` calls the selector callback through `_release` before clearing `_eventpress`, so an exception from the callback skips the cleanup and leaves the selector in a pressed state.",
+     "quote": "            self._release(event)",
+     "path": "lib/matplotlib/widgets.py",
+     "function": "_SelectorWidget.release",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 10,
+   "dense": 5,
+   "hybrid": 5,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "matplotlib__matplotlib-32545",
+  "repo": "matplotlib/matplotlib",
+  "gold_files": [
+   "lib/matplotlib/axes/_axes.py"
+  ],
+  "gold_functions": [
+   [
+    "lib/matplotlib/axes/_axes.py",
+    "Axes._pcolorargs"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The `auto` branch fails to recognize the reported grid as matching the data dimensions, falls back to `flat`, and then triggers the flat-shading dimension check.",
+     "quote": "if ncols == Nx and nrows == Ny:",
+     "path": "lib/matplotlib/axes/_axes.py",
+     "function": "Axes._pcolorargs",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "matplotlib__matplotlib-32574",
+  "repo": "matplotlib/matplotlib",
+  "gold_files": [
+   "lib/matplotlib/ticker.py"
+  ],
+  "gold_functions": [
+   [
+    "lib/matplotlib/ticker.py",
+    "FixedLocator.__init__"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [],
+   "missing": "Search for `FixedLocator`'s constructor or location-setting code: it should explicitly reject or handle non-finite tick locations when they are configured, rather than letting them reach `ScalarFormatter` during rendering."
+  },
+  "function_ranks": {
+   "bm25": 476,
+   "dense": 43,
+   "hybrid": 55,
+   "investigator": 43
+  }
+ },
+ {
+  "instance_id": "matplotlib__matplotlib-32599",
+  "repo": "matplotlib/matplotlib",
+  "gold_files": [
+   "lib/matplotlib/colors.py"
+  ],
+  "gold_functions": [
+   [
+    "lib/matplotlib/colors.py",
+    "_make_norm_from_scale"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 21,
+   "dense": 4,
+   "hybrid": 4,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 11,
+     "reason": "When autoscaling a LogNorm over data with a single positive value, vmin equals vmax and this early return maps every input\u2014including invalid zero values\u2014to the same unmasked normalized value; adding a colorbar expands the limits and avoids the faulty branch.",
+     "quote": "return np.full_like(value, 0)",
+     "path": "lib/matplotlib/colors.py",
+     "function": "_make_norm_from_scale",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 248,
+   "dense": 11,
+   "hybrid": 13,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "matplotlib__matplotlib-32662",
+  "repo": "matplotlib/matplotlib",
+  "gold_files": [
+   "lib/matplotlib/streamplot.py"
+  ],
+  "gold_functions": [
+   [
+    "lib/matplotlib/streamplot.py",
+    "_get_integrator"
+   ],
+   [
+    "lib/matplotlib/streamplot.py",
+    "interpgrid"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`_get_integrator` interpolates the masked `speed`, `u`, and `v` arrays at every integration step; converting them once to NaN-filled ndarrays and using scalar interpolation here addresses the repeated masked-array indexing.",
+     "quote": "ui = interpgrid(u, xi, yi)",
+     "path": "lib/matplotlib/streamplot.py",
+     "function": "_get_integrator",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "matplotlib__matplotlib-32686",
+  "repo": "matplotlib/matplotlib",
+  "gold_files": [
+   "lib/matplotlib/category.py"
+  ],
+  "gold_functions": [],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "UnitData initializes and stores the itertools.count object that is included when a categorical axis is pickled; it needs to store or reconstruct the count without pickling that object.",
+     "quote": "        self._counter = itertools.count()",
+     "path": "lib/matplotlib/category.py",
+     "function": "UnitData.__init__",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  }
+ },
+ {
+  "instance_id": "matplotlib__matplotlib-32735",
+  "repo": "matplotlib/matplotlib",
+  "gold_files": [
+   "lib/matplotlib/colorizer.py"
+  ],
+  "gold_functions": [
+   [
+    "lib/matplotlib/colorizer.py",
+    "_ColorizerInterface.get_clim"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "`get_clim()` checks `self._colorizer` but then reads `self.colorizer`, which is not defined on a plain `ScalarMappable`; it should read `_colorizer` consistently.",
+     "quote": "        return self.colorizer.norm.vmin, self.colorizer.norm.vmax",
+     "path": "lib/matplotlib/colorizer.py",
+     "function": "_ColorizerInterface.get_clim",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pydata__xarray-11539",
+  "repo": "pydata/xarray",
+  "gold_files": [
+   "xarray/namedarray/parallelcompat.py"
+  ],
+  "gold_functions": [
+   [
+    "xarray/namedarray/parallelcompat.py",
+    "get_chunked_array_type"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "It classifies arrays by their exact Python type and raises when those types differ, even if one chunk manager recognizes both arrays.",
+     "quote": "    chunked_array_types = {type(a) for a in chunked_arrays}",
+     "path": "xarray/namedarray/parallelcompat.py",
+     "function": "get_chunked_array_type",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pydata__xarray-11567",
+  "repo": "pydata/xarray",
+  "gold_files": [
+   "xarray/namedarray/parallelcompat.py"
+  ],
+  "gold_functions": [
+   [
+    "xarray/namedarray/parallelcompat.py",
+    "ChunkManagerEntrypoint.rechunk"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 5,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 2
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "When `dims` is omitted, it uses only the requested chunk keys, then zips those against the full array shape with `strict=True`; rechunking a subset of dimensions therefore raises the reported length-mismatch error.",
+     "quote": "dims = chunks.keys() if dims is None else dims",
+     "path": "xarray/namedarray/utils.py",
+     "function": "_get_chunk",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 2
+  }
+ },
+ {
+  "instance_id": "pydata__xarray-11813",
+  "repo": "pydata/xarray",
+  "gold_files": [
+   "xarray/core/datatree.py"
+  ],
+  "gold_functions": [
+   [
+    "xarray/core/datatree.py",
+    "DatasetView.__init__"
+   ],
+   [
+    "xarray/core/datatree.py",
+    "DatasetView.map"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The method documentation says the callback receives a `Dataset` but does not explain that `node.dataset` is an immutable view or that callers may need to copy it before mutation.",
+     "quote": "            `func(node.dataset, *args, **kwargs) -> Dataset`.",
+     "path": "xarray/core/datatree.py",
+     "function": "DataTree.map_over_datasets",
+     "quote_found": true
+    },
+    {
+     "candidate": 4,
+     "reason": "The shared function implementation passes each node\u2019s immutable dataset view to the callback, so its documentation should make that behavior and the need to copy before mutation explicit.",
+     "quote": "        node_dataset_args = [arg.dataset for arg in node_tree_args]",
+     "path": "xarray/core/datatree_mapping.py",
+     "function": "map_over_datasets",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 17,
+   "dense": 12,
+   "hybrid": 9,
+   "investigator": 12
+  }
+ },
+ {
+  "instance_id": "pydata__xarray-11899",
+  "repo": "pydata/xarray",
+  "gold_files": [
+   "xarray/computation/rolling.py"
+  ],
+  "gold_functions": [
+   [
+    "xarray/computation/rolling.py",
+    "DataArrayRolling._unpad_window_index"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 5,
+     "reason": "The unpadding step subtracts the left-edge padding count from every argmin/argmax result, including results where a sentinel tie made the reduction select padding and produce a negative index.",
+     "quote": "return result.copy(data=result.data - n_pad)",
+     "path": "xarray/computation/rolling.py",
+     "function": "DataArrayRolling._unpad_window_index",
+     "quote_found": true
+    },
+    {
+     "candidate": 3,
+     "reason": "The flox adapter forwards `min_count` without conditioning it on `skipna` or the input dtype, so integer groupby reductions apply it despite xarray's documented semantics.",
+     "quote": "if \"min_count\" in kwargs:",
+     "path": "xarray/core/groupby.py",
+     "function": "GroupBy._flox_reduce",
+     "quote_found": true
+    },
+    {
+     "candidate": 2,
+     "reason": "The bottleneck path reverses arg indices, which gives the opposite tie choice from NumPy for rolling argmin/argmax.",
+     "quote": "values = self.window[0] - 1 - values",
+     "path": "xarray/computation/rolling.py",
+     "function": "DataArrayRolling._bottleneck_reduce",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 97,
+   "dense": 5,
+   "hybrid": 7,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pydata__xarray-12030",
+  "repo": "pydata/xarray",
+  "gold_files": [
+   "xarray/core/indexing.py"
+  ],
+  "gold_functions": [
+   [
+    "xarray/core/indexing.py",
+    "PandasIndexingAdapter.__array__"
+   ],
+   [
+    "xarray/core/indexing.py",
+    "PandasIndexingAdapter._convert_scalar"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 12,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "The array conversion reads `array.values`, which strips timezone information from a timezone-aware pandas index before converting it to the requested dtype.",
+     "quote": "return np.asarray(array.values, dtype=dtype, copy=copy)",
+     "path": "xarray/core/indexing.py",
+     "function": "PandasIndexingAdapter.__array__",
+     "quote_found": true
+    },
+    {
+     "candidate": 1,
+     "reason": "Scalar indexing converts a timezone-aware `pd.Timestamp` to timezone-naive `datetime64`, causing `.item()` on the selected value to lose its timezone.",
+     "quote": "item = np.asarray(item.to_datetime64())",
+     "path": "xarray/core/indexing.py",
+     "function": "PandasIndexingAdapter._convert_scalar",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 14,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pydata__xarray-12031",
+  "repo": "pydata/xarray",
+  "gold_files": [
+   "xarray/core/dataset.py"
+  ],
+  "gold_functions": [
+   [
+    "xarray/core/dataset.py",
+    "Dataset._integrate_one"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 2
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The adjacent cumulative-integral samples are added in the input dtype before scaling, so small integers can overflow and booleans use logical addition semantics.",
+     "quote": "    integrand = dx * 0.5 * (y[tuple(slice1)] + y[tuple(slice2)])",
+     "path": "xarray/core/duck_array_ops.py",
+     "function": "cumulative_trapezoid",
+     "quote_found": true
+    },
+    {
+     "candidate": 2,
+     "reason": "The adjacent samples are added in the input dtype before scaling, causing overflow for small integers and incorrect results for boolean data.",
+     "quote": "    integrand = dx * 0.5 * (y[tuple(slice1)] + y[tuple(slice2)])",
+     "path": "xarray/core/duck_array_ops.py",
+     "function": "trapz",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 40,
+   "dense": 3,
+   "hybrid": 5,
+   "investigator": 3
+  }
+ },
+ {
+  "instance_id": "pydata__xarray-12034",
+  "repo": "pydata/xarray",
+  "gold_files": [
+   "xarray/backends/file_manager.py"
+  ],
+  "gold_functions": [
+   [
+    "xarray/backends/file_manager.py",
+    "CachingFileManager.__init__"
+   ],
+   [
+    "xarray/backends/file_manager.py",
+    "CachingFileManager._make_key"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 21,
+   "dense": 3,
+   "hybrid": 4,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 3,
+     "reason": "The cache key is built from the opener arguments, which include the path but not the file\u2019s inode, so a replacement at the same path can reuse the old open handle.",
+     "quote": "            self._args,",
+     "path": "xarray/backends/file_manager.py",
+     "function": "CachingFileManager._make_key",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 134,
+   "dense": 3,
+   "hybrid": 4,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pydata__xarray-12047",
+  "repo": "pydata/xarray",
+  "gold_files": [
+   "xarray/indexes/range_index.py"
+  ],
+  "gold_functions": [
+   [
+    "xarray/indexes/range_index.py",
+    "RangeCoordinateTransform.equals"
+   ],
+   [
+    "xarray/indexes/range_index.py",
+    "RangeIndex.equals"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 3
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 11,
+     "reason": "`_need_reindex` treats indexes as equal using the default comparison, so `join=\"exact\"` never reaches the error path for RangeIndexes that differ only beyond the tolerance.",
+     "quote": "if not indexes_all_equal(cmp_indexes, self.exclude_dims):",
+     "path": "xarray/structure/alignment.py",
+     "function": "Aligner._need_reindex",
+     "quote_found": true
+    },
+    {
+     "candidate": 20,
+     "reason": "`indexes_all_equal` compares same-type indexes through the default equality wrapper and has no way to request the strict comparison required for exact alignment.",
+     "quote": "index_equals_func = _wrap_index_equals(indexes[0])",
+     "path": "xarray/core/indexes.py",
+     "function": "indexes_all_equal",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 15,
+   "hybrid": 5,
+   "investigator": 16
+  }
+ },
+ {
+  "instance_id": "pydata__xarray-12113",
+  "repo": "pydata/xarray",
+  "gold_files": [
+   "xarray/core/missing.py"
+  ],
+  "gold_functions": [
+   [
+    "xarray/core/missing.py",
+    "_get_interpolator"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 39,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 3,
+     "reason": "The barycentric branch constructs SciPy\u2019s interpolator without an explicit RNG, allowing it to use the legacy global RNG path that triggers the NumPy warning.",
+     "quote": "kwargs.update(axis=-1)",
+     "path": "xarray/core/missing.py",
+     "function": "_get_interpolator",
+     "quote_found": true
+    },
+    {
+     "candidate": 7,
+     "reason": "This is DataTree\u2019s custom Dask postcompute path, which rebuilds the tree from worker results and is a plausible source of the reported DataTree compute worker crash.",
+     "quote": "node_results = [next(results_iter) for _ in range(n_results)]",
+     "path": "xarray/core/datatree.py",
+     "function": "DataTree._dask_postcompute",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 51,
+   "dense": 3,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pydata__xarray-12152",
+  "repo": "pydata/xarray",
+  "gold_files": [
+   "xarray/core/groupby.py"
+  ],
+  "gold_functions": [
+   [
+    "xarray/core/groupby.py",
+    "GroupBy._first_or_last"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The `all(...)` shortcut returns the original object when `group_indices` is empty, which can happen for chunked grouping and skips the first-value reduction.",
+     "quote": "        if all(",
+     "path": "xarray/core/groupby.py",
+     "function": "GroupBy._first_or_last",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 137,
+   "dense": 1,
+   "hybrid": 3,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-14909",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/monkeypatch.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/monkeypatch.py",
+    "MonkeyPatch.delattr"
+   ],
+   [
+    "src/_pytest/monkeypatch.py",
+    "MonkeyPatch.delitem"
+   ],
+   [
+    "src/_pytest/monkeypatch.py",
+    "MonkeyPatch.setitem"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`delattr` records the old value before calling `delattr`, so a failed deletion leaves an undo entry for a change that never occurred.",
+     "quote": "            self._setattr.append((target, name, oldval))",
+     "path": "src/_pytest/monkeypatch.py",
+     "function": "MonkeyPatch.delattr",
+     "quote_found": true
+    },
+    {
+     "candidate": 5,
+     "reason": "`setitem` appends an undo entry before assigning, so a failed assignment leaves a stale entry.",
+     "quote": "        self._setitem.append((dic, name, dic.get(name, NOTSET)))",
+     "path": "src/_pytest/monkeypatch.py",
+     "function": "MonkeyPatch.setitem",
+     "quote_found": true
+    },
+    {
+     "candidate": 2,
+     "reason": "`delitem` appends an undo entry before deleting, so a failed deletion leaves a stale entry.",
+     "quote": "            self._setitem.append((dic, name, dic.get(name, NOTSET)))",
+     "path": "src/_pytest/monkeypatch.py",
+     "function": "MonkeyPatch.delitem",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-14940",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/_code/code.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/_code/code.py",
+    "_filter_tracebackexception"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "It matches filtered traceback entries by source location, so a visible occurrence can cause a hidden recursive frame at the same location to be retained.",
+     "quote": "            (str(entry.frame.code.path), entry._rawentry.tb_lineno)",
+     "path": "src/_pytest/_code/code.py",
+     "function": "_filter_tracebackexception",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 13,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-14942",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/fixtures.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/fixtures.py",
+    "FixtureLookupError.formatrepr"
+   ],
+   [
+    "src/_pytest/fixtures.py",
+    "FixtureManager.__init__"
+   ],
+   [
+    "src/_pytest/fixtures.py",
+    "FixtureManager._getautousenames"
+   ],
+   [
+    "src/_pytest/fixtures.py",
+    "FixtureManager._getusefixturesnames"
+   ],
+   [
+    "src/_pytest/fixtures.py",
+    "FixtureManager._matchfactories"
+   ],
+   [
+    "src/_pytest/fixtures.py",
+    "FixtureManager._register_fixture"
+   ],
+   [
+    "src/_pytest/fixtures.py",
+    "FixtureManager.getfixturedefs"
+   ],
+   [
+    "src/_pytest/fixtures.py",
+    "FixtureRequest._get_active_fixturedef"
+   ],
+   [
+    "src/_pytest/fixtures.py",
+    "_showfixtures_main"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The visibility comparison walks the candidate node\u2019s parent chain on each comparison, making repeated fixture registration and ordering expensive for class-heavy suites.",
+     "quote": "candidate.node is not other.node and other.node in candidate.node.iter_parents()",
+     "path": "src/_pytest/fixtures.py",
+     "function": "is_visibility_more_specific",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 4,
+   "dense": 5,
+   "hybrid": 3,
+   "investigator": 5
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-15043",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/cacheprovider.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/cacheprovider.py",
+    "Cache.set"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The file-opening `try` ends before the context manager, so `OSError` from writing or closing escapes instead of triggering the warning handler.",
+     "quote": "                f.write(data)",
+     "path": "src/_pytest/cacheprovider.py",
+     "function": "Cache.set",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-15132",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/faulthandler.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/faulthandler.py",
+    "pytest_addoption"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 5,
+     "reason": "The option is registered without a type, so it defaults to string validation in TOML mode despite its float default; registering it as `float` lets native TOML integers and floats pass.",
+     "quote": "    parser.addini(\"faulthandler_timeout\", help_timeout, default=0.0)",
+     "path": "src/_pytest/faulthandler.py",
+     "function": "pytest_addoption",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 3,
+   "dense": 5,
+   "hybrid": 4,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-15172",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/_io/pprint.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/_io/pprint.py",
+    "PrettyPrinter._pprint_ordered_dict"
+   ],
+   [
+    "src/_pytest/_io/pprint.py",
+    "PrettyPrinter._safe_repr"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [],
+   "missing": "Search for the `PrettyPrinter._dispatch` registrations and add a handler for the built-in `frozendict` that formats its items across lines."
+  },
+  "function_ranks": {
+   "bm25": 4,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-15281",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/fixtures.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/fixtures.py",
+    "FixtureManager._find_wrapped_fixture_def"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 6,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The mock guard skips only objects whose `_mock_name` is non-None, so `unittest.mock.call` reaches `inspect.unwrap` and its endlessly generated `__wrapped__` chain is traversed up to the recursion limit.",
+     "quote": "if safe_getattr(obj, \"_mock_name\", None) is not None:",
+     "path": "src/_pytest/fixtures.py",
+     "function": "FixtureManager._find_wrapped_fixture_def",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-15366",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/skipping.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/skipping.py",
+    "evaluate_skip_marks"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The heuristic runs in `evaluate_skip_marks` after positional and keyword reasons are combined, so it warns for keyword `reason=` values as well; this is where the check should be restricted to positional arguments and the warning can suggest using `reason=` to disable it.",
+     "quote": "        reason = mark.args[0] if mark.args else mark.kwargs.get(\"reason\")",
+     "path": "src/_pytest/skipping.py",
+     "function": "evaluate_skip_marks",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-15432",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/monkeypatch.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/monkeypatch.py",
+    "MonkeyPatch.setenv"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The prepend branch checks only whether the variable exists, so an empty value is still appended after the separator.",
+     "quote": "        if prepend and name in os.environ:",
+     "path": "src/_pytest/monkeypatch.py",
+     "function": "MonkeyPatch.setenv",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-15436",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/fixtures.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/fixtures.py",
+    "FixtureDef.execute"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The guard uses the fixture\u2019s declared scope, so a function-scoped fixture promoted to module scope skips registering its finalizer on its parent; the parent can then change while the child still holds its finalized value.",
+     "quote": "        if self._scope is not Scope.Function:",
+     "path": "src/_pytest/fixtures.py",
+     "function": "FixtureDef.execute",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 13,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-15570",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/assertion/_compare_any.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/assertion/_compare_any.py",
+    "_compare_eq_any"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "The structural-comparison branch also accepts dataclass and attrs classes, so it sends class objects to `_compare_eq_cls` and tries to read their fields as instance attributes.",
+     "quote": "case _ if type(left) is type(right) and (",
+     "path": "src/_pytest/assertion/_compare_any.py",
+     "function": "_compare_eq_any",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-15663",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/fixtures.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/fixtures.py",
+    "ParamValueKey.__eq__"
+   ],
+   [
+    "src/_pytest/fixtures.py",
+    "_cache_key_equal"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 18,
+     "reason": "The fixture cache key is the raw parameter, so Python\u2019s equality semantics make `True`, `1`, and `1.0` indistinguishable during cache lookup.",
+     "quote": "return getattr(request, \"param\", None)",
+     "path": "src/_pytest/fixtures.py",
+     "function": "FixtureDef.cache_key",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 899,
+   "dense": 10,
+   "hybrid": 11,
+   "investigator": 11
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-15727",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/config/__init__.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/config/__init__.py",
+    "_main"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The early version check counts `--version` and `-V` anywhere in the argument list, so it treats path names after `--` as options and exits before parsing them as positional paths.",
+     "quote": "and (new_args.count(\"--version\") + new_args.count(\"-V\")) == 1",
+     "path": "src/_pytest/config/__init__.py",
+     "function": "_main",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-15753",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/pytester.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/pytester.py",
+    "LineMatcher._match_lines"
+   ],
+   [
+    "src/_pytest/pytester.py",
+    "LineMatcher._match_lines_random"
+   ],
+   [
+    "src/_pytest/pytester.py",
+    "LineMatcher.fnmatch_lines"
+   ],
+   [
+    "src/_pytest/pytester.py",
+    "LineMatcher.fnmatch_lines_random"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The shared ordered matcher accepts identical strings before calling the regex matcher, so a regex pattern can pass without matching the captured line.",
+     "quote": "if line == nextline:",
+     "path": "src/_pytest/pytester.py",
+     "function": "LineMatcher._match_lines",
+     "quote_found": true
+    },
+    {
+     "candidate": 4,
+     "reason": "The random-order matcher has the same exact-string shortcut, bypassing the regex matcher when pattern and input are identical.",
+     "quote": "if line == x or match_func(x, line):",
+     "path": "src/_pytest/pytester.py",
+     "function": "LineMatcher._match_lines_random",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 6,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "pytest-dev__pytest-15783",
+  "repo": "pytest-dev/pytest",
+  "gold_files": [
+   "src/_pytest/helpconfig.py"
+  ],
+  "gold_functions": [
+   [
+    "src/_pytest/helpconfig.py",
+    "showhelp"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 4,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`showhelp` builds the hard-coded environment-variable list printed by `pytest --help`, and that list omits `PY_COLORS`, `NO_COLOR`, and `FORCE_COLOR`.",
+     "quote": "        (\"PYTEST_THEME_MODE\", \"Set the PYTEST_THEME to be either 'dark' or 'light'\"),",
+     "path": "src/_pytest/helpconfig.py",
+     "function": "showhelp",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 4,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "scikit-learn__scikit-learn-34892",
+  "repo": "scikit-learn/scikit-learn",
+  "gold_files": [
+   "sklearn/datasets/_arff_parser.py"
+  ],
+  "gold_functions": [
+   [
+    "sklearn/datasets/_arff_parser.py",
+    "_pandas_arff_parser"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 4,
+   "dense": 7,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 11,
+     "reason": "The failures span OpenML tests that use the pandas parser, and this function constructs the pandas dtypes and `read_csv` options used to load their ARFF data.",
+     "quote": "    frame = pd.read_csv(gzip_file, **read_csv_kwargs)",
+     "path": "sklearn/datasets/_arff_parser.py",
+     "function": "_pandas_arff_parser",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 7,
+   "dense": 11,
+   "hybrid": 5,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "scikit-learn__scikit-learn-35032",
+  "repo": "scikit-learn/scikit-learn",
+  "gold_files": [
+   "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py"
+  ],
+  "gold_functions": [
+   [
+    "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+    "BaseHistGradientBoosting.fit"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The automatic-mode decision checks only the training sample count and ignores `validation_data_provided`, so explicit validation data cannot enable early stopping on a small training set.",
+     "quote": "            self.do_early_stopping_ = n_samples > 10_000",
+     "path": "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+     "function": "BaseHistGradientBoosting.fit",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "scikit-learn__scikit-learn-35038",
+  "repo": "scikit-learn/scikit-learn",
+  "gold_files": [
+   "sklearn/model_selection/__init__.py"
+  ],
+  "gold_functions": [],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [],
+   "missing": "Search for the `__all__` declaration in `sklearn/model_selection/__init__.py`; the two experimental Halving search classes should be removed from it while retaining the `__getattr__` guard."
+  }
+ },
+ {
+  "instance_id": "scikit-learn__scikit-learn-35139",
+  "repo": "scikit-learn/scikit-learn",
+  "gold_files": [
+   "sklearn/preprocessing/_target_encoder.py"
+  ],
+  "gold_functions": [
+   [
+    "sklearn/preprocessing/_target_encoder.py",
+    "TargetEncoder.fit_transform"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`fit_transform` directly indexes `params` with `\"groups\"` even when that metadata was not passed, causing the reported `KeyError`.",
+     "quote": "            if params[\"groups\"] is not None:",
+     "path": "sklearn/preprocessing/_target_encoder.py",
+     "function": "TargetEncoder.fit_transform",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "scikit-learn__scikit-learn-35164",
+  "repo": "scikit-learn/scikit-learn",
+  "gold_files": [
+   "sklearn/ensemble/_hist_gradient_boosting/binning.py"
+  ],
+  "gold_functions": [
+   [
+    "sklearn/ensemble/_hist_gradient_boosting/binning.py",
+    "_find_binning_thresholds"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "After missing values (and, when weighted, zero-weight values) are removed, an all-missing column leaves `col_data` empty, but this function unconditionally writes to `distinct_mask[0]`, raising `IndexError`.",
+     "quote": "    distinct_mask[0] = True",
+     "path": "sklearn/ensemble/_hist_gradient_boosting/binning.py",
+     "function": "_find_binning_thresholds",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 9,
+   "dense": 1,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "scikit-learn__scikit-learn-35245",
+  "repo": "scikit-learn/scikit-learn",
+  "gold_files": [
+   "sklearn/utils/_array_api.py"
+  ],
+  "gold_functions": [
+   [
+    "sklearn/utils/_array_api.py",
+    "_estimator_with_converted_arrays"
+   ],
+   [
+    "sklearn/utils/_array_api.py",
+    "move_estimator_to"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 6,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`move_estimator_to` converts and returns the estimator without checking whether an estimator that requires fitting is fitted.",
+     "quote": "    return _estimator_with_converted_arrays(",
+     "path": "sklearn/utils/_array_api.py",
+     "function": "move_estimator_to",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 16,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "scikit-learn__scikit-learn-35384",
+  "repo": "scikit-learn/scikit-learn",
+  "gold_files": [
+   "sklearn/utils/validation.py"
+  ],
+  "gold_functions": [
+   [
+    "sklearn/utils/validation.py",
+    "check_array"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`check_array` detects pandas extension dtypes using the native dataframe, but then calls `.astype()` on the original input, which may still be a Narwhals DataFrame and lack that method.",
+     "quote": "array = array.astype(new_dtype)",
+     "path": "sklearn/utils/validation.py",
+     "function": "check_array",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "scikit-learn__scikit-learn-35583",
+  "repo": "scikit-learn/scikit-learn",
+  "gold_files": [
+   "sklearn/mixture/_base.py"
+  ],
+  "gold_functions": [
+   [
+    "sklearn/mixture/_base.py",
+    "BaseMixture.predict"
+   ],
+   [
+    "sklearn/mixture/_base.py",
+    "BaseMixture.predict_proba"
+   ],
+   [
+    "sklearn/mixture/_base.py",
+    "BaseMixture.score_samples"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 12,
+   "dense": 1,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 3,
+     "reason": "`score_samples` validates prediction data without requesting a floating-point dtype, so integer `X` reaches the probability calculation unchanged.",
+     "quote": "        X = validate_data(self, X, reset=False)",
+     "path": "sklearn/mixture/_base.py",
+     "function": "BaseMixture.score_samples",
+     "quote_found": true
+    },
+    {
+     "candidate": 5,
+     "reason": "`predict_proba` validates input without converting integers to a floating-point dtype before estimating responsibilities.",
+     "quote": "        X = validate_data(self, X, reset=False)",
+     "path": "sklearn/mixture/_base.py",
+     "function": "BaseMixture.predict_proba",
+     "quote_found": true
+    },
+    {
+     "candidate": 6,
+     "reason": "`predict` validates input without converting integers to a floating-point dtype before estimating component probabilities.",
+     "quote": "        X = validate_data(self, X, reset=False)",
+     "path": "sklearn/mixture/_base.py",
+     "function": "BaseMixture.predict",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 125,
+   "dense": 3,
+   "hybrid": 4,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "scikit-learn__scikit-learn-35592",
+  "repo": "scikit-learn/scikit-learn",
+  "gold_files": [
+   "sklearn/utils/estimator_checks.py"
+  ],
+  "gold_functions": [
+   [
+    "sklearn/utils/estimator_checks.py",
+    "check_estimator_internal_state_unchanged_by_inference"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This check pickles every attribute before inference and after each method even when the estimator\u2019s serialized state is unchanged, so an individually unpicklable attribute can fail the check; compute attribute diagnostics only after detecting a whole-estimator state change.",
+     "quote": "attrs_before_bytes = {",
+     "path": "sklearn/utils/estimator_checks.py",
+     "function": "check_estimator_internal_state_unchanged_by_inference",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "scikit-learn__scikit-learn-35758",
+  "repo": "scikit-learn/scikit-learn",
+  "gold_files": [
+   "sklearn/model_selection/_validation.py"
+  ],
+  "gold_functions": [
+   [
+    "sklearn/model_selection/_validation.py",
+    "permutation_test_score"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The p-value counts only permutation scores that compare exactly greater than or equal to the observed score, so tiny floating-point differences exclude scores that should be tied.",
+     "quote": "    pvalue = (np.sum(permutation_scores >= score) + 1.0) / (n_permutations + 1)",
+     "path": "sklearn/model_selection/_validation.py",
+     "function": "permutation_test_score",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30272",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/matrices/expressions/kronecker.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/matrices/expressions/kronecker.py",
+    "KroneckerProduct._kronecker_add"
+   ],
+   [
+    "sympy/matrices/expressions/kronecker.py",
+    "_kronecker_dims_key"
+   ],
+   [
+    "sympy/matrices/expressions/kronecker.py",
+    "combine_kronecker"
+   ],
+   [
+    "sympy/matrices/expressions/kronecker.py",
+    "kronecker_mat_add"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "This method merges every factor slot whenever the products have matching shapes, producing the invalid cross terms described in the issue; the merge must instead require equality in all but one slot.",
+     "quote": "if self.structurally_equal(other):",
+     "path": "sympy/matrices/expressions/kronecker.py",
+     "function": "KroneckerProduct._kronecker_add",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30290",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/integrals/manualintegrate.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/integrals/manualintegrate.py",
+    "Csc2Rule.eval"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "CscCotRule.eval"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "Sec2Rule.eval"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "SecTanRule.eval"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "cotcsc_pattern"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "heaviside_pattern"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "integral_steps"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "make_wilds"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "multiplexer"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "sincos_pattern"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "tansec_pattern"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "trig_cotcsc_rule"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "trig_powers_products_rule"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "trig_product_rule"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "trig_rewriter"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "trig_rule"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "trig_sincos_rule"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "trig_sindouble_rule"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "trig_tansec_rule"
+   ],
+   [
+    "sympy/integrals/manualintegrate.py",
+    "uncurry"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 8,
+     "reason": "The rule is placed inside the generic alternatives sequence here, so this code must change to try it before those alternatives.",
+     "quote": "                trig_powers_products_rule,",
+     "path": "sympy/integrals/manualintegrate.py",
+     "function": "integral_steps",
+     "quote_found": true
+    },
+    {
+     "candidate": 1,
+     "reason": "This dispatcher still invokes the special double-angle rule that the issue says is unnecessary and should be removed for now.",
+     "quote": "                  null_safe(trig_sindouble_rule))(integral)",
+     "path": "sympy/integrals/manualintegrate.py",
+     "function": "trig_powers_products_rule",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30330",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/polys/subresultants_qq_zz.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/polys/subresultants_qq_zz.py",
+    "modified_subresultants_pg"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "A zero first remainder gives `d2 = -oo`, making the Pell\u2013Gordon denominator calculation involve an infinite exponent and produce NaN before the sign comparison; this function needs to stop its updates when the remainder is zero.",
+     "quote": "    if  sign(num / den) > 0:",
+     "path": "sympy/polys/subresultants_qq_zz.py",
+     "function": "modified_subresultants_pg",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30335",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/functions/elementary/hyperbolic.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/functions/elementary/hyperbolic.py",
+    "asech.fdiff"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`asech.fdiff` uses a square-root branch that gives the wrong derivative for negative real inputs such as `x = -2`.",
+     "quote": "            return -1/(z*sqrt(1 - z**2))",
+     "path": "sympy/functions/elementary/hyperbolic.py",
+     "function": "asech.fdiff",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 117,
+   "dense": 1,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30343",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/core/numbers.py"
+  ],
+  "gold_functions": [],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 4,
+   "hybrid": 3,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 11,
+     "reason": "Number.sort_key puts the raw number in the final key slot, so sorting tied keys can compare NaN directly with another number and trigger the invalid-comparison error.",
+     "quote": "return self.class_key(), (0, ()), (), self",
+     "path": "sympy/core/numbers.py",
+     "function": "Number.sort_key",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30349",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/functions/special/bessel.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/functions/special/bessel.py",
+    "airyaiprime._eval_rewrite_as_besseli"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The generic branch of this rewrite uses `-ot` (\u22121/3) for the second Bessel order, but the Airy derivative identity requires `-tt` (\u22122/3).",
+     "quote": "            return ot * (z**2*c*besseli(tt, tt*a) - b*besseli(-ot, tt*a))",
+     "path": "sympy/functions/special/bessel.py",
+     "function": "airyaiprime._eval_rewrite_as_besseli",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30352",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/functions/special/error_functions.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/functions/special/error_functions.py",
+    "erfi._eval_rewrite_as_expint"
+   ],
+   [
+    "sympy/functions/special/error_functions.py",
+    "li._eval_rewrite_as_Shi"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This rewrite subtracts `Shi(log(z))` and uses a minus between the logarithm terms, causing the incorrect signs in the `li` rewrites.",
+     "quote": "return (Chi(log(z)) - Shi(log(z)) - S.Half*(log(S.One/log(z)) - log(log(z))))",
+     "path": "sympy/functions/special/error_functions.py",
+     "function": "li._eval_rewrite_as_Shi",
+     "quote_found": true
+    },
+    {
+     "candidate": 16,
+     "reason": "This rewrite gives the leading `sqrt(-z**2)/z` term a positive sign, causing the incorrect `erfi` result.",
+     "quote": "return sqrt(-z**2)/z - z*expint(S.Half, -z**2)/sqrt(pi)",
+     "path": "sympy/functions/special/error_functions.py",
+     "function": "erfi._eval_rewrite_as_expint",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30505",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/calculus/util.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/calculus/util.py",
+    "function_range"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "`function_range` computes values only over the intervals returned by `continuous_domain`, so it misses `acot(0) = pi/2` after the discontinuity at zero splits the real domain.",
+     "quote": "    intervals = continuous_domain(f, symbol, domain)",
+     "path": "sympy/calculus/util.py",
+     "function": "function_range",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30507",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/printing/fortran.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/printing/fortran.py",
+    "FCodePrinter._print_Function"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This Fortran power printer delegates ordinary powers to the generic printer, so adding a check here to parenthesize a printed base beginning with `-` would prevent Fortran from interpreting the minus outside the exponentiation.",
+     "quote": "return CodePrinter._print_Pow(self, expr)",
+     "path": "sympy/printing/fortran.py",
+     "function": "FCodePrinter._print_Pow",
+     "quote_found": true
+    },
+    {
+     "candidate": 2,
+     "reason": "This function folds constant-argument functions and prints the resulting negative number, creating the mismatch between the expression's precedence and its emitted text.",
+     "quote": "return self._print(eval_expr)",
+     "path": "sympy/printing/fortran.py",
+     "function": "FCodePrinter._print_Function",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 80,
+   "dense": 2,
+   "hybrid": 3,
+   "investigator": 2
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30568",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/series/gruntz.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/series/gruntz.py",
+    "gruntz"
+   ],
+   [
+    "sympy/series/gruntz.py",
+    "mrv"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`mrv` treats Min/Max as generic functions, then raises when more than one argument depends on the limit variable; it needs to handle them before this generic multi-argument path.",
+     "quote": "raise NotImplementedError(\"MRV set computation for functions in\"",
+     "path": "sympy/series/gruntz.py",
+     "function": "mrv",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30644",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/solvers/ode/lie_group.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/solvers/ode/lie_group.py",
+    "lie_heuristic_abaco2_similar"
+   ],
+   [
+    "sympy/solvers/ode/lie_group.py",
+    "lie_heuristic_abaco2_unique_general"
+   ],
+   [
+    "sympy/solvers/ode/lie_group.py",
+    "lie_heuristic_bivariate"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The dispatcher calls each heuristic without catching its exceptions, so one heuristic failure aborts `default` or `all` instead of allowing the loop to try the next heuristic.",
+     "quote": "inflist = function(match, comp=True)",
+     "path": "sympy/solvers/ode/lie_group.py",
+     "function": "infinitesimals",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 2
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30652",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/functions/special/hyper.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/functions/special/hyper.py",
+    "hyper.radius_of_convergence"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 11,
+   "dense": 15,
+   "hybrid": 14,
+   "investigator": 15
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 9,
+     "reason": "For finite hypergeometric sums, this code evaluates the range by subtracting two infinite-tail evaluations and attaches their convergence conditions, even though the original finite sum needs no convergence condition.",
+     "quote": "cond = And(cond1, cond2)",
+     "path": "sympy/concrete/summations.py",
+     "function": "eval_sum_hyper",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 398,
+   "dense": 387,
+   "hybrid": 379,
+   "investigator": 387
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30665",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/core/power.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/core/power.py",
+    "Pow._eval_is_algebraic"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The algebraicity check treats the inner zero-to-negative-power base as non-algebraic and concludes the outer power is algebraic only when its exponent is zero, missing this negative-power case.",
+     "quote": "            if self.base.is_algebraic is False:\n                return self.exp.is_zero",
+     "path": "sympy/core/power.py",
+     "function": "Pow._eval_is_algebraic",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30677",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/integrals/manualintegrate.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/integrals/manualintegrate.py",
+    "parts_rule"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "`find_substitutions` eagerly formats potentially huge intermediate expressions for this debug call, and the interruption trace lands while constructing that string.",
+     "quote": "        debug(\"substituted: {}, u: {}, u_var: {}\".format(substituted, u, u_var))",
+     "path": "sympy/integrals/manualintegrate.py",
+     "function": "find_substitutions",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 8,
+   "dense": 14,
+   "hybrid": 9,
+   "investigator": 14
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30691",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/testing/runtests.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/testing/runtests.py",
+    "convert_to_native_paths"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This function only splits paths on forward slashes, so backslash-separated input is not normalized into native path components.",
+     "quote": "        rv = os.path.join(*rv.split(\"/\"))",
+     "path": "sympy/testing/runtests.py",
+     "function": "convert_to_native_paths",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30692",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/sets/conditionset.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/sets/conditionset.py",
+    "ConditionSet._eval_subs"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`_eval_subs` substitutes into the condition only when the replacement is symbol-like, so numeric replacements are skipped when the base set is unchanged.",
+     "quote": "        elif getattr(new, '_diff_wrt', False):",
+     "path": "sympy/sets/conditionset.py",
+     "function": "ConditionSet._eval_subs",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 18,
+   "dense": 1,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30705",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/polys/ring_series.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/polys/ring_series.py",
+    "rs_pow"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "For negative exponents, `rs_pow` computes the positive power truncated at the original precision before inversion, discarding higher-order terms that become necessary after accounting for the base\u2019s nonzero valuation.",
+     "quote": "p1 = rs_pow(p1, -n, x, prec)",
+     "path": "sympy/polys/ring_series.py",
+     "function": "rs_pow",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30710",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/polys/ring_series.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/polys/ring_series.py",
+    "rs_pow"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The rational-power branch computes the root and then the numerator power at the requested precision, so the root can be truncated before terms needed by the final result are produced.",
+     "quote": "            res = rs_nth_root(p1, nq, x, prec)",
+     "path": "sympy/polys/ring_series.py",
+     "function": "rs_pow",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30718",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/core/power.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/core/power.py",
+    "Pow._eval_is_even"
+   ],
+   [
+    "sympy/core/power.py",
+    "Pow._eval_is_odd"
+   ],
+   [
+    "sympy/core/power.py",
+    "Pow._eval_is_rational"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 10,
+   "dense": 6,
+   "hybrid": 6,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 11,
+     "reason": "For an integer exponent and an irrational base, this branch returns False for rationality whenever the exponent is nonzero, incorrectly ruling out cases such as an irrational number squared being rational; that false result propagates to the other properties.",
+     "quote": "            elif b.is_irrational:\n                return e.is_zero",
+     "path": "sympy/core/power.py",
+     "function": "Pow._eval_is_rational",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 10,
+   "dense": 11,
+   "hybrid": 10,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30742",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/polys/specialpolys.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/polys/specialpolys.py",
+    "swinnerton_dyer_poly"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The function calls `sympify(x)` without assigning its result, so a string remains a string when used in polynomial powers.",
+     "quote": "        sympify(x)",
+     "path": "sympy/polys/specialpolys.py",
+     "function": "swinnerton_dyer_poly",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30756",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/calculus/singularities.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/calculus/singularities.py",
+    "singularities"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This function mishandles the `solveset` result for zero-base powers by taking infimum and supremum even when the result is empty or disconnected, and it only detects poles when the exponent is provably negative, skipping variable-sign exponents.",
+     "quote": "sing_interval = Interval.open(sing_interval.inf, sing_interval.sup)",
+     "path": "sympy/calculus/singularities.py",
+     "function": "singularities",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30759",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/matrices/inverse.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/matrices/inverse.py",
+    "_pinv_rank_decomposition"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 3,
+     "reason": "`_pinv_rank_decomposition` sends every nonzero matrix through `rank_decomposition()`, whose RREF-based factorization introduces a symbolic pivot denominator for row vectors; it should call `_pinv_full_rank(M)` directly when either dimension is 1.",
+     "quote": "    B, C = M.rank_decomposition()",
+     "path": "sympy/matrices/inverse.py",
+     "function": "_pinv_rank_decomposition",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 3,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30778",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/geometry/plane.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/geometry/plane.py",
+    "Plane.distance"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The segment/ray branch unconditionally unpacks the supporting-line intersection, which is empty when the entity is parallel to and outside the plane.",
+     "quote": "            pi, = self.intersection(Line3D(a, b))",
+     "path": "sympy/geometry/plane.py",
+     "function": "Plane.distance",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30804",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/core/mul.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/core/mul.py",
+    "Mul._eval_real_imag"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 25,
+   "dense": 1,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`_eval_real_imag` treats a factor known not to be imaginary as enough to conclude that multiplying it by `I` is non-real, although `b` may be a general non-real value whose product with `I` can be real; this incorrect result then propagates to `is_integer`.",
+     "quote": "                    return zero  # I*(smthng like 2 or 2 + I) is not real",
+     "path": "sympy/core/mul.py",
+     "function": "Mul._eval_real_imag",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 93,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30884",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/logic/boolalg.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/logic/boolalg.py",
+    "simplify_univariate"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The loop reassigns `c` to a simplified interval after checking one interval, then uses that replacement to test endpoint inclusion for later intervals instead of the original Boolean expression.",
+     "quote": "c = (x <= b)",
+     "path": "sympy/logic/boolalg.py",
+     "function": "simplify_univariate",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30913",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/series/limits.py"
+  ],
+  "gold_functions": [],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 7,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "`Limit` already defines its binding behavior in `free_symbols`, but lacks a `bound_symbols` property; add the property to this class.",
+     "quote": "        isyms.difference_update(self.args[1].free_symbols)",
+     "path": "sympy/series/limits.py",
+     "function": "Limit.free_symbols",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30951",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/utilities/iterables.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/utilities/iterables.py",
+    "reshape"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`reshape` divides by the summed template size before validating it, so an empty template gives a zero divisor.",
+     "quote": "    n, rem = divmod(len(seq), m)",
+     "path": "sympy/utilities/iterables.py",
+     "function": "reshape",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30970",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/tensor/array/expressions/arrayexpr_derivatives.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/tensor/array/expressions/arrayexpr_derivatives.py",
+    "_"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The generic `Expr` derivative fallback returns a zero with only the differentiation variable\u2019s shape, so differentiating a `OneArray` omits the expression\u2019s shape.",
+     "quote": "    return ZeroArray(*x.shape)",
+     "path": "sympy/tensor/array/expressions/arrayexpr_derivatives.py",
+     "function": "_",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-30996",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/solvers/solveset.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/solvers/solveset.py",
+    "_invert_modular"
+   ],
+   [
+    "sympy/solvers/solveset.py",
+    "_solve_modular"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The power-handling branch reduces the modulus by the gcd with the target and then derives a period without accounting for the non-coprime base, so it can report spurious exponents or miss the required positive offset.",
+     "quote": "mdiv = m.p // number_gcd(m.p, rhs.p)",
+     "path": "sympy/solvers/solveset.py",
+     "function": "_invert_modular",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31030",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/sets/sets.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/sets/sets.py",
+    "Interval._measure"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "`Interval._measure` always returns the endpoint difference, even when symbolic endpoints may be reversed and the interval is empty.",
+     "quote": "        return self.end - self.start",
+     "path": "sympy/sets/sets.py",
+     "function": "Interval._measure",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 17,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31031",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/core/mod.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/core/mod.py",
+    "Mod.eval"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`Mod.eval` explicitly extracts coefficients and rescales the arguments when either coefficient is not rational, causing the automatic Float-related rewrites shown in the issue.",
+     "quote": "            if not cp.is_Rational or not cq.is_Rational:",
+     "path": "sympy/core/mod.py",
+     "function": "Mod.eval",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31034",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/core/evalf.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/core/evalf.py",
+    "evalf_pow"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`evalf_pow` discards the accuracy fields when evaluating the exponent and base, then uses their components as reliable values; it should account for those accuracies before computing the power.",
+     "quote": "    xre, xim, _, _ = evalf(base, prec + 5, options)",
+     "path": "sympy/core/evalf.py",
+     "function": "evalf_pow",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31039",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/solvers/solvers.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/solvers/solvers.py",
+    "nsolve"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`nsolve` passes the SymPy starting guess `x0` directly to mpmath\u2019s `findroot`, which cannot convert the exact SymPy value `pi` to an mpf.",
+     "quote": "x = sympify(findroot(f, x0, **kwargs))",
+     "path": "sympy/solvers/solvers.py",
+     "function": "nsolve",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31083",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/simplify/trigsimp.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/simplify/trigsimp.py",
+    "trigsimp_groebner"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "When a coefficient and the denominator are both numeric, this unguarded polynomial conversion raises `PolificationFailed` instead of treating the coefficient as involving no generators.",
+     "quote": "            ourgens = set(parallel_poly_from_expr([coeff, denom])[1].gens)",
+     "path": "sympy/simplify/trigsimp.py",
+     "function": "trigsimp_groebner",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31096",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/matrices/solvers.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/matrices/solvers.py",
+    "_QRsolve"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`_QRsolve` projects the right-hand side with the plain transpose, which is not the conjugate transpose required for complex QR decomposition.",
+     "quote": "    y    = Q.T * b",
+     "path": "sympy/matrices/solvers.py",
+     "function": "_QRsolve",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31119",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/polys/polytools.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/polys/polytools.py",
+    "_sorted_factors"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "`_sorted_factors` places the exponent directly in its sort key, so sorting factors with tied earlier fields compares symbolic `r` with `1` and triggers a relational truth-value error.",
+     "quote": "return (len(rep), len(poly.gens), exp, str(poly.domain), rep)",
+     "path": "sympy/polys/polytools.py",
+     "function": "_sorted_factors",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 7,
+   "dense": 2,
+   "hybrid": 3,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31130",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/algebras/quaternion.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/algebras/quaternion.py",
+    "Quaternion.from_rotation_matrix"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The vector components are unconditionally multiplied by signs of antisymmetric matrix differences, which are all zero for a 180-degree rotation matrix and therefore erase the quaternion's vector part.",
+     "quote": "        b = b * sign(M[2, 1] - M[1, 2])",
+     "path": "sympy/algebras/quaternion.py",
+     "function": "Quaternion.from_rotation_matrix",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31178",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/matrices/expressions/blockmatrix.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/matrices/expressions/blockmatrix.py",
+    "bc_inverse"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "For an `Inverse` node, `expr` is already the inverse expression, so calling `expr.inverse()` applies inversion again and returns the original `BlockDiagMatrix` instead of inverting its argument.",
+     "quote": "        return expr.inverse()",
+     "path": "sympy/matrices/expressions/blockmatrix.py",
+     "function": "bc_inverse",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31242",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/matrices/inverse.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/matrices/inverse.py",
+    "_pinv_diagonalization"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "The diagonalization path uses normalized eigenvectors and then treats their conjugate transpose as the inverse, which fails when eigenvectors for a repeated eigenvalue are not mutually orthogonal.",
+     "quote": "            P, D   = AH.multiply(A).diagonalize(normalize=True)",
+     "path": "sympy/matrices/inverse.py",
+     "function": "_pinv_diagonalization",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 5,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31258",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/geometry/ellipse.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/geometry/ellipse.py",
+    "Ellipse.evolute"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The evolute equation raises coordinate-dependent expressions to the principal-branch 2/3 power, so it does not represent the full real evolute across all quadrants.",
+     "quote": "t1 = (self.hradius*(x - self.center.x))**Rational(2, 3)",
+     "path": "sympy/geometry/ellipse.py",
+     "function": "Ellipse.evolute",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31272",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/matrices/expressions/kronecker.py"
+  ],
+  "gold_functions": [],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [],
+   "missing": "Search for the `KroneckerProduct` class\u2019s power-evaluation hook (`_eval_power`) or the `MatPow` evaluation dispatch; none of the candidates contains the missing hook that makes direct powers evaluate."
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31410",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/core/exprtools.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/core/exprtools.py",
+    "_mask_nc"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "`_mask_nc` replaces noncommutative subexpressions and rebuilds the expression, allowing an `And` argument to be silently discarded before the placeholders can be restored.",
+     "quote": "expr = expr.subs(rep)",
+     "path": "sympy/core/exprtools.py",
+     "function": "_mask_nc",
+     "quote_found": true
+    },
+    {
+     "candidate": 8,
+     "reason": "The `And` argument-filtering path delegates to the lattice filter that drops the noncommutative argument; guarding against that here could prevent the loss.",
+     "quote": "args = LatticeOp._new_args_filter(args, And)",
+     "path": "sympy/logic/boolalg.py",
+     "function": "And._new_args_filter",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31417",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/ntheory/elliptic_curve.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/ntheory/elliptic_curve.py",
+    "EllipticCurve.torsion_points"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "This method generates candidates using the short-form Nagell\u2013Lutz conditions directly on the curve\u2019s coordinates, so it can omit torsion points on a general Weierstrass model.",
+     "quote": "        for i in divisors(self.discriminant, generator=True):",
+     "path": "sympy/ntheory/elliptic_curve.py",
+     "function": "EllipticCurve.torsion_points",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31425",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/physics/quantum/innerproduct.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/physics/quantum/innerproduct.py",
+    "InnerProduct.__new__"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The bra validation branch raises an error using `ket` instead of `bra`, so the message identifies the valid ket rather than the invalid argument.",
+     "quote": "            raise TypeError('BraBase subclass expected, got: %r' % ket)",
+     "path": "sympy/physics/quantum/innerproduct.py",
+     "function": "InnerProduct.__new__",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31438",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/stats/drv_types.py"
+  ],
+  "gold_functions": [],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 2,
+   "dense": 3,
+   "hybrid": 2,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 13,
+     "reason": "The moment-generating function uses a polylog expression whose derivative at zero analytically continues to zeta(s - 1) without checking whether the corresponding moment series converges.",
+     "quote": "return polylog(self.s, exp(t)) / zeta(self.s)",
+     "path": "sympy/stats/drv_types.py",
+     "function": "ZetaDistribution._moment_generating_function",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31479",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/external/pythonmpq.py"
+  ],
+  "gold_functions": [],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [],
+   "missing": "Search for the PythonMPQ class definition and add an exact __floor__ method that returns self.numerator // self.denominator."
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31492",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/printing/smtlib.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/printing/smtlib.py",
+    "_auto_infer_smtlib_types"
+   ],
+   [
+    "sympy/printing/smtlib.py",
+    "smtlib_code"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "Equality inference updates symbols immediately in a single pass, so a type discovered later in an equality chain is not propagated back through earlier relations and the remaining symbol can fall back to Real.",
+     "quote": "        if inference: safe_update({infer}, inference)",
+     "path": "sympy/printing/smtlib.py",
+     "function": "_auto_infer_smtlib_types",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31498",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/polys/rootisolation.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/polys/rootisolation.py",
+    "_intervals_to_quadrants"
+   ]
+  ],
+  "names_a_function": false,
+  "file_ranks": {
+   "bm25": 4,
+   "dense": 4,
+   "hybrid": 5,
+   "investigator": 4
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [],
+   "missing": "Search for `rootisolation._vertical_bisection`: it constructs the polynomials passed to `dup_isolate_real_roots_list`, and is the likely source of the pathological factorization during complex-root refinement."
+  },
+  "function_ranks": {
+   "bm25": 588,
+   "dense": 75,
+   "hybrid": 104,
+   "investigator": 75
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31514",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/geometry/polygon.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/geometry/polygon.py",
+    "Polygon.arbitrary_point"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The method builds each Piecewise interval with a strict upper bound, leaving the endpoint at t=1 uncovered and causing the result to be nan.",
+     "quote": "                (pt, (And(perim_fraction_start <= t, t < perim_fraction_end))))",
+     "path": "sympy/geometry/polygon.py",
+     "function": "Polygon.arbitrary_point",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31579",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/physics/continuum_mechanics/beam.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/physics/continuum_mechanics/beam.py",
+    "Beam.max_bmoment"
+   ],
+   [
+    "sympy/physics/continuum_mechanics/beam.py",
+    "Beam.max_shear_force"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "This method repeatedly builds a restricted Piecewise expression and solves it on each interval, the work the issue proposes replacing with polynomial-span extrema calculations.",
+     "quote": "shear_slope = Piecewise((float(\"nan\"), x<=singularity[i-1]),(self._load.rewrite(Piecewise), x<s), (float(\"nan\"), True))",
+     "path": "sympy/physics/continuum_mechanics/beam.py",
+     "function": "Beam.max_shear_force",
+     "quote_found": true
+    },
+    {
+     "candidate": 1,
+     "reason": "This method likewise constructs a restricted Piecewise expression and solves it repeatedly for bending-moment extrema, so its calculation must be changed to use polynomial spans.",
+     "quote": "moment_slope = Piecewise(",
+     "path": "sympy/physics/continuum_mechanics/beam.py",
+     "function": "Beam.max_bmoment",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31581",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/functions/special/singularity_functions.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/functions/special/singularity_functions.py",
+    "SingularityFunction._eval_nseries"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "The method overwrites the requested series order `n` with the singularity exponent, so its expansion uses the wrong order and can omit required terms.",
+     "quote": "        z, a, n = self.args",
+     "path": "sympy/functions/special/singularity_functions.py",
+     "function": "SingularityFunction._eval_nseries",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31615",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/ntheory/factor_.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/ntheory/factor_.py",
+    "pollard_pm1"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The exponent bound is computed with floating-point logarithms and truncated with `int()`, which can underestimate the required prime power at bounds such as 243.",
+     "quote": "            e = int(math.log(B, p))",
+     "path": "sympy/ntheory/factor_.py",
+     "function": "pollard_pm1",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31757",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/simplify/combsimp.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/simplify/combsimp.py",
+    "_gamma_as_comb"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "`_gamma_as_comb` converts the entire product to a powers dictionary, which discards the ordering of its noncommutative factors before rebuilding the expression.",
+     "quote": "        rvd = rv.as_powers_dict()",
+     "path": "sympy/simplify/combsimp.py",
+     "function": "_gamma_as_comb",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 2,
+   "dense": 2,
+   "hybrid": 2,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31799",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/algebras/quaternion.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/algebras/quaternion.py",
+    "Quaternion.to_axis_angle"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`to_axis_angle()` divides each vector component by `s` without handling the identity quaternion case where `s` is zero.",
+     "quote": "        x = trigsimp(q.b / s)",
+     "path": "sympy/algebras/quaternion.py",
+     "function": "Quaternion.to_axis_angle",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31879",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/solvers/solvers.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/solvers/solvers.py",
+    "solve"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 7,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The final assumption filter checks `re(z)` and `im(z)` using their empty `assumptions0`, so it does not reject solutions where either value is non-real.",
+     "quote": "            v = fuzzy_and(check_assumptions(val, **symb.assumptions0)",
+     "path": "sympy/solvers/solvers.py",
+     "function": "solve",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31895",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/geometry/util.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/geometry/util.py",
+    "closest_points"
+   ],
+   [
+    "sympy/geometry/util.py",
+    "farthest_points"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`closest_points` uses floating-point `math.hypot` for rational coordinates, then compares those rounded distances and uses one for sweep-line pruning, causing false ties and omitted pairs.",
+     "quote": "        from math import hypot",
+     "path": "sympy/geometry/util.py",
+     "function": "closest_points",
+     "quote_found": true
+    },
+    {
+     "candidate": 2,
+     "reason": "`farthest_points` uses floating-point `math.hypot` for rational coordinates and compares the rounded distances, which can treat distinct distances as equal.",
+     "quote": "        from math import hypot",
+     "path": "sympy/geometry/util.py",
+     "function": "farthest_points",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31920",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/functions/elementary/trigonometric.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/functions/elementary/trigonometric.py",
+    "cos._eval_rewrite_as_exp"
+   ],
+   [
+    "sympy/functions/elementary/trigonometric.py",
+    "cot._eval_rewrite_as_exp"
+   ],
+   [
+    "sympy/functions/elementary/trigonometric.py",
+    "sin._eval_rewrite_as_exp"
+   ],
+   [
+    "sympy/functions/elementary/trigonometric.py",
+    "tan._eval_rewrite_as_exp"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "When the argument is itself trig or hyperbolic, this method calls `.rewrite(exp)` without forwarding `deep=False`, recursively expanding the nested argument.",
+     "quote": "            arg = arg.func(arg.args[0]).rewrite(exp)",
+     "path": "sympy/functions/elementary/trigonometric.py",
+     "function": "sin._eval_rewrite_as_exp",
+     "quote_found": true
+    },
+    {
+     "candidate": 5,
+     "reason": "This method has the same unforwarded rewrite call, so nested arguments are rewritten deeply even when the caller passes `deep=False`.",
+     "quote": "            arg = arg.func(arg.args[0]).rewrite(exp)",
+     "path": "sympy/functions/elementary/trigonometric.py",
+     "function": "tan._eval_rewrite_as_exp",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 28,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31939",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/utilities/misc.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/utilities/misc.py",
+    "_replace"
+   ],
+   [
+    "sympy/utilities/misc.py",
+    "replace"
+   ],
+   [
+    "sympy/utilities/misc.py",
+    "translate"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 2,
+     "reason": "`_replace` builds the regex alternatives in mapping iteration order, so a shorter key can match before a longer overlapping key.",
+     "quote": "[_re.escape(k) for k, v in reps.items()]), _re.MULTILINE)",
+     "path": "sympy/utilities/misc.py",
+     "function": "_replace",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 7,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31983",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/polys/matrices/sdm.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/polys/matrices/sdm.py",
+    "SDM.vstack"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 37,
+   "dense": 1,
+   "hybrid": 3,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "SDM.vstack assigns each source row dictionary directly into the result, so edits to the stacked matrix can mutate the source row as well.",
+     "quote": "                Anew[i + rows] = Bki",
+     "path": "sympy/polys/matrices/sdm.py",
+     "function": "SDM.vstack",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 409,
+   "dense": 1,
+   "hybrid": 3,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-31985",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/physics/mechanics/body.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/physics/mechanics/body.py",
+    "Body.kinetic_energy"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "When the argument is a Body instance, this assigns the class attribute instead of using that instance\u2019s reference frame.",
+     "quote": "            frame = Body.frame",
+     "path": "sympy/physics/mechanics/body.py",
+     "function": "Body.kinetic_energy",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-32014",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/geometry/point.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/geometry/point.py",
+    "Point.affine_rank"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "`affine_rank` uses a fixed numerical tolerance for every numeric matrix entry, so sufficiently small exact nonzero rationals are treated as zero and the computed rank becomes incorrect.",
+     "quote": "abs(x.n(2)) < 1e-12 if x.is_number else x.is_zero",
+     "path": "sympy/geometry/point.py",
+     "function": "Point.affine_rank",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ },
+ {
+  "instance_id": "sympy__sympy-32020",
+  "repo": "sympy/sympy",
+  "gold_files": [
+   "sympy/geometry/polygon.py"
+  ],
+  "gold_functions": [
+   [
+    "sympy/geometry/polygon.py",
+    "RegularPolygon.scale"
+   ]
+  ],
+  "names_a_function": true,
+  "file_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  },
+  "search_errors": [],
+  "llm_failed": false,
+  "answer": {
+   "picks": [
+    {
+     "candidate": 1,
+     "reason": "The uniform-scaling branch scales only the radius and returns the polygon with its original center, while a negative factor also reverses the radius sign and traversal orientation.",
+     "quote": "        return self.func(c, r, n, rot)",
+     "path": "sympy/geometry/polygon.py",
+     "function": "RegularPolygon.scale",
+     "quote_found": true
+    }
+   ],
+   "missing": ""
+  },
+  "function_ranks": {
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1,
+   "investigator": 1
+  }
+ }
+]

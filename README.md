@@ -1,9 +1,12 @@
-# Bug localization: BM25 vs. hybrid retrieval
+# Bug localization RAG
 
-Given a GitHub issue, rank the repository's files by how likely they are to need the fix.
-This first step compares BM25 with hybrid (BM25 + embeddings) retrieval on SWE-bench Lite.
+Given a GitHub issue, find the files and functions most likely to need the fix. Embedding search picks 20 functions, then an LLM agent reads their code and explains its choice.
+
+**On 159 fresh GitHub issues, scored once, the first function it names was changed by the real fix 86.2% of the time, against 47.2% for a tuned BM25 baseline and 63.5% for embedding search alone.** The issues were opened after the LLM's knowledge cutoff. Details are under [Final test](#final-test-fresh-issues-scored-once).
 
 ## Results
+
+### Retrieval on SWE-bench Lite
 
 **On 300 SWE-bench Lite issues, hybrid retrieval puts a file that needed the fix in the top 5 for 95.3% of issues, against 74.7% for a tuned BM25 baseline.** That is a gain of 20.7 points (95% interval: 16.3 to 25.3).
 
@@ -23,6 +26,24 @@ The embedding model was trained on data mined from pull requests, so it may have
 
 - **The gain over BM25 holds on recent issues.** It is 25.9 points on Hit@1, against 21.0 on test. On Hit@5 it is smaller, at 10.3 points (3.4 to 19.0), where BM25 leaves only 13.8 points to gain.
 - **Embeddings do the work, not fusion.** Dense retrieval alone matches hybrid on Hit@5, and hybrid is 4.7 points worse on Hit@1 on test (1.7 to 8.0 worse).
+
+### Final test: fresh issues, scored once
+
+169 issues opened after the LLM's knowledge cutoff and after the embedding model was announced, none of them scored before. The questions, rules and code were [committed first](https://github.com/siddhant-afk/Bug-Localization-RAG/commit/7113efc). Function results cover the 159 issues whose fix changed an existing function.
+
+| System | Function Hit@1 | Function Hit@5 | Function MRR | File Hit@1 | File Hit@5 | Function Hit@1, each repository counted equally |
+| --- | --- | --- | --- | --- | --- | --- |
+| BM25 | 47.2% | 69.2% | 0.579 | 69.2% | 89.3% | 41.0% |
+| Dense | 63.5% | 88.7% | 0.742 | 84.6% | 97.6% | 53.6% |
+| Hybrid | 62.3% | 89.3% | 0.736 | 82.2% | 98.2% | 52.3% |
+| **Dense + investigator** | **86.2%** | **93.1%** | **0.891** | **95.9%** | **98.8%** | **82.9%** |
+
+- **Main question: does the investigator improve on dense search? Yes.** Function MRR rises by 0.149 (95% interval 0.104 to 0.196).
+- **Against BM25,** the full system puts a changed function first 39.0 points more often (30.8 to 47.2).
+- **It moved 36 fixes into first place and none out of it.** On dev it was 30 and 9, so expect some harm in general.
+- **sympy and Django supply 70% of the function results** (sympy 57; django 54; pytest 15; xarray 10; scikit-learn 9; astropy 7; matplotlib 7). MRR rose in all seven repositories, but five of them have 15 issues or fewer.
+- **Many issues give strong hints.** 117 of the 159 contain the name of a changed function. On the other 42, Hit@1 went from 40.5% to 73.8%.
+- These are single-file fixes in well-known Python projects, so other code may be harder.
 
 ### Functions (dev only)
 
@@ -123,6 +144,9 @@ uv run bugloc collect-recent  # already built: benchmarks/recent.json
 uv run bugloc embed test
 uv run bugloc embed recent
 uv run bugloc evaluate-final  # works once
+uv run bugloc collect-fresh   # already built: benchmarks/fresh.json
+uv run bugloc embed fresh
+uv run bugloc evaluate-fresh  # the final test; works once
 ```
 
 ## Rules of the evaluation
