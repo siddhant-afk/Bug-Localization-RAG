@@ -197,6 +197,8 @@ def main():
         "--limit", type=int, help="only print rewrites for this many issues")
     sub.add_parser("investigate", help="test the investigator agent on dev").add_argument(
         "--limit", type=int, help="only print answers for this many issues")
+    sub.add_parser("verify", help="test the verify agent on dev").add_argument(
+        "--limit", type=int, help="only print answers for this many picks")
     sub.add_parser("investigate-recent", help="check the chosen investigator on recent issues, once").add_argument(
         "effort", choices=["low", "medium"])
     for name, text in (("tokens", "count tokens left to embed; sends nothing"), ("embed", "embed what is missing")):
@@ -216,6 +218,9 @@ def main():
         experiment(args.limit)
     elif args.command == "investigate":
         from .investigate import experiment
+        experiment(args.limit)
+    elif args.command == "verify":
+        from .verify import experiment
         experiment(args.limit)
     elif args.command == "investigate-recent":
         from .investigate import check_recent

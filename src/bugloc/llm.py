@@ -30,7 +30,8 @@ def cost(usage: dict) -> float:
 
 
 class LLM:
-    def __init__(self, path=None, client: httpx.Client | None = None, attempts: int = 6):
+    def __init__(self, path=None, client: httpx.Client | None = None, attempts: int = 6,
+                 max_spend: float = float("inf")):
         path = path or DATA / "llm" / "cache.sqlite"
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path, timeout=60, check_same_thread=False)
@@ -40,6 +41,7 @@ class LLM:
         self.reserved = 0.0
         self.client = client
         self.attempts = attempts
+        self.max_spend = max_spend  # an optional tighter limit; MAX_SPEND always applies
 
     def spent(self) -> float:
         return self.db.execute("SELECT COALESCE(SUM(dollars), 0) FROM spend").fetchone()[0]
@@ -57,8 +59,9 @@ class LLM:
             row = self.db.execute("SELECT answer FROM responses WHERE key = ?", (key,)).fetchone()
             if row:
                 return json.loads(row[0])
-            if self.spent() + self.reserved + worst > MAX_SPEND:
-                raise SpendingCap(f"Stopped at ${self.spent():.2f}: the next call could pass the ${MAX_SPEND:.2f} cap.")
+            cap = min(self.max_spend, MAX_SPEND)
+            if self.spent() + self.reserved + worst > cap:
+                raise SpendingCap(f"Stopped at ${self.spent():.2f}: the next call could pass the ${cap:.2f} cap.")
             self.reserved += worst
         dollars = 0.0
         try:

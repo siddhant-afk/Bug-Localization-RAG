@@ -38,6 +38,13 @@ def test_equal_requests_in_one_batch_are_sent_once(tmp_path):
     assert len(calls) == 2
 
 
+def test_a_tighter_limit_also_blocks(tmp_path):
+    client = make(tmp_path, lambda r: reply({"n": 1}))
+    client.max_spend = 0.001
+    with pytest.raises(llm.SpendingCap):
+        client.ask("i", "t", "n", SCHEMA)
+
+
 def test_cap_blocks_the_call_before_it_is_sent(tmp_path, monkeypatch):
     calls = []
     client = make(tmp_path, lambda r: calls.append(1) or reply({}))

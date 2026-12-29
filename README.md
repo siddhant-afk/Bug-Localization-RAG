@@ -65,6 +65,19 @@ An LLM (`gpt-6-luna`) rewrote each issue into search queries, which were blended
 
 It helped a little when issues didn't name the function, and hurt when they did. Asked to name the fix from memory, with no search, the LLM got a changed function right for 42% of issues, so LLM gains on these older issues need checking on newer ones. Details are in [rewrite-v1.json](results/dev/rewrite-v1.json).
 
+### Tried and dropped: verifying the investigator's picks
+
+A second LLM call tried to disprove each of the investigator's picks, using the issue, the picked function, and the functions that call it or that it calls. To be kept, it had to catch at least 40% of the wrong first picks on dev while doubting at most 10% of the right ones. Neither of the two allowed prompt versions did both:
+
+| Version | Wrong picks caught | Right picks doubted | Right when supported |
+| --- | --- | --- | --- |
+| Required | at least 40% | at most 10% | |
+| 1, pick only | 7 of 40 (17.5%) | 10 of 161 (6.2%) | 82.1% |
+| 1, with related code | 9 of 40 (22.5%) | 8 of 161 (5.0%) | 83.2% |
+| 2, stricter, with related code | 21 of 40 (52.5%) | 41 of 161 (25.5%) | 86.3% |
+
+Without a verifier, 80.1% of first picks are right. Many wrong picks are hard to tell apart: in a sample read by hand, several looked like a reasonable place for a different fix. The code stays in `verify.py`, and the demo keeps saying that reasons aren't checked. Details are in [verify-v1.json](results/dev/verify-v1.json) and [verify-v2.json](results/dev/verify-v2.json).
+
 ### Limits
 
 - The recent set is small, so it can't rule out some effect from training exposure.
@@ -104,6 +117,7 @@ uv run bugloc tune hybrid
 uv run bugloc functions      # function-level accuracy on dev
 uv run bugloc rewrite        # the dropped LLM experiment; needs OPENAI_API_KEY
 uv run bugloc investigate    # the investigator agent; needs OPENAI_API_KEY
+uv run bugloc verify         # the dropped verify agent; needs OPENAI_API_KEY
 uv run bugloc freeze          # writes configs/frozen.yaml; commit it
 uv run bugloc collect-recent  # already built: benchmarks/recent.json
 uv run bugloc embed test
