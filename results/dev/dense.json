@@ -1,0 +1,4622 @@
+{
+ "best": {
+  "agg": "max",
+  "system": "dense"
+ },
+ "summary": {
+  "dev": {
+   "hit@1": 0.8430493273542601,
+   "hit@5": 0.968609865470852,
+   "hit@10": 0.9820627802690582,
+   "mrr": 0.8985655413345996,
+   "n": 223
+  },
+  "dev, leave-one-repo-out": {
+   "hit@1": 0.8340807174887892,
+   "hit@5": 0.9596412556053812,
+   "hit@10": 0.9820627802690582,
+   "mrr": 0.8911059514512977,
+   "n": 223
+  },
+  "dev, single-file fixes": {
+   "hit@1": 0.8130081300813008,
+   "hit@5": 0.959349593495935,
+   "hit@10": 0.975609756097561,
+   "mrr": 0.8752872804702073,
+   "n": 123
+  },
+  "Lite dev": {
+   "hit@1": 0.782608695652174,
+   "hit@5": 0.9565217391304348,
+   "hit@10": 0.9565217391304348,
+   "mrr": 0.8577898550724639,
+   "n": 23
+  },
+  "  sqlfluff/sqlfluff": {
+   "hit@1": 0.7959183673469388,
+   "hit@5": 0.9387755102040817,
+   "hit@10": 0.9591836734693877,
+   "mrr": 0.8663050384989159,
+   "n": 49
+  },
+  "  marshmallow-code/marshmallow": {
+   "hit@1": 0.8888888888888888,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "mrr": 0.9444444444444444,
+   "n": 9
+  },
+  "  pvlib/pvlib-python": {
+   "hit@1": 0.9193548387096774,
+   "hit@5": 0.9838709677419355,
+   "hit@10": 1.0,
+   "mrr": 0.9512288786482335,
+   "n": 62
+  },
+  "  pylint-dev/astroid": {
+   "hit@1": 0.8064516129032258,
+   "hit@5": 0.9354838709677419,
+   "hit@10": 0.9354838709677419,
+   "mrr": 0.8557673509286412,
+   "n": 31
+  },
+  "  pyvista/pyvista": {
+   "hit@1": 0.75,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "mrr": 0.875,
+   "n": 16
+  },
+  "  pydicom/pydicom": {
+   "hit@1": 0.8392857142857143,
+   "hit@5": 0.9821428571428571,
+   "hit@10": 1.0,
+   "mrr": 0.8915391156462585,
+   "n": 56
+  }
+ },
+ "leave_one_repo_out_picks": {
+  "sqlfluff/sqlfluff": {
+   "agg": "max",
+   "system": "dense"
+  },
+  "marshmallow-code/marshmallow": {
+   "agg": "max",
+   "system": "dense"
+  },
+  "pvlib/pvlib-python": {
+   "agg": "max",
+   "system": "dense"
+  },
+  "pylint-dev/astroid": {
+   "agg": "top3",
+   "system": "dense"
+  },
+  "pyvista/pyvista": {
+   "agg": "max",
+   "system": "dense"
+  },
+  "pydicom/pydicom": {
+   "agg": "max",
+   "system": "dense"
+  }
+ },
+ "grid": [
+  {
+   "config": {
+    "agg": "max",
+    "system": "dense"
+   },
+   "hit@1": 0.8430493273542601,
+   "hit@5": 0.968609865470852,
+   "hit@10": 0.9820627802690582,
+   "mrr": 0.8985655413345996,
+   "n": 223
+  },
+  {
+   "config": {
+    "agg": "top3",
+    "system": "dense"
+   },
+   "hit@1": 0.8430493273542601,
+   "hit@5": 0.9596412556053812,
+   "hit@10": 0.9775784753363229,
+   "mrr": 0.8963694512274243,
+   "n": 223
+  }
+ ],
+ "issues": [
+  {
+   "instance_id": "sqlfluff__sqlfluff-4764",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/linter/linted_dir.py"
+   ],
+   "top": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/api/simple.py",
+    "src/sqlfluff/cli/outputstream.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "util.py",
+    "src/sqlfluff/core/config.py",
+    "src/sqlfluff/diff_quality_plugin.py",
+    "src/sqlfluff/cli/__init__.py",
+    "src/sqlfluff/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2862",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/linter/common.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/templaters/slicers/tracer.py",
+    "src/sqlfluff/rules/L009.py"
+   ],
+   "top": [
+    "src/sqlfluff/rules/L009.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/rules/L001.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/rules/L036.py",
+    "src/sqlfluff/rules/L018.py",
+    "src/sqlfluff/rules/L052.py",
+    "src/sqlfluff/rules/L050.py",
+    "src/sqlfluff/rules/L007.py",
+    "src/sqlfluff/rules/L003.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2336",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/rules/analysis/select.py",
+    "src/sqlfluff/dialects/dialect_ansi.py",
+    "src/sqlfluff/dialects/dialect_bigquery.py",
+    "src/sqlfluff/rules/L025.py",
+    "src/sqlfluff/rules/L026.py"
+   ],
+   "top": [
+    "src/sqlfluff/rules/L026.py",
+    "src/sqlfluff/core/rules/analysis/select.py",
+    "src/sqlfluff/rules/L025.py",
+    "src/sqlfluff/rules/L020.py",
+    "src/sqlfluff/core/rules/analysis/select_crawler.py",
+    "src/sqlfluff/rules/L042.py",
+    "src/sqlfluff/dialects/dialect_ansi.py",
+    "src/sqlfluff/rules/L027.py",
+    "src/sqlfluff/rules/L028.py",
+    "src/sqlfluff/rules/L044.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-5074",
+   "rank": 13,
+   "gold": [
+    "src/sqlfluff/core/errors.py",
+    "src/sqlfluff/core/parser/markers.py"
+   ],
+   "top": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/linter/runner.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/linter/linting_result.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/__init__.py",
+    "src/sqlfluff/api/simple.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "util.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3436",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/templaters/slicers/tracer.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/templaters/slicers/tracer.py",
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "src/sqlfluff/core/templaters/base.py",
+    "src/sqlfluff/core/templaters/python.py",
+    "src/sqlfluff/core/templaters/placeholder.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/core/rules/functional/segment_predicates.py",
+    "src/sqlfluff/core/parser/segments/base.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2849",
+   "rank": 1,
+   "gold": [
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/core/templaters/base.py",
+    "src/sqlfluff/core/templaters/slicers/tracer.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/templaters/slicers/tracer.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "src/sqlfluff/core/templaters/base.py",
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/core/templaters/python.py",
+    "src/sqlfluff/core/rules/base.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-884",
+   "rank": 3,
+   "gold": [
+    "src/sqlfluff/core/dialects/dialect_ansi.py",
+    "src/sqlfluff/core/parser/lexer.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/core/dialects/dialect_ansi.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "src/sqlfluff/core/rules/std/L039.py",
+    "src/sqlfluff/core/rules/std/L001.py",
+    "src/sqlfluff/core/parser/segments/raw.py",
+    "src/sqlfluff/core/parser/segments/__init__.py",
+    "src/sqlfluff/core/rules/std/L006.py",
+    "src/sqlfluff/core/rules/std/L016.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-4151",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/cli/commands.py"
+   ],
+   "top": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/config.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/api/simple.py",
+    "src/sqlfluff/cli/outputstream.py",
+    "util.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/linter/runner.py",
+    "src/sqlfluff/core/parser/segments/base.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3354",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/templaters/placeholder.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/templaters/placeholder.py",
+    "src/sqlfluff/dialects/dialect_postgres.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "src/sqlfluff/dialects/dialect_ansi.py",
+    "src/sqlfluff/rules/L057.py",
+    "src/sqlfluff/dialects/dialect_postgres_keywords.py",
+    "src/sqlfluff/core/templaters/python.py",
+    "src/sqlfluff/core/templaters/base.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/core/linter/linted_file.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3700",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/rules/L028.py",
+    "src/sqlfluff/rules/L042.py",
+    "src/sqlfluff/utils/analysis/select_crawler.py"
+   ],
+   "top": [
+    "src/sqlfluff/rules/L042.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/rules/L045.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/rules/L022.py",
+    "src/sqlfluff/utils/analysis/select_crawler.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/rules/L034.py",
+    "src/sqlfluff/dialects/dialect_snowflake.py",
+    "src/sqlfluff/dialects/dialect_postgres.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3608",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/cli/__init__.py",
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/linter/linting_result.py"
+   ],
+   "top": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/linter/linting_result.py",
+    "src/sqlfluff/api/simple.py",
+    "util.py",
+    "src/sqlfluff/core/linter/runner.py",
+    "src/sqlfluff/core/__init__.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3435",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/rules/L027.py"
+   ],
+   "top": [
+    "src/sqlfluff/rules/L027.py",
+    "src/sqlfluff/core/rules/analysis/select.py",
+    "src/sqlfluff/rules/L026.py",
+    "src/sqlfluff/rules/L025.py",
+    "src/sqlfluff/rules/L028.py",
+    "src/sqlfluff/core/rules/analysis/select_crawler.py",
+    "src/sqlfluff/rules/L020.py",
+    "src/sqlfluff/rules/L042.py",
+    "src/sqlfluff/dialects/dialect_ansi.py",
+    "src/sqlfluff/rules/L044.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3904",
+   "rank": 2,
+   "gold": [
+    "src/sqlfluff/cli/commands.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/config.py",
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/cli/outputstream.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "util.py",
+    "src/sqlfluff/core/linter/runner.py",
+    "src/sqlfluff/core/templaters/base.py",
+    "src/sqlfluff/core/parser/grammar/delimited.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-4753",
+   "rank": 1,
+   "gold": [
+    "docs/generate-rule-docs.py",
+    "src/sqlfluff/rules/layout/LT12.py"
+   ],
+   "top": [
+    "src/sqlfluff/rules/layout/LT12.py",
+    "src/sqlfluff/rules/layout/__init__.py",
+    "src/sqlfluff/core/parser/segments/meta.py",
+    "src/sqlfluff/rules/layout/LT13.py",
+    "src/sqlfluff/rules/convention/CV06.py",
+    "src/sqlfluff/utils/reflow/elements.py",
+    "src/sqlfluff/rules/layout/LT10.py",
+    "src/sqlfluff/rules/convention/__init__.py",
+    "src/sqlfluff/rules/layout/LT09.py",
+    "src/sqlfluff/rules/structure/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-4778",
+   "rank": 2,
+   "gold": [
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/templaters/slicers/tracer.py"
+   ],
+   "top": [
+    "src/sqlfluff/utils/reflow/reindent.py",
+    "src/sqlfluff/core/templaters/slicers/tracer.py",
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "src/sqlfluff/rules/layout/LT02.py",
+    "src/sqlfluff/utils/reflow/elements.py",
+    "src/sqlfluff/rules/jinja/JJ01.py",
+    "src/sqlfluff/dialects/dialect_postgres.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/utils/reflow/helpers.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2907",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/templaters/jinja.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/templaters/slicers/tracer.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "src/sqlfluff/dialects/dialect_snowflake.py",
+    "src/sqlfluff/rules/L046.py",
+    "src/sqlfluff/core/rules/analysis/select_crawler.py",
+    "src/sqlfluff/rules/L003.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/dialects/dialect_bigquery.py",
+    "src/sqlfluff/core/parser/segments/base.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-4051",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/linter/linter.py"
+   ],
+   "top": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/linter/runner.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/linter/linting_result.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/api/simple.py",
+    "src/sqlfluff/core/rules/base.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-905",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/rules/std/L036.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/rules/std/L036.py",
+    "src/sqlfluff/core/rules/std/L016.py",
+    "src/sqlfluff/core/rules/std/L037.py",
+    "src/sqlfluff/core/rules/std/L039.py",
+    "src/sqlfluff/core/rules/std/L006.py",
+    "src/sqlfluff/core/rules/std/L003.py",
+    "src/sqlfluff/core/rules/std/L018.py",
+    "src/sqlfluff/core/rules/std/L046.py",
+    "src/sqlfluff/core/rules/std/L007.py",
+    "src/sqlfluff/core/rules/config_info.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-1625",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/rules/L031.py"
+   ],
+   "top": [
+    "src/sqlfluff/rules/L031.py",
+    "src/sqlfluff/dialects/dialect_tsql.py",
+    "src/sqlfluff/core/rules/analysis/select.py",
+    "src/sqlfluff/rules/L025.py",
+    "src/sqlfluff/rules/L011.py",
+    "src/sqlfluff/rules/L020.py",
+    "src/sqlfluff/dialects/dialect_tsql_keywords.py",
+    "src/sqlfluff/rules/L029.py",
+    "src/sqlfluff/dialects/dialect_ansi.py",
+    "src/sqlfluff/rules/L013.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2326",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/parser/__init__.py",
+    "src/sqlfluff/core/parser/grammar/__init__.py",
+    "src/sqlfluff/core/parser/grammar/anyof.py",
+    "src/sqlfluff/dialects/dialect_ansi.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/parser/grammar/anyof.py",
+    "src/sqlfluff/core/parser/grammar/__init__.py",
+    "src/sqlfluff/core/parser/grammar/delimited.py",
+    "src/sqlfluff/core/parser/grammar/base.py",
+    "src/sqlfluff/dialects/dialect_ansi.py",
+    "src/sqlfluff/dialects/dialect_postgres.py",
+    "src/sqlfluff/core/parser/__init__.py",
+    "src/sqlfluff/core/parser/grammar/sequence.py",
+    "src/sqlfluff/core/parser/grammar/greedy.py",
+    "src/sqlfluff/core/parser/matchable.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3220",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/cli/commands.py"
+   ],
+   "top": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/api/simple.py",
+    "src/sqlfluff/core/config.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/rules/config_info.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/rules/doc_decorators.py",
+    "src/sqlfluff/core/__init__.py",
+    "src/sqlfluff/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2419",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/rules/L060.py"
+   ],
+   "top": [
+    "src/sqlfluff/rules/L060.py",
+    "src/sqlfluff/rules/L043.py",
+    "src/sqlfluff/rules/L040.py",
+    "src/sqlfluff/rules/L058.py",
+    "src/sqlfluff/rules/L049.py",
+    "src/sqlfluff/rules/L020.py",
+    "src/sqlfluff/rules/L034.py",
+    "src/sqlfluff/rules/L050.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/rules/L006.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3170",
+   "rank": 7,
+   "gold": [
+    "src/sqlfluff/cli/commands.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/rules/L064.py",
+    "src/sqlfluff/rules/L003.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/dialects/dialect_snowflake.py",
+    "src/sqlfluff/cli/commands.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/rules/L016.py",
+    "src/sqlfluff/rules/L007.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2846",
+   "rank": 3,
+   "gold": [
+    "src/sqlfluff/core/templaters/slicers/tracer.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/templaters/base.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "src/sqlfluff/core/templaters/slicers/tracer.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/templaters/python.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/core/rules/base.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3662",
+   "rank": 2,
+   "gold": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/linter/runner.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/config.py",
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/linter/runner.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/__init__.py",
+    "util.py",
+    "src/sqlfluff/api/simple.py",
+    "src/sqlfluff/core/parser/context.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/core/rules/config_info.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-4997",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/config.py",
+    "src/sqlfluff/core/linter/linter.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/config.py",
+    "src/sqlfluff/rules/layout/__init__.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/utils/reflow/config.py",
+    "src/sqlfluff/rules/layout/LT01.py",
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/rules/config_info.py",
+    "src/sqlfluff/rules/layout/LT12.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/rules/layout/LT02.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2998",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/rules/L027.py"
+   ],
+   "top": [
+    "src/sqlfluff/rules/L027.py",
+    "src/sqlfluff/dialects/dialect_bigquery.py",
+    "src/sqlfluff/core/rules/analysis/select.py",
+    "src/sqlfluff/rules/L026.py",
+    "src/sqlfluff/rules/L028.py",
+    "src/sqlfluff/dialects/dialect_bigquery_keywords.py",
+    "src/sqlfluff/rules/L057.py",
+    "src/sqlfluff/rules/L025.py",
+    "src/sqlfluff/rules/L031.py",
+    "src/sqlfluff/core/rules/analysis/select_crawler.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-1733",
+   "rank": 16,
+   "gold": [
+    "src/sqlfluff/rules/L039.py"
+   ],
+   "top": [
+    "src/sqlfluff/rules/L036.py",
+    "src/sqlfluff/rules/L018.py",
+    "src/sqlfluff/rules/L016.py",
+    "src/sqlfluff/rules/L003.py",
+    "src/sqlfluff/rules/L022.py",
+    "src/sqlfluff/rules/L041.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/rules/L007.py",
+    "src/sqlfluff/rules/L004.py",
+    "src/sqlfluff/rules/L001.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3648",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/templaters/slicers/tracer.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/templaters/slicers/tracer.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/dialects/dialect_snowflake.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "src/sqlfluff/core/templaters/python.py",
+    "src/sqlfluff/core/templaters/base.py",
+    "src/sqlfluff/core/templaters/placeholder.py",
+    "src/sqlfluff/rules/L046.py",
+    "src/sqlfluff/core/parser/segments/base.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-4043",
+   "rank": 2,
+   "gold": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/linter/linter.py"
+   ],
+   "top": [
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/core/templaters/base.py",
+    "src/sqlfluff/core/__init__.py",
+    "src/sqlfluff/core/linter/runner.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/parser/segments/base.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2509",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/linter/common.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/templaters/jinja.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/templaters/slicers/tracer.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/rules/L003.py",
+    "src/sqlfluff/core/linter/common.py",
+    "src/sqlfluff/core/parser/segments/base.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-5206",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/core/rules/base.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/rules/references/RF01.py",
+    "src/sqlfluff/rules/layout/LT09.py",
+    "src/sqlfluff/dialects/dialect_mysql.py",
+    "src/sqlfluff/utils/functional/segments.py",
+    "src/sqlfluff/utils/reflow/elements.py",
+    "src/sqlfluff/rules/jinja/JJ01.py",
+    "src/sqlfluff/core/parser/grammar/base.py",
+    "src/sqlfluff/rules/layout/LT10.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-1577",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/templaters/base.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/templaters/base.py",
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "plugins/sqlfluff-templater-dbt/src/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/core/templaters/python.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/core/parser/markers.py",
+    "src/sqlfluff/core/parser/grammar/base.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2386",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/rules/base.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/rules/L051.py",
+    "src/sqlfluff/core/errors.py",
+    "src/sqlfluff/core/linter/common.py",
+    "src/sqlfluff/core/rules/doc_decorators.py",
+    "src/sqlfluff/core/rules/config_info.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/rules/L044.py",
+    "src/sqlfluff/rules/L031.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3411",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/linter/linter.py"
+   ],
+   "top": [
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/config.py",
+    "src/sqlfluff/core/dialects/__init__.py",
+    "src/sqlfluff/core/__init__.py",
+    "src/sqlfluff/dialects/dialect_ansi.py",
+    "src/sqlfluff/core/errors.py",
+    "src/sqlfluff/dialects/dialect_postgres.py",
+    "src/sqlfluff/api/simple.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2641",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/rules/analysis/select_crawler.py",
+    "src/sqlfluff/rules/L045.py"
+   ],
+   "top": [
+    "src/sqlfluff/rules/L045.py",
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/rules/analysis/select_crawler.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/core/templaters/slicers/tracer.py",
+    "src/sqlfluff/dialects/dialect_ansi.py",
+    "src/sqlfluff/core/templaters/base.py",
+    "src/sqlfluff/rules/L044.py",
+    "src/sqlfluff/core/rules/analysis/select.py",
+    "src/sqlfluff/rules/L046.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-4777",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/linter/linted_dir.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/linter/linting_result.py"
+   ],
+   "top": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/linter/linted_dir.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/api/simple.py",
+    "src/sqlfluff/core/linter/linting_result.py",
+    "src/sqlfluff/core/linter/runner.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/rules/base.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-1517",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/parser/helpers.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/parser/helpers.py",
+    "src/sqlfluff/core/parser/grammar/sequence.py",
+    "src/sqlfluff/core/parser/grammar/delimited.py",
+    "src/sqlfluff/dialects/dialect_ansi.py",
+    "src/sqlfluff/core/parser/grammar/base.py",
+    "src/sqlfluff/rules/L016.py",
+    "src/sqlfluff/rules/L003.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "src/sqlfluff/core/parser/grammar/greedy.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-880",
+   "rank": 1,
+   "gold": [
+    "plugins/sqlfluff-plugin-example/src/example/rules.py",
+    "src/sqlfluff/core/linter.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/rules/std/L001.py",
+    "src/sqlfluff/core/rules/std/L002.py",
+    "src/sqlfluff/core/rules/std/L003.py",
+    "src/sqlfluff/core/rules/std/L004.py",
+    "src/sqlfluff/core/rules/std/L005.py",
+    "src/sqlfluff/core/rules/std/L006.py",
+    "src/sqlfluff/core/rules/std/L007.py",
+    "src/sqlfluff/core/rules/std/L008.py",
+    "src/sqlfluff/core/rules/std/L009.py",
+    "src/sqlfluff/core/rules/std/L010.py",
+    "src/sqlfluff/core/rules/std/L011.py",
+    "src/sqlfluff/core/rules/std/L013.py",
+    "src/sqlfluff/core/rules/std/L015.py",
+    "src/sqlfluff/core/rules/std/L017.py",
+    "src/sqlfluff/core/rules/std/L018.py",
+    "src/sqlfluff/core/rules/std/L019.py",
+    "src/sqlfluff/core/rules/std/L020.py",
+    "src/sqlfluff/core/rules/std/L021.py",
+    "src/sqlfluff/core/rules/std/L022.py",
+    "src/sqlfluff/core/rules/std/L023.py",
+    "src/sqlfluff/core/rules/std/L029.py",
+    "src/sqlfluff/core/rules/std/L031.py",
+    "src/sqlfluff/core/rules/std/L032.py",
+    "src/sqlfluff/core/rules/std/L033.py",
+    "src/sqlfluff/core/rules/std/L034.py",
+    "src/sqlfluff/core/rules/std/L035.py",
+    "src/sqlfluff/core/rules/std/L036.py",
+    "src/sqlfluff/core/rules/std/L037.py",
+    "src/sqlfluff/core/rules/std/L038.py",
+    "src/sqlfluff/core/rules/std/L039.py",
+    "src/sqlfluff/core/rules/std/L041.py",
+    "src/sqlfluff/core/rules/std/L042.py",
+    "src/sqlfluff/core/rules/std/L043.py",
+    "src/sqlfluff/core/rules/std/L044.py",
+    "src/sqlfluff/core/rules/std/L045.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/rules/analysis/select_crawler.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/core/errors.py",
+    "src/sqlfluff/core/parser/grammar/base.py",
+    "src/sqlfluff/core/linter.py",
+    "plugins/sqlfluff-plugin-example/src/example/rules.py",
+    "src/sqlfluff/core/rules/std/L044.py",
+    "src/sqlfluff/core/plugin/lib.py",
+    "src/sqlfluff/core/parser/matchable.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-4041",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/errors.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/core/linter/linter.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/rules/L046.py",
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/linter/linting_result.py",
+    "src/sqlfluff/core/errors.py",
+    "src/sqlfluff/diff_quality_plugin.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-4834",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/rules/layout/LT12.py",
+    "src/sqlfluff/utils/reflow/sequence.py"
+   ],
+   "top": [
+    "src/sqlfluff/utils/reflow/sequence.py",
+    "src/sqlfluff/utils/reflow/rebreak.py",
+    "src/sqlfluff/utils/reflow/elements.py",
+    "src/sqlfluff/utils/reflow/respace.py",
+    "src/sqlfluff/utils/reflow/reindent.py",
+    "src/sqlfluff/rules/layout/LT12.py",
+    "src/sqlfluff/core/parser/grammar/sequence.py",
+    "src/sqlfluff/rules/layout/LT01.py",
+    "src/sqlfluff/utils/reflow/__init__.py",
+    "src/sqlfluff/core/linter/linter.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-5170",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/parser/grammar/base.py",
+    "src/sqlfluff/core/parser/grammar/greedy.py",
+    "src/sqlfluff/core/parser/grammar/sequence.py",
+    "src/sqlfluff/core/parser/match_logging.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/parser/grammar/base.py",
+    "src/sqlfluff/core/parser/grammar/anyof.py",
+    "src/sqlfluff/core/parser/grammar/sequence.py",
+    "src/sqlfluff/utils/reflow/reindent.py",
+    "src/sqlfluff/core/parser/segments/base.py",
+    "src/sqlfluff/core/parser/grammar/delimited.py",
+    "src/sqlfluff/core/parser/parsers.py",
+    "src/sqlfluff/core/parser/matchable.py",
+    "src/sqlfluff/core/parser/grammar/greedy.py",
+    "src/sqlfluff/core/rules/reference.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3066",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/templaters/slicers/tracer.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/templaters/slicers/tracer.py",
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/parser/lexer.py",
+    "src/sqlfluff/core/templaters/base.py",
+    "src/sqlfluff/rules/L046.py",
+    "src/sqlfluff/core/templaters/python.py",
+    "src/sqlfluff/core/parser/markers.py",
+    "src/sqlfluff/core/templaters/placeholder.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/core/parser/segments/base.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2625",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/cli/commands.py"
+   ],
+   "top": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/cli/formatters.py",
+    "util.py",
+    "src/sqlfluff/core/linter/runner.py",
+    "src/sqlfluff/core/enums.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-891",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/errors.py",
+    "src/sqlfluff/core/linter.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/linter.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/config.py",
+    "src/sqlfluff/core/rules/config_info.py",
+    "src/sqlfluff/core/rules/std/L016.py",
+    "src/sqlfluff/core/parser/segments/meta.py",
+    "src/sqlfluff/dialects/dialect_ansi.py",
+    "src/sqlfluff/core/rules/doc_decorators.py",
+    "src/sqlfluff/core/parser/grammar/base.py",
+    "src/sqlfluff/cli/commands.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-2573",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/config.py",
+    "src/sqlfluff/core/linter/linter.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/core/config.py",
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/api/simple.py",
+    "src/sqlfluff/core/linter/runner.py",
+    "src/sqlfluff/core/templaters/jinja.py",
+    "src/sqlfluff/core/rules/base.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/core/parser/context.py",
+    "src/sqlfluff/core/plugin/lib.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-3109",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/cli/formatters.py"
+   ],
+   "top": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/dialects/dialect_tsql.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/linter/linting_result.py",
+    "src/sqlfluff/core/linter/runner.py",
+    "src/sqlfluff/core/__init__.py",
+    "src/sqlfluff/core/linter/linted_dir.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-1763",
+   "rank": 2,
+   "gold": [
+    "src/sqlfluff/core/linter/linted_file.py"
+   ],
+   "top": [
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py",
+    "src/sqlfluff/dialects/dialect_postgres.py",
+    "src/sqlfluff/core/linter/linted_dir.py",
+    "src/sqlfluff/core/rules/base.py",
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/api/simple.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/parser/segments/base.py"
+   ]
+  },
+  {
+   "instance_id": "sqlfluff__sqlfluff-4084",
+   "rank": 1,
+   "gold": [
+    "src/sqlfluff/core/linter/linter.py"
+   ],
+   "top": [
+    "src/sqlfluff/core/linter/linter.py",
+    "src/sqlfluff/cli/commands.py",
+    "src/sqlfluff/core/linter/runner.py",
+    "src/sqlfluff/api/simple.py",
+    "src/sqlfluff/core/__init__.py",
+    "src/sqlfluff/core/linter/linted_file.py",
+    "src/sqlfluff/core/linter/linted_dir.py",
+    "src/sqlfluff/core/linter/linting_result.py",
+    "src/sqlfluff/cli/formatters.py",
+    "src/sqlfluff/core/rules/base.py"
+   ]
+  },
+  {
+   "instance_id": "marshmallow-code__marshmallow-1164",
+   "rank": 1,
+   "gold": [
+    "src/marshmallow/fields.py",
+    "src/marshmallow/schema.py"
+   ],
+   "top": [
+    "src/marshmallow/fields.py",
+    "src/marshmallow/schema.py",
+    "src/marshmallow/marshalling.py",
+    "src/marshmallow/utils.py",
+    "src/marshmallow/base.py",
+    "src/marshmallow/exceptions.py",
+    "src/marshmallow/__init__.py",
+    "src/marshmallow/decorators.py",
+    "examples/flask_example.py",
+    "examples/peewee_example.py"
+   ]
+  },
+  {
+   "instance_id": "marshmallow-code__marshmallow-1252",
+   "rank": 1,
+   "gold": [
+    "src/marshmallow/utils.py"
+   ],
+   "top": [
+    "src/marshmallow/utils.py",
+    "src/marshmallow/fields.py",
+    "setup.py",
+    "src/marshmallow/validate.py",
+    "src/marshmallow/compat.py",
+    "src/marshmallow/__init__.py",
+    "src/marshmallow/marshalling.py",
+    "src/marshmallow/schema.py",
+    "src/marshmallow/ordereddict.py",
+    "src/marshmallow/warnings.py"
+   ]
+  },
+  {
+   "instance_id": "marshmallow-code__marshmallow-1359",
+   "rank": 1,
+   "gold": [
+    "src/marshmallow/fields.py"
+   ],
+   "top": [
+    "src/marshmallow/fields.py",
+    "src/marshmallow/schema.py",
+    "src/marshmallow/utils.py",
+    "src/marshmallow/exceptions.py",
+    "src/marshmallow/base.py",
+    "src/marshmallow/__init__.py",
+    "setup.py",
+    "src/marshmallow/validate.py",
+    "src/marshmallow/decorators.py",
+    "src/marshmallow/error_store.py"
+   ]
+  },
+  {
+   "instance_id": "marshmallow-code__marshmallow-1343",
+   "rank": 1,
+   "gold": [
+    "src/marshmallow/schema.py"
+   ],
+   "top": [
+    "src/marshmallow/schema.py",
+    "src/marshmallow/marshalling.py",
+    "src/marshmallow/fields.py",
+    "src/marshmallow/decorators.py",
+    "src/marshmallow/__init__.py",
+    "src/marshmallow/utils.py",
+    "src/marshmallow/validate.py",
+    "src/marshmallow/exceptions.py",
+    "setup.py",
+    "src/marshmallow/base.py"
+   ]
+  },
+  {
+   "instance_id": "marshmallow-code__marshmallow-2123",
+   "rank": 1,
+   "gold": [
+    "src/marshmallow/fields.py",
+    "src/marshmallow/validate.py"
+   ],
+   "top": [
+    "src/marshmallow/validate.py",
+    "src/marshmallow/fields.py",
+    "src/marshmallow/schema.py",
+    "src/marshmallow/decorators.py",
+    "setup.py",
+    "src/marshmallow/utils.py",
+    "src/marshmallow/exceptions.py",
+    "src/marshmallow/__init__.py",
+    "performance/benchmark.py",
+    "src/marshmallow/base.py"
+   ]
+  },
+  {
+   "instance_id": "marshmallow-code__marshmallow-1229",
+   "rank": 2,
+   "gold": [
+    "src/marshmallow/fields.py"
+   ],
+   "top": [
+    "src/marshmallow/schema.py",
+    "src/marshmallow/fields.py",
+    "src/marshmallow/utils.py",
+    "src/marshmallow/base.py",
+    "src/marshmallow/validate.py",
+    "examples/peewee_example.py",
+    "src/marshmallow/exceptions.py",
+    "src/marshmallow/__init__.py",
+    "examples/flask_example.py",
+    "src/marshmallow/decorators.py"
+   ]
+  },
+  {
+   "instance_id": "marshmallow-code__marshmallow-1810",
+   "rank": 1,
+   "gold": [
+    "src/marshmallow/base.py",
+    "src/marshmallow/fields.py"
+   ],
+   "top": [
+    "src/marshmallow/fields.py",
+    "src/marshmallow/schema.py",
+    "src/marshmallow/base.py",
+    "src/marshmallow/utils.py",
+    "src/marshmallow/exceptions.py",
+    "setup.py",
+    "src/marshmallow/decorators.py",
+    "src/marshmallow/__init__.py",
+    "src/marshmallow/validate.py",
+    "src/marshmallow/error_store.py"
+   ]
+  },
+  {
+   "instance_id": "marshmallow-code__marshmallow-1702",
+   "rank": 1,
+   "gold": [
+    "src/marshmallow/fields.py"
+   ],
+   "top": [
+    "src/marshmallow/fields.py",
+    "src/marshmallow/schema.py",
+    "src/marshmallow/base.py",
+    "src/marshmallow/exceptions.py",
+    "src/marshmallow/decorators.py",
+    "setup.py",
+    "src/marshmallow/validate.py",
+    "src/marshmallow/utils.py",
+    "src/marshmallow/__init__.py",
+    "src/marshmallow/error_store.py"
+   ]
+  },
+  {
+   "instance_id": "marshmallow-code__marshmallow-1524",
+   "rank": 1,
+   "gold": [
+    "src/marshmallow/validate.py"
+   ],
+   "top": [
+    "src/marshmallow/validate.py",
+    "src/marshmallow/fields.py",
+    "src/marshmallow/utils.py",
+    "src/marshmallow/schema.py",
+    "src/marshmallow/decorators.py",
+    "src/marshmallow/marshalling.py",
+    "setup.py",
+    "src/marshmallow/__init__.py",
+    "src/marshmallow/exceptions.py",
+    "examples/flask_example.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1160",
+   "rank": 2,
+   "gold": [
+    "pvlib/tracking.py"
+   ],
+   "top": [
+    "pvlib/modelchain.py",
+    "pvlib/tracking.py",
+    "pvlib/pvsystem.py",
+    "docs/examples/plot_single_axis_tracking.py",
+    "benchmarks/benchmarks/tracking.py",
+    "pvlib/irradiance.py",
+    "pvlib/bifacial.py",
+    "pvlib/singlediode.py",
+    "setup.py",
+    "pvlib/tools.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1738",
+   "rank": 1,
+   "gold": [
+    "pvlib/soiling.py"
+   ],
+   "top": [
+    "pvlib/soiling.py",
+    "docs/examples/soiling/plot_fig3A_hsu_soiling_example.py",
+    "pvlib/tracking.py",
+    "pvlib/iam.py",
+    "docs/examples/soiling/plot_greensboro_kimber_soiling.py",
+    "pvlib/irradiance.py",
+    "pvlib/bifacial/infinite_sheds.py",
+    "pvlib/shading.py",
+    "pvlib/snow.py",
+    "pvlib/bifacial/pvfactors.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1782",
+   "rank": 2,
+   "gold": [
+    "pvlib/singlediode.py"
+   ],
+   "top": [
+    "pvlib/tools.py",
+    "pvlib/singlediode.py",
+    "pvlib/pvsystem.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/ivtools/utils.py",
+    "pvlib/modelchain.py",
+    "pvlib/ivtools/sde.py",
+    "setup.py",
+    "pvlib/tracking.py",
+    "pvlib/inverter.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1719",
+   "rank": 1,
+   "gold": [
+    "pvlib/ivtools/sdm.py",
+    "pvlib/pvsystem.py",
+    "pvlib/singlediode.py",
+    "pvlib/tools.py"
+   ],
+   "top": [
+    "pvlib/pvsystem.py",
+    "pvlib/singlediode.py",
+    "pvlib/modelchain.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/ivtools/sde.py",
+    "pvlib/inverter.py",
+    "docs/examples/iv-modeling/plot_singlediode.py",
+    "pvlib/ivtools/utils.py",
+    "docs/examples/shading/plot_partial_module_shading_simple.py",
+    "pvlib/temperature.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1426",
+   "rank": 1,
+   "gold": [
+    "pvlib/forecast.py"
+   ],
+   "top": [
+    "pvlib/forecast.py",
+    "pvlib/__init__.py",
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/pvgis.py",
+    "pvlib/iotools/epw.py",
+    "pvlib/modelchain.py",
+    "pvlib/_deprecation.py",
+    "pvlib/iotools/bsrn.py",
+    "setup.py",
+    "pvlib/pvsystem.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1138",
+   "rank": 1,
+   "gold": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py"
+   ],
+   "top": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "pvlib/inverter.py",
+    "pvlib/atmosphere.py",
+    "pvlib/temperature.py",
+    "pvlib/irradiance.py",
+    "setup.py",
+    "pvlib/forecast.py",
+    "pvlib/clearsky.py",
+    "pvlib/location.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1213",
+   "rank": 1,
+   "gold": [
+    "pvlib/scaling.py"
+   ],
+   "top": [
+    "pvlib/scaling.py",
+    "pvlib/ivtools/utils.py",
+    "pvlib/tools.py",
+    "pvlib/pvsystem.py",
+    "pvlib/clearsky.py",
+    "pvlib/forecast.py",
+    "pvlib/singlediode.py",
+    "pvlib/irradiance.py",
+    "pvlib/atmosphere.py",
+    "pvlib/ivtools/sde.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1707",
+   "rank": 1,
+   "gold": [
+    "pvlib/iam.py"
+   ],
+   "top": [
+    "pvlib/iam.py",
+    "pvlib/irradiance.py",
+    "pvlib/pvsystem.py",
+    "pvlib/modelchain.py",
+    "docs/examples/reflections/plot_diffuse_aoi_correction.py",
+    "pvlib/bifacial/infinite_sheds.py",
+    "pvlib/clearsky.py",
+    "pvlib/singlediode.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/spa.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1395",
+   "rank": 1,
+   "gold": [
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/pvgis.py"
+   ],
+   "top": [
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/pvgis.py",
+    "pvlib/iotools/bsrn.py",
+    "pvlib/iotools/psm3.py",
+    "pvlib/iotools/sodapro.py",
+    "pvlib/__init__.py",
+    "pvlib/location.py",
+    "pvlib/tools.py",
+    "pvlib/iotools/midc.py",
+    "pvlib/iotools/epw.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1216",
+   "rank": 1,
+   "gold": [
+    "pvlib/pvsystem.py"
+   ],
+   "top": [
+    "pvlib/pvsystem.py",
+    "pvlib/modelchain.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/temperature.py",
+    "setup.py",
+    "pvlib/inverter.py",
+    "pvlib/atmosphere.py",
+    "pvlib/__init__.py",
+    "pvlib/tools.py",
+    "pvlib/irradiance.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1191",
+   "rank": 1,
+   "gold": [
+    "pvlib/irradiance.py"
+   ],
+   "top": [
+    "pvlib/irradiance.py",
+    "pvlib/iam.py",
+    "pvlib/pvsystem.py",
+    "pvlib/tracking.py",
+    "pvlib/modelchain.py",
+    "pvlib/clearsky.py",
+    "pvlib/spa.py",
+    "pvlib/tools.py",
+    "benchmarks/benchmarks/irradiance.py",
+    "pvlib/solarposition.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-823",
+   "rank": 1,
+   "gold": [
+    "pvlib/tracking.py"
+   ],
+   "top": [
+    "pvlib/tracking.py",
+    "docs/examples/plot_single_axis_tracking.py",
+    "pvlib/solarposition.py",
+    "pvlib/modelchain.py",
+    "pvlib/spa.py",
+    "pvlib/shading.py",
+    "pvlib/tools.py",
+    "pvlib/singlediode.py",
+    "pvlib/bifacial.py",
+    "pvlib/iam.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1368",
+   "rank": 1,
+   "gold": [
+    "pvlib/iotools/crn.py"
+   ],
+   "top": [
+    "pvlib/iotools/crn.py",
+    "pvlib/iotools/bsrn.py",
+    "pvlib/iotools/pvgis.py",
+    "pvlib/iotools/tmy.py",
+    "pvlib/iotools/psm3.py",
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/srml.py",
+    "pvlib/iotools/surfrad.py",
+    "pvlib/iotools/epw.py",
+    "pvlib/iotools/sodapro.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1448",
+   "rank": 1,
+   "gold": [
+    "pvlib/iotools/crn.py",
+    "pvlib/solarposition.py",
+    "pvlib/tracking.py",
+    "setup.py"
+   ],
+   "top": [
+    "pvlib/solarposition.py",
+    "pvlib/spa.py",
+    "setup.py",
+    "pvlib/location.py",
+    "pvlib/modelchain.py",
+    "benchmarks/benchmarks/solarposition.py",
+    "pvlib/tools.py",
+    "pvlib/tracking.py",
+    "pvlib/iotools/bsrn.py",
+    "pvlib/irradiance.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1589",
+   "rank": 1,
+   "gold": [
+    "pvlib/bifacial/infinite_sheds.py",
+    "pvlib/shading.py"
+   ],
+   "top": [
+    "pvlib/bifacial/infinite_sheds.py",
+    "pvlib/shading.py",
+    "pvlib/bifacial/utils.py",
+    "pvlib/irradiance.py",
+    "pvlib/iam.py",
+    "pvlib/clearsky.py",
+    "pvlib/spectrum/spectrl2.py",
+    "pvlib/tracking.py",
+    "pvlib/bifacial/pvfactors.py",
+    "pvlib/atmosphere.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1031",
+   "rank": 1,
+   "gold": [
+    "pvlib/pvsystem.py",
+    "pvlib/tracking.py"
+   ],
+   "top": [
+    "pvlib/pvsystem.py",
+    "pvlib/modelchain.py",
+    "pvlib/tracking.py",
+    "pvlib/location.py",
+    "setup.py",
+    "pvlib/forecast.py",
+    "pvlib/temperature.py",
+    "pvlib/__init__.py",
+    "docs/sphinx/source/conf.py",
+    "pvlib/atmosphere.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1349",
+   "rank": 1,
+   "gold": [
+    "pvlib/spectrum/spectrl2.py"
+   ],
+   "top": [
+    "pvlib/spectrum/spectrl2.py",
+    "pvlib/irradiance.py",
+    "pvlib/clearsky.py",
+    "docs/examples/plot_spectrl2_fig51A.py",
+    "pvlib/iam.py",
+    "pvlib/atmosphere.py",
+    "pvlib/pvsystem.py",
+    "pvlib/temperature.py",
+    "pvlib/spa.py",
+    "pvlib/solarposition.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-980",
+   "rank": 1,
+   "gold": [
+    "pvlib/soiling.py"
+   ],
+   "top": [
+    "pvlib/soiling.py",
+    "pvlib/clearsky.py",
+    "docs/examples/plot_greensboro_kimber_soiling.py",
+    "pvlib/solarposition.py",
+    "pvlib/ivtools.py",
+    "pvlib/atmosphere.py",
+    "pvlib/iam.py",
+    "pvlib/forecast.py",
+    "pvlib/snow.py",
+    "pvlib/irradiance.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1048",
+   "rank": 1,
+   "gold": [
+    "pvlib/ivtools/__init__.py",
+    "pvlib/ivtools/sde.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/ivtools/utility.py"
+   ],
+   "top": [
+    "pvlib/ivtools/sdm.py",
+    "setup.py",
+    "pvlib/pvsystem.py",
+    "pvlib/ivtools/sde.py",
+    "pvlib/tools.py",
+    "pvlib/irradiance.py",
+    "pvlib/spa.py",
+    "pvlib/_deprecation.py",
+    "pvlib/iam.py",
+    "pvlib/forecast.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1623",
+   "rank": 1,
+   "gold": [
+    "docs/examples/adr-pvarray/plot_simulate_system.py",
+    "docs/examples/irradiance-decomposition/plot_diffuse_fraction.py",
+    "docs/examples/irradiance-transposition/plot_seasonal_tilt.py",
+    "docs/examples/irradiance-transposition/plot_transposition_gain.py",
+    "docs/examples/soiling/plot_greensboro_kimber_soiling.py",
+    "pvlib/iotools/tmy.py"
+   ],
+   "top": [
+    "pvlib/iotools/tmy.py",
+    "pvlib/iotools/pvgis.py",
+    "pvlib/iotools/psm3.py",
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/midc.py",
+    "pvlib/iotools/bsrn.py",
+    "pvlib/location.py",
+    "pvlib/iotools/epw.py",
+    "setup.py",
+    "pvlib/iotools/crn.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1273",
+   "rank": 1,
+   "gold": [
+    "pvlib/tracking.py"
+   ],
+   "top": [
+    "pvlib/tracking.py",
+    "pvlib/pvsystem.py",
+    "pvlib/modelchain.py",
+    "docs/examples/plot_single_axis_tracking.py",
+    "benchmarks/benchmarks/tracking.py",
+    "docs/examples/plot_single_axis_tracking_on_sloped_terrain.py",
+    "docs/examples/plot_dual_axis_tracking.py",
+    "pvlib/irradiance.py",
+    "docs/examples/plot_discontinuous_tracking.py",
+    "pvlib/singlediode.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1186",
+   "rank": 1,
+   "gold": [
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/pvgis.py"
+   ],
+   "top": [
+    "pvlib/iotools/pvgis.py",
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/bsrn.py",
+    "pvlib/iotools/psm3.py",
+    "pvlib/forecast.py",
+    "pvlib/iotools/sodapro.py",
+    "pvlib/__init__.py",
+    "pvlib/iotools/midc.py",
+    "pvlib/iotools/epw.py",
+    "pvlib/iotools/srml.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1822",
+   "rank": 1,
+   "gold": [
+    "pvlib/pvsystem.py",
+    "pvlib/singlediode.py"
+   ],
+   "top": [
+    "pvlib/singlediode.py",
+    "pvlib/pvsystem.py",
+    "pvlib/modelchain.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/tools.py",
+    "pvlib/ivtools/sde.py",
+    "docs/examples/iv-modeling/plot_singlediode.py",
+    "pvlib/tracking.py",
+    "pvlib/ivtools/utils.py",
+    "pvlib/irradiance.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1165",
+   "rank": 1,
+   "gold": [
+    "pvlib/modelchain.py"
+   ],
+   "top": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "pvlib/temperature.py",
+    "pvlib/forecast.py",
+    "pvlib/irradiance.py",
+    "setup.py",
+    "pvlib/atmosphere.py",
+    "pvlib/tracking.py",
+    "benchmarks/benchmarks/temperature.py",
+    "pvlib/location.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1026",
+   "rank": 1,
+   "gold": [
+    "pvlib/iotools/crn.py"
+   ],
+   "top": [
+    "pvlib/iotools/crn.py",
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/tmy.py",
+    "pvlib/iotools/psm3.py",
+    "pvlib/iotools/pvgis.py",
+    "pvlib/iotools/srml.py",
+    "pvlib/iotools/epw.py",
+    "pvlib/iotools/surfrad.py",
+    "pvlib/pvsystem.py",
+    "pvlib/iotools/solrad.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1616",
+   "rank": 1,
+   "gold": [
+    "pvlib/iam.py"
+   ],
+   "top": [
+    "pvlib/iam.py",
+    "pvlib/pvsystem.py",
+    "pvlib/irradiance.py",
+    "pvlib/modelchain.py",
+    "pvlib/atmosphere.py",
+    "pvlib/spa.py",
+    "pvlib/iotools/__init__.py",
+    "setup.py",
+    "pvlib/clearsky.py",
+    "pvlib/tools.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1740",
+   "rank": 1,
+   "gold": [
+    "pvlib/iotools/sodapro.py"
+   ],
+   "top": [
+    "pvlib/iotools/sodapro.py",
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/bsrn.py",
+    "pvlib/iotools/psm3.py",
+    "pvlib/iotools/ecmwf_macc.py",
+    "pvlib/pvsystem.py",
+    "pvlib/iotools/pvgis.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/iotools/srml.py",
+    "pvlib/iotools/midc.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1225",
+   "rank": 1,
+   "gold": [
+    "pvlib/irradiance.py"
+   ],
+   "top": [
+    "pvlib/irradiance.py",
+    "pvlib/pvsystem.py",
+    "pvlib/clearsky.py",
+    "pvlib/location.py",
+    "pvlib/tracking.py",
+    "pvlib/modelchain.py",
+    "pvlib/atmosphere.py",
+    "pvlib/iam.py",
+    "pvlib/forecast.py",
+    "docs/examples/plot_transposition_gain.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1093",
+   "rank": 1,
+   "gold": [
+    "pvlib/modelchain.py"
+   ],
+   "top": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "setup.py",
+    "pvlib/forecast.py",
+    "pvlib/irradiance.py",
+    "pvlib/atmosphere.py",
+    "pvlib/location.py",
+    "pvlib/clearsky.py",
+    "pvlib/bifacial.py",
+    "pvlib/tracking.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1193",
+   "rank": 1,
+   "gold": [
+    "pvlib/modelchain.py"
+   ],
+   "top": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "pvlib/temperature.py",
+    "benchmarks/benchmarks/temperature.py",
+    "setup.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/tracking.py",
+    "pvlib/atmosphere.py",
+    "pvlib/forecast.py",
+    "pvlib/bifacial.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1176",
+   "rank": 1,
+   "gold": [
+    "pvlib/pvsystem.py",
+    "pvlib/tracking.py"
+   ],
+   "top": [
+    "pvlib/pvsystem.py",
+    "pvlib/tracking.py",
+    "pvlib/modelchain.py",
+    "pvlib/tools.py",
+    "pvlib/__init__.py",
+    "setup.py",
+    "benchmarks/benchmarks/tracking.py",
+    "pvlib/bifacial.py",
+    "pvlib/singlediode.py",
+    "docs/examples/plot_single_axis_tracking.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1157",
+   "rank": 1,
+   "gold": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py"
+   ],
+   "top": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "pvlib/temperature.py",
+    "pvlib/tools.py",
+    "pvlib/forecast.py",
+    "pvlib/inverter.py",
+    "pvlib/irradiance.py",
+    "setup.py",
+    "pvlib/singlediode.py",
+    "pvlib/atmosphere.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1737",
+   "rank": 1,
+   "gold": [
+    "pvlib/iotools/tmy.py"
+   ],
+   "top": [
+    "pvlib/iotools/tmy.py",
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/pvgis.py",
+    "pvlib/iotools/psm3.py",
+    "pvlib/iotools/bsrn.py",
+    "pvlib/tools.py",
+    "pvlib/iotools/surfrad.py",
+    "pvlib/iotools/sodapro.py",
+    "pvlib/location.py",
+    "pvlib/ivtools/sdm.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1852",
+   "rank": 1,
+   "gold": [
+    "pvlib/pvsystem.py",
+    "pvlib/tracking.py"
+   ],
+   "top": [
+    "pvlib/tracking.py",
+    "pvlib/pvsystem.py",
+    "docs/examples/solar-tracking/plot_single_axis_tracking.py",
+    "benchmarks/benchmarks/tracking.py",
+    "pvlib/modelchain.py",
+    "docs/examples/solar-tracking/plot_dual_axis_tracking.py",
+    "docs/examples/solar-tracking/plot_single_axis_tracking_on_sloped_terrain.py",
+    "pvlib/singlediode.py",
+    "docs/examples/solar-tracking/plot_discontinuous_tracking.py",
+    "setup.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1469",
+   "rank": 1,
+   "gold": [
+    "pvlib/clearsky.py",
+    "pvlib/irradiance.py",
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "pvlib/tracking.py"
+   ],
+   "top": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "docs/examples/bifacial/plot_bifi_model_mc.py",
+    "pvlib/temperature.py",
+    "pvlib/forecast.py",
+    "setup.py",
+    "pvlib/atmosphere.py",
+    "pvlib/irradiance.py",
+    "pvlib/bifacial/pvfactors.py",
+    "pvlib/tracking.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1666",
+   "rank": 1,
+   "gold": [
+    "pvlib/bifacial/infinite_sheds.py",
+    "pvlib/bifacial/utils.py",
+    "pvlib/shading.py"
+   ],
+   "top": [
+    "pvlib/bifacial/infinite_sheds.py",
+    "pvlib/bifacial/utils.py",
+    "pvlib/shading.py",
+    "pvlib/irradiance.py",
+    "pvlib/bifacial/pvfactors.py",
+    "benchmarks/benchmarks/infinite_sheds.py",
+    "pvlib/iam.py",
+    "pvlib/clearsky.py",
+    "pvlib/bifacial/__init__.py",
+    "pvlib/temperature.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1764",
+   "rank": 1,
+   "gold": [
+    "pvlib/singlediode.py"
+   ],
+   "top": [
+    "pvlib/singlediode.py",
+    "pvlib/pvsystem.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/tools.py",
+    "pvlib/ivtools/sde.py",
+    "pvlib/modelchain.py",
+    "pvlib/tracking.py",
+    "docs/examples/iv-modeling/plot_singlediode.py",
+    "pvlib/ivtools/utils.py",
+    "docs/examples/shading/plot_partial_module_shading_simple.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1478",
+   "rank": 1,
+   "gold": [
+    "pvlib/clearsky.py",
+    "pvlib/irradiance.py",
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "pvlib/tracking.py"
+   ],
+   "top": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "docs/examples/bifacial/plot_bifi_model_mc.py",
+    "pvlib/temperature.py",
+    "pvlib/forecast.py",
+    "setup.py",
+    "pvlib/atmosphere.py",
+    "pvlib/irradiance.py",
+    "pvlib/tracking.py",
+    "pvlib/clearsky.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1072",
+   "rank": 1,
+   "gold": [
+    "pvlib/temperature.py"
+   ],
+   "top": [
+    "pvlib/temperature.py",
+    "setup.py",
+    "pvlib/pvsystem.py",
+    "benchmarks/benchmarks/temperature.py",
+    "pvlib/modelchain.py",
+    "pvlib/irradiance.py",
+    "pvlib/forecast.py",
+    "pvlib/tools.py",
+    "pvlib/iotools/tmy.py",
+    "pvlib/atmosphere.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1073",
+   "rank": 1,
+   "gold": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py"
+   ],
+   "top": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "pvlib/temperature.py",
+    "pvlib/__init__.py",
+    "setup.py",
+    "pvlib/forecast.py",
+    "benchmarks/benchmarks/temperature.py",
+    "pvlib/location.py",
+    "pvlib/iotools/__init__.py",
+    "pvlib/ivtools/sdm.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1181",
+   "rank": 1,
+   "gold": [
+    "pvlib/modelchain.py"
+   ],
+   "top": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "pvlib/tracking.py",
+    "pvlib/location.py",
+    "pvlib/solarposition.py",
+    "setup.py",
+    "pvlib/irradiance.py",
+    "pvlib/forecast.py",
+    "pvlib/iam.py",
+    "pvlib/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1606",
+   "rank": 1,
+   "gold": [
+    "pvlib/tools.py"
+   ],
+   "top": [
+    "pvlib/tools.py",
+    "pvlib/singlediode.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/pvsystem.py",
+    "pvlib/modelchain.py",
+    "pvlib/irradiance.py",
+    "pvlib/tracking.py",
+    "setup.py",
+    "pvlib/ivtools/utils.py",
+    "pvlib/ivtools/sde.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1480",
+   "rank": 1,
+   "gold": [
+    "pvlib/tools.py",
+    "pvlib/tracking.py"
+   ],
+   "top": [
+    "pvlib/tracking.py",
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "docs/examples/solar-tracking/plot_single_axis_tracking.py",
+    "benchmarks/benchmarks/tracking.py",
+    "docs/examples/solar-tracking/plot_dual_axis_tracking.py",
+    "pvlib/irradiance.py",
+    "pvlib/tools.py",
+    "docs/examples/solar-tracking/plot_single_axis_tracking_on_sloped_terrain.py",
+    "pvlib/solarposition.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1682",
+   "rank": 1,
+   "gold": [
+    "benchmarks/benchmarks/infinite_sheds.py",
+    "pvlib/bifacial/infinite_sheds.py",
+    "pvlib/bifacial/utils.py"
+   ],
+   "top": [
+    "pvlib/bifacial/infinite_sheds.py",
+    "pvlib/iam.py",
+    "pvlib/bifacial/utils.py",
+    "pvlib/irradiance.py",
+    "benchmarks/benchmarks/infinite_sheds.py",
+    "pvlib/clearsky.py",
+    "pvlib/bifacial/pvfactors.py",
+    "pvlib/temperature.py",
+    "pvlib/shading.py",
+    "pvlib/tracking.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1832",
+   "rank": 1,
+   "gold": [
+    "pvlib/iam.py",
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py"
+   ],
+   "top": [
+    "pvlib/modelchain.py",
+    "pvlib/iam.py",
+    "pvlib/pvsystem.py",
+    "pvlib/irradiance.py",
+    "pvlib/inverter.py",
+    "pvlib/singlediode.py",
+    "pvlib/spectrum/mismatch.py",
+    "pvlib/temperature.py",
+    "pvlib/_deprecation.py",
+    "docs/examples/reflections/plot_diffuse_aoi_correction.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1089",
+   "rank": 3,
+   "gold": [
+    "pvlib/ivtools/sdm.py",
+    "pvlib/tools.py"
+   ],
+   "top": [
+    "pvlib/pvsystem.py",
+    "pvlib/singlediode.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/modelchain.py",
+    "pvlib/temperature.py",
+    "pvlib/ivtools/sde.py",
+    "docs/examples/iv-modeling/plot_singlediode.py",
+    "pvlib/inverter.py",
+    "setup.py",
+    "pvlib/ivtools/utils.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1033",
+   "rank": 1,
+   "gold": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py"
+   ],
+   "top": [
+    "pvlib/pvsystem.py",
+    "pvlib/modelchain.py",
+    "pvlib/temperature.py",
+    "setup.py",
+    "pvlib/__init__.py",
+    "pvlib/iam.py",
+    "pvlib/atmosphere.py",
+    "pvlib/_deprecation.py",
+    "pvlib/irradiance.py",
+    "pvlib/forecast.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-718",
+   "rank": 7,
+   "gold": [
+    "pvlib/__init__.py",
+    "setup.py"
+   ],
+   "top": [
+    "pvlib/pvsystem.py",
+    "pvlib/modelchain.py",
+    "pvlib/temperature.py",
+    "pvlib/tools.py",
+    "pvlib/atmosphere.py",
+    "pvlib/forecast.py",
+    "pvlib/__init__.py",
+    "setup.py",
+    "pvlib/irradiance.py",
+    "pvlib/singlediode.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1653",
+   "rank": 1,
+   "gold": [
+    "pvlib/snow.py"
+   ],
+   "top": [
+    "pvlib/snow.py",
+    "pvlib/irradiance.py",
+    "pvlib/clearsky.py",
+    "pvlib/bifacial/infinite_sheds.py",
+    "pvlib/iam.py",
+    "pvlib/bifacial/utils.py",
+    "pvlib/shading.py",
+    "pvlib/temperature.py",
+    "pvlib/location.py",
+    "pvlib/iotools/epw.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1854",
+   "rank": 1,
+   "gold": [
+    "pvlib/pvsystem.py"
+   ],
+   "top": [
+    "pvlib/pvsystem.py",
+    "pvlib/modelchain.py",
+    "setup.py",
+    "docs/examples/irradiance-transposition/plot_mixed_orientation.py",
+    "pvlib/tools.py",
+    "docs/sphinx/source/conf.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/__init__.py",
+    "pvlib/location.py",
+    "pvlib/temperature.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1140",
+   "rank": 1,
+   "gold": [
+    "pvlib/modelchain.py"
+   ],
+   "top": [
+    "pvlib/modelchain.py",
+    "pvlib/solarposition.py",
+    "pvlib/spa.py",
+    "pvlib/pvsystem.py",
+    "setup.py",
+    "pvlib/irradiance.py",
+    "pvlib/temperature.py",
+    "pvlib/location.py",
+    "pvlib/atmosphere.py",
+    "pvlib/tracking.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1296",
+   "rank": 2,
+   "gold": [
+    "pvlib/spectrum/__init__.py",
+    "pvlib/spectrum/mismatch.py"
+   ],
+   "top": [
+    "pvlib/atmosphere.py",
+    "pvlib/spectrum/mismatch.py",
+    "pvlib/modelchain.py",
+    "pvlib/spectrum/__init__.py",
+    "pvlib/pvsystem.py",
+    "pvlib/__init__.py",
+    "pvlib/spectrum/spectrl2.py",
+    "pvlib/irradiance.py",
+    "setup.py",
+    "pvlib/iotools/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1739",
+   "rank": 1,
+   "gold": [
+    "pvlib/iotools/pvgis.py"
+   ],
+   "top": [
+    "pvlib/iotools/pvgis.py",
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/bsrn.py",
+    "pvlib/iotools/psm3.py",
+    "pvlib/spa.py",
+    "pvlib/iotools/midc.py",
+    "pvlib/iotools/surfrad.py",
+    "pvlib/solarposition.py",
+    "pvlib/iotools/sodapro.py",
+    "pvlib/tracking.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1224",
+   "rank": 1,
+   "gold": [
+    "pvlib/pvsystem.py"
+   ],
+   "top": [
+    "pvlib/pvsystem.py",
+    "pvlib/modelchain.py",
+    "setup.py",
+    "pvlib/__init__.py",
+    "docs/sphinx/source/conf.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/tracking.py",
+    "pvlib/location.py",
+    "pvlib/inverter.py",
+    "pvlib/_version.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-763",
+   "rank": 1,
+   "gold": [
+    "pvlib/pvsystem.py",
+    "pvlib/singlediode.py"
+   ],
+   "top": [
+    "pvlib/singlediode.py",
+    "pvlib/pvsystem.py",
+    "pvlib/irradiance.py",
+    "pvlib/clearsky.py",
+    "pvlib/tools.py",
+    "pvlib/location.py",
+    "pvlib/modelchain.py",
+    "pvlib/atmosphere.py",
+    "pvlib/forecast.py",
+    "pvlib/bifacial.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-907",
+   "rank": 1,
+   "gold": [
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/pvgis.py"
+   ],
+   "top": [
+    "pvlib/iotools/pvgis.py",
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/tmy.py",
+    "pvlib/iotools/psm3.py",
+    "pvlib/iotools/epw.py",
+    "pvlib/tools.py",
+    "pvlib/iotools/midc.py",
+    "pvlib/pvsystem.py",
+    "pvlib/iotools/crn.py",
+    "pvlib/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1053",
+   "rank": 1,
+   "gold": [
+    "pvlib/location.py",
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "pvlib/tracking.py"
+   ],
+   "top": [
+    "pvlib/pvsystem.py",
+    "pvlib/modelchain.py",
+    "pvlib/location.py",
+    "pvlib/tracking.py",
+    "pvlib/forecast.py",
+    "setup.py",
+    "pvlib/tools.py",
+    "pvlib/__init__.py",
+    "pvlib/temperature.py",
+    "pvlib/solarposition.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1518",
+   "rank": 1,
+   "gold": [
+    "pvlib/clearsky.py",
+    "pvlib/location.py",
+    "pvlib/tools.py"
+   ],
+   "top": [
+    "pvlib/location.py",
+    "pvlib/clearsky.py",
+    "pvlib/atmosphere.py",
+    "setup.py",
+    "pvlib/forecast.py",
+    "pvlib/spa.py",
+    "pvlib/solarposition.py",
+    "pvlib/irradiance.py",
+    "pvlib/modelchain.py",
+    "pvlib/iotools/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1239",
+   "rank": 1,
+   "gold": [
+    "pvlib/irradiance.py"
+   ],
+   "top": [
+    "pvlib/irradiance.py",
+    "pvlib/clearsky.py",
+    "pvlib/iam.py",
+    "pvlib/modelchain.py",
+    "pvlib/spectrum/spectrl2.py",
+    "pvlib/atmosphere.py",
+    "pvlib/temperature.py",
+    "pvlib/pvsystem.py",
+    "pvlib/location.py",
+    "pvlib/forecast.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1458",
+   "rank": 1,
+   "gold": [
+    "pvlib/iotools/sodapro.py"
+   ],
+   "top": [
+    "pvlib/iotools/sodapro.py",
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/bsrn.py",
+    "pvlib/iotools/srml.py",
+    "pvlib/forecast.py",
+    "pvlib/pvsystem.py",
+    "pvlib/iotools/pvgis.py",
+    "pvlib/iotools/psm3.py",
+    "pvlib/ivtools/sdm.py",
+    "pvlib/iotools/ecmwf_macc.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1218",
+   "rank": 1,
+   "gold": [
+    "pvlib/modelchain.py",
+    "pvlib/pvsystem.py",
+    "pvlib/temperature.py"
+   ],
+   "top": [
+    "pvlib/temperature.py",
+    "pvlib/pvsystem.py",
+    "pvlib/modelchain.py",
+    "pvlib/ivtools/sdm.py",
+    "benchmarks/benchmarks/temperature.py",
+    "pvlib/iam.py",
+    "pvlib/atmosphere.py",
+    "pvlib/forecast.py",
+    "pvlib/spa.py",
+    "pvlib/singlediode.py"
+   ]
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-1154",
+   "rank": 1,
+   "gold": [
+    "pvlib/irradiance.py"
+   ],
+   "top": [
+    "pvlib/irradiance.py",
+    "pvlib/clearsky.py",
+    "pvlib/spectrum/spectrl2.py",
+    "pvlib/iam.py",
+    "pvlib/modelchain.py",
+    "pvlib/temperature.py",
+    "pvlib/atmosphere.py",
+    "pvlib/location.py",
+    "pvlib/shading.py",
+    "pvlib/forecast.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1741",
+   "rank": 1,
+   "gold": [
+    "astroid/arguments.py",
+    "astroid/bases.py",
+    "astroid/brain/brain_builtin_inference.py",
+    "astroid/brain/brain_dataclasses.py",
+    "astroid/brain/brain_functools.py",
+    "astroid/brain/brain_namedtuple_enum.py",
+    "astroid/brain/brain_typing.py",
+    "astroid/builder.py",
+    "astroid/constraint.py",
+    "astroid/helpers.py",
+    "astroid/inference.py",
+    "astroid/inference_tip.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/protocols.py",
+    "astroid/typing.py",
+    "astroid/util.py"
+   ],
+   "top": [
+    "astroid/util.py",
+    "astroid/inference.py",
+    "astroid/typing.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/helpers.py",
+    "astroid/objects.py",
+    "astroid/protocols.py",
+    "astroid/bases.py",
+    "astroid/nodes/node_ng.py",
+    "astroid/exceptions.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1616",
+   "rank": 1,
+   "gold": [
+    "astroid/brain/brain_builtin_inference.py"
+   ],
+   "top": [
+    "astroid/brain/brain_builtin_inference.py",
+    "astroid/inference.py",
+    "astroid/nodes/as_string.py",
+    "astroid/protocols.py",
+    "astroid/objects.py",
+    "astroid/bases.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/arguments.py",
+    "astroid/interpreter/dunder_lookup.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1978",
+   "rank": 1,
+   "gold": [
+    "astroid/raw_building.py"
+   ],
+   "top": [
+    "astroid/raw_building.py",
+    "astroid/builder.py",
+    "astroid/modutils.py",
+    "astroid/interpreter/_import/util.py",
+    "astroid/manager.py",
+    "astroid/brain/brain_gi.py",
+    "astroid/brain/brain_numpy_utils.py",
+    "astroid/interpreter/_import/spec.py",
+    "astroid/bases.py",
+    "astroid/nodes/scoped_nodes/utils.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-934",
+   "rank": 3,
+   "gold": [
+    "astroid/inference.py"
+   ],
+   "top": [
+    "astroid/scoped_nodes.py",
+    "astroid/objects.py",
+    "astroid/inference.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/raw_building.py",
+    "astroid/mixins.py",
+    "astroid/helpers.py",
+    "astroid/bases.py",
+    "astroid/interpreter/_import/spec.py",
+    "astroid/brain/brain_builtin_inference.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1962",
+   "rank": 1,
+   "gold": [
+    "astroid/raw_building.py"
+   ],
+   "top": [
+    "astroid/raw_building.py",
+    "astroid/builder.py",
+    "astroid/bases.py",
+    "astroid/__init__.py",
+    "astroid/manager.py",
+    "astroid/brain/brain_gi.py",
+    "astroid/objects.py",
+    "astroid/nodes/scoped_nodes/utils.py",
+    "astroid/helpers.py",
+    "astroid/brain/brain_qt.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-2240",
+   "rank": 1,
+   "gold": [
+    "astroid/arguments.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/protocols.py",
+    "astroid/rebuilder.py"
+   ],
+   "top": [
+    "astroid/nodes/node_classes.py",
+    "astroid/rebuilder.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/arguments.py",
+    "astroid/raw_building.py",
+    "astroid/protocols.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/filter_statements.py",
+    "astroid/nodes/node_ng.py",
+    "astroid/objects.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-941",
+   "rank": 1,
+   "gold": [
+    "astroid/brain/brain_namedtuple_enum.py",
+    "astroid/scoped_nodes.py"
+   ],
+   "top": [
+    "astroid/scoped_nodes.py",
+    "astroid/bases.py",
+    "astroid/objects.py",
+    "astroid/brain/brain_builtin_inference.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/interpreter/dunder_lookup.py",
+    "astroid/inference.py",
+    "astroid/node_classes.py",
+    "astroid/helpers.py",
+    "astroid/rebuilder.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1417",
+   "rank": 1,
+   "gold": [
+    "astroid/decorators.py",
+    "astroid/mixins.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/nodes/node_ng.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/objects.py"
+   ],
+   "top": [
+    "astroid/decorators.py",
+    "astroid/bases.py",
+    "astroid/inference_tip.py",
+    "astroid/brain/brain_functools.py",
+    "astroid/inference.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/rebuilder.py",
+    "astroid/brain/brain_dataclasses.py",
+    "astroid/mixins.py",
+    "astroid/nodes/node_classes.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1364",
+   "rank": 22,
+   "gold": [
+    "astroid/const.py"
+   ],
+   "top": [
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/brain/brain_typing.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/protocols.py",
+    "astroid/objects.py",
+    "astroid/helpers.py",
+    "astroid/rebuilder.py",
+    "astroid/raw_building.py",
+    "astroid/bases.py",
+    "astroid/exceptions.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-2023",
+   "rank": 4,
+   "gold": [
+    "astroid/nodes/node_classes.py"
+   ],
+   "top": [
+    "astroid/protocols.py",
+    "astroid/filter_statements.py",
+    "astroid/inference.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/rebuilder.py",
+    "astroid/builder.py",
+    "astroid/constraint.py",
+    "astroid/nodes/_base_nodes.py",
+    "astroid/interpreter/dunder_lookup.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1719",
+   "rank": 1,
+   "gold": [
+    "astroid/raw_building.py"
+   ],
+   "top": [
+    "astroid/raw_building.py",
+    "astroid/builder.py",
+    "astroid/manager.py",
+    "astroid/brain/brain_gi.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/modutils.py",
+    "astroid/inference.py",
+    "astroid/__init__.py",
+    "astroid/nodes/_base_nodes.py",
+    "astroid/interpreter/_import/spec.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1614",
+   "rank": 1,
+   "gold": [
+    "astroid/brain/brain_builtin_inference.py"
+   ],
+   "top": [
+    "astroid/brain/brain_builtin_inference.py",
+    "astroid/arguments.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/protocols.py",
+    "astroid/bases.py",
+    "astroid/inference.py",
+    "astroid/brain/brain_fstrings.py",
+    "astroid/nodes/node_ng.py",
+    "astroid/nodes/as_string.py",
+    "astroid/brain/brain_functools.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-984",
+   "rank": 1,
+   "gold": [
+    "astroid/interpreter/_import/spec.py",
+    "astroid/manager.py",
+    "astroid/modutils.py"
+   ],
+   "top": [
+    "astroid/modutils.py",
+    "astroid/scoped_nodes.py",
+    "astroid/manager.py",
+    "astroid/mixins.py",
+    "astroid/interpreter/_import/spec.py",
+    "astroid/builder.py",
+    "astroid/interpreter/_import/util.py",
+    "astroid/inference.py",
+    "astroid/util.py",
+    "astroid/rebuilder.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1164",
+   "rank": 1,
+   "gold": [
+    "astroid/nodes/__init__.py"
+   ],
+   "top": [
+    "astroid/nodes/__init__.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/__init__.py",
+    "astroid/node_classes.py",
+    "astroid/builder.py",
+    "astroid/nodes/node_ng.py",
+    "astroid/rebuilder.py",
+    "astroid/raw_building.py",
+    "astroid/nodes/scoped_nodes.py",
+    "astroid/_ast.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1030",
+   "rank": 1,
+   "gold": [
+    "astroid/__pkginfo__.py",
+    "astroid/helpers.py",
+    "astroid/node_classes.py",
+    "astroid/transforms.py",
+    "setup.py"
+   ],
+   "top": [
+    "astroid/__pkginfo__.py",
+    "setup.py",
+    "astroid/interpreter/_import/spec.py",
+    "astroid/__init__.py",
+    "astroid/interpreter/_import/util.py",
+    "astroid/_ast.py",
+    "astroid/manager.py",
+    "astroid/util.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/brain/brain_pkg_resources.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1333",
+   "rank": 3,
+   "gold": [
+    "astroid/modutils.py"
+   ],
+   "top": [
+    "astroid/builder.py",
+    "astroid/manager.py",
+    "astroid/modutils.py",
+    "astroid/__init__.py",
+    "astroid/rebuilder.py",
+    "astroid/interpreter/_import/spec.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/_ast.py",
+    "astroid/raw_building.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1903",
+   "rank": 1,
+   "gold": [
+    "astroid/brain/brain_builtin_inference.py"
+   ],
+   "top": [
+    "astroid/brain/brain_builtin_inference.py",
+    "astroid/inference.py",
+    "astroid/protocols.py",
+    "astroid/bases.py",
+    "astroid/brain/brain_fstrings.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/interpreter/dunder_lookup.py",
+    "astroid/__init__.py",
+    "astroid/nodes/as_string.py",
+    "astroid/brain/brain_pathlib.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1196",
+   "rank": 1,
+   "gold": [
+    "astroid/nodes/node_classes.py"
+   ],
+   "top": [
+    "astroid/nodes/node_classes.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/bases.py",
+    "astroid/protocols.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/inference.py",
+    "astroid/rebuilder.py",
+    "astroid/helpers.py",
+    "astroid/arguments.py",
+    "astroid/objects.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-2307",
+   "rank": 1,
+   "gold": [
+    "astroid/brain/brain_typing.py"
+   ],
+   "top": [
+    "astroid/brain/brain_typing.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/brain/brain_collections.py",
+    "astroid/brain/brain_type.py",
+    "astroid/brain/brain_dataclasses.py",
+    "astroid/transforms.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/bases.py",
+    "astroid/helpers.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-927",
+   "rank": 15,
+   "gold": [
+    "astroid/context.py"
+   ],
+   "top": [
+    "astroid/node_classes.py",
+    "astroid/protocols.py",
+    "astroid/inference.py",
+    "astroid/bases.py",
+    "astroid/builder.py",
+    "astroid/mixins.py",
+    "astroid/rebuilder.py",
+    "astroid/scoped_nodes.py",
+    "astroid/helpers.py",
+    "astroid/brain/brain_builtin_inference.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1866",
+   "rank": 1,
+   "gold": [
+    "astroid/brain/brain_builtin_inference.py"
+   ],
+   "top": [
+    "astroid/brain/brain_builtin_inference.py",
+    "astroid/inference.py",
+    "astroid/bases.py",
+    "astroid/protocols.py",
+    "astroid/modutils.py",
+    "astroid/brain/brain_functools.py",
+    "astroid/brain/brain_fstrings.py",
+    "astroid/raw_building.py",
+    "astroid/nodes/as_string.py",
+    "astroid/interpreter/dunder_lookup.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1092",
+   "rank": 1,
+   "gold": [
+    "astroid/bases.py",
+    "astroid/protocols.py",
+    "astroid/scoped_nodes.py"
+   ],
+   "top": [
+    "astroid/protocols.py",
+    "astroid/scoped_nodes.py",
+    "astroid/helpers.py",
+    "astroid/bases.py",
+    "astroid/inference.py",
+    "astroid/objects.py",
+    "astroid/decorators.py",
+    "astroid/node_classes.py",
+    "astroid/context.py",
+    "astroid/mixins.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-2309",
+   "rank": 1,
+   "gold": [
+    "astroid/brain/brain_typing.py"
+   ],
+   "top": [
+    "astroid/brain/brain_typing.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/inference.py",
+    "astroid/brain/brain_collections.py",
+    "astroid/brain/brain_type.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/brain/brain_dataclasses.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/transforms.py",
+    "astroid/protocols.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-2219",
+   "rank": 1,
+   "gold": [
+    "astroid/brain/brain_typing.py",
+    "astroid/const.py",
+    "astroid/inference.py",
+    "astroid/nodes/__init__.py",
+    "astroid/nodes/as_string.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/rebuilder.py"
+   ],
+   "top": [
+    "astroid/rebuilder.py",
+    "astroid/nodes/__init__.py",
+    "astroid/brain/brain_typing.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/nodes/node_ng.py",
+    "astroid/__init__.py",
+    "astroid/nodes/scoped_nodes/__init__.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/const.py",
+    "astroid/brain/brain_namedtuple_enum.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-983",
+   "rank": 1,
+   "gold": [
+    "astroid/bases.py",
+    "astroid/scoped_nodes.py"
+   ],
+   "top": [
+    "astroid/scoped_nodes.py",
+    "astroid/rebuilder.py",
+    "astroid/inference.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/raw_building.py",
+    "astroid/decorators.py",
+    "astroid/protocols.py",
+    "astroid/mixins.py",
+    "astroid/helpers.py",
+    "astroid/node_classes.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1268",
+   "rank": 2,
+   "gold": [
+    "astroid/nodes/as_string.py"
+   ],
+   "top": [
+    "astroid/nodes/node_ng.py",
+    "astroid/nodes/as_string.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/rebuilder.py",
+    "astroid/nodes/__init__.py",
+    "astroid/inference.py",
+    "astroid/bases.py",
+    "astroid/nodes/scoped_nodes.py",
+    "astroid/transforms.py",
+    "astroid/brain/brain_fstrings.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-946",
+   "rank": 1,
+   "gold": [
+    "astroid/builder.py"
+   ],
+   "top": [
+    "astroid/builder.py",
+    "astroid/objects.py",
+    "astroid/scoped_nodes.py",
+    "astroid/inference.py",
+    "astroid/bases.py",
+    "astroid/raw_building.py",
+    "astroid/interpreter/objectmodel.py",
+    "astroid/brain/brain_builtin_inference.py",
+    "astroid/protocols.py",
+    "astroid/rebuilder.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-2015",
+   "rank": 1,
+   "gold": [
+    "astroid/manager.py",
+    "astroid/modutils.py"
+   ],
+   "top": [
+    "astroid/modutils.py",
+    "astroid/interpreter/_import/util.py",
+    "astroid/interpreter/_import/spec.py",
+    "astroid/raw_building.py",
+    "astroid/util.py",
+    "astroid/manager.py",
+    "astroid/builder.py",
+    "astroid/bases.py",
+    "astroid/brain/brain_numpy_utils.py",
+    "astroid/const.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1262",
+   "rank": 1,
+   "gold": [
+    "astroid/nodes/scoped_nodes.py"
+   ],
+   "top": [
+    "astroid/nodes/scoped_nodes.py",
+    "astroid/nodes/node_ng.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/nodes/__init__.py",
+    "astroid/rebuilder.py",
+    "astroid/builder.py",
+    "astroid/__init__.py",
+    "astroid/nodes/as_string.py",
+    "astroid/raw_building.py",
+    "astroid/interpreter/objectmodel.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1351",
+   "rank": 1,
+   "gold": [
+    "astroid/nodes/node_ng.py",
+    "astroid/rebuilder.py"
+   ],
+   "top": [
+    "astroid/rebuilder.py",
+    "astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "astroid/builder.py",
+    "astroid/nodes/node_classes.py",
+    "astroid/decorators.py",
+    "astroid/filter_statements.py",
+    "astroid/nodes/node_ng.py",
+    "astroid/brain/brain_dataclasses.py",
+    "astroid/nodes/as_string.py",
+    "astroid/brain/brain_attrs.py"
+   ]
+  },
+  {
+   "instance_id": "pylint-dev__astroid-1959",
+   "rank": 1,
+   "gold": [
+    "astroid/raw_building.py"
+   ],
+   "top": [
+    "astroid/raw_building.py",
+    "astroid/builder.py",
+    "astroid/bases.py",
+    "astroid/__init__.py",
+    "astroid/manager.py",
+    "astroid/brain/brain_gi.py",
+    "astroid/objects.py",
+    "astroid/nodes/scoped_nodes/utils.py",
+    "astroid/helpers.py",
+    "astroid/brain/brain_qt.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-4853",
+   "rank": 2,
+   "gold": [
+    "pyvista/core/utilities/geometric_objects.py"
+   ],
+   "top": [
+    "pyvista/core/utilities/parametric_objects.py",
+    "pyvista/core/utilities/geometric_objects.py",
+    "examples/00-load/create-parametric-geometric-objects.py",
+    "pyvista/core/utilities/transformations.py",
+    "pyvista/core/utilities/misc.py",
+    "pyvista/core/utilities/__init__.py",
+    "pyvista/plotting/prop3d.py",
+    "pyvista/core/utilities/features.py",
+    "pyvista/plotting/tools.py",
+    "pyvista/plotting/helpers.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-4648",
+   "rank": 1,
+   "gold": [
+    "examples/01-filter/interpolate.py",
+    "examples/01-filter/resample.py",
+    "pyvista/core/filters/data_set.py"
+   ],
+   "top": [
+    "pyvista/core/filters/data_set.py",
+    "pyvista/core/filters/image_data.py",
+    "pyvista/core/utilities/features.py",
+    "pyvista/core/grid.py",
+    "pyvista/core/filters/__init__.py",
+    "pyvista/core/dataset.py",
+    "pyvista/core/filters/poly_data.py",
+    "pyvista/core/filters/composite.py",
+    "pyvista/core/_vtk_core.py",
+    "examples/01-filter/interpolate.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-4808",
+   "rank": 1,
+   "gold": [
+    "pyvista/core/filters/poly_data.py"
+   ],
+   "top": [
+    "pyvista/core/filters/poly_data.py",
+    "pyvista/core/pointset.py",
+    "examples/01-filter/boolean-operations.py",
+    "pyvista/core/filters/data_set.py",
+    "pyvista/core/dataset.py",
+    "pyvista/core/utilities/features.py",
+    "pyvista/core/dataobject.py",
+    "pyvista/core/filters/composite.py",
+    "pyvista/core/filters/structured_grid.py",
+    "pyvista/core/_vtk_core.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-4311",
+   "rank": 1,
+   "gold": [
+    "pyvista/core/datasetattributes.py",
+    "pyvista/core/filters/rectilinear_grid.py"
+   ],
+   "top": [
+    "pyvista/core/filters/rectilinear_grid.py",
+    "pyvista/core/grid.py",
+    "pyvista/core/pointset.py",
+    "pyvista/core/filters/data_set.py",
+    "pyvista/core/filters/unstructured_grid.py",
+    "pyvista/core/filters/uniform_grid.py",
+    "pyvista/core/dataset.py",
+    "pyvista/utilities/features.py",
+    "pyvista/examples/downloads.py",
+    "pyvista/core/cell.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-4414",
+   "rank": 2,
+   "gold": [
+    "pyvista/core/filters/poly_data.py"
+   ],
+   "top": [
+    "pyvista/utilities/geometric_objects.py",
+    "pyvista/core/filters/poly_data.py",
+    "pyvista/core/filters/data_set.py",
+    "pyvista/plotting/_plotting.py",
+    "pyvista/plotting/plotting.py",
+    "pyvista/core/filters/structured_grid.py",
+    "pyvista/utilities/helpers.py",
+    "examples/02-plot/plot-over-circular-arc.py",
+    "pyvista/utilities/parametric_objects.py",
+    "pyvista/utilities/arrays.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-4417",
+   "rank": 2,
+   "gold": [
+    "pyvista/core/composite.py"
+   ],
+   "top": [
+    "pyvista/plotting/plotting.py",
+    "pyvista/core/composite.py",
+    "pyvista/core/pointset.py",
+    "pyvista/plotting/_plotting.py",
+    "pyvista/plotting/helpers.py",
+    "pyvista/core/dataset.py",
+    "pyvista/core/filters/composite.py",
+    "pyvista/plotting/renderers.py",
+    "pyvista/plotting/picking.py",
+    "pyvista/plotting/composite_mapper.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-4406",
+   "rank": 1,
+   "gold": [
+    "pyvista/core/filters/rectilinear_grid.py"
+   ],
+   "top": [
+    "pyvista/core/filters/rectilinear_grid.py",
+    "pyvista/core/grid.py",
+    "pyvista/core/filters/data_set.py",
+    "pyvista/core/dataset.py",
+    "pyvista/core/dataobject.py",
+    "pyvista/core/datasetattributes.py",
+    "pyvista/utilities/features.py",
+    "pyvista/core/pointset.py",
+    "pyvista/utilities/helpers.py",
+    "pyvista/core/cell.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-4226",
+   "rank": 1,
+   "gold": [
+    "pyvista/plotting/_property.py",
+    "pyvista/plotting/composite_mapper.py",
+    "pyvista/themes.py",
+    "pyvista/utilities/misc.py"
+   ],
+   "top": [
+    "pyvista/plotting/_property.py",
+    "pyvista/plotting/plotting.py",
+    "pyvista/plotting/volume_property.py",
+    "pyvista/plotting/actor_properties.py",
+    "pyvista/plotting/actor.py",
+    "pyvista/themes.py",
+    "pyvista/plotting/_plotting.py",
+    "pyvista/plotting/lights.py",
+    "pyvista/utilities/misc.py",
+    "pyvista/plotting/renderer.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-3750",
+   "rank": 1,
+   "gold": [
+    "pyvista/core/filters/data_set.py",
+    "pyvista/plotting/widgets.py"
+   ],
+   "top": [
+    "pyvista/core/filters/data_set.py",
+    "pyvista/core/filters/uniform_grid.py",
+    "pyvista/plotting/widgets.py",
+    "pyvista/core/filters/__init__.py",
+    "pyvista/core/filters/structured_grid.py",
+    "pyvista/core/filters/rectilinear_grid.py",
+    "pyvista/core/pointset.py",
+    "pyvista/plotting/mapper.py",
+    "pyvista/core/dataset.py",
+    "pyvista/core/filters/poly_data.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-3747",
+   "rank": 1,
+   "gold": [
+    "pyvista/core/composite.py",
+    "pyvista/plotting/actor.py",
+    "pyvista/plotting/plotting.py",
+    "pyvista/plotting/renderer.py"
+   ],
+   "top": [
+    "pyvista/core/composite.py",
+    "pyvista/core/dataset.py",
+    "pyvista/plotting/actor.py",
+    "pyvista/core/pointset.py",
+    "pyvista/plotting/renderer.py",
+    "pyvista/plotting/plotting.py",
+    "pyvista/core/dataobject.py",
+    "pyvista/core/filters/data_set.py",
+    "pyvista/utilities/helpers.py",
+    "pyvista/plotting/composite_mapper.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-4329",
+   "rank": 1,
+   "gold": [
+    "pyvista/core/pointset.py",
+    "pyvista/demos/logo.py"
+   ],
+   "top": [
+    "pyvista/core/pointset.py",
+    "pyvista/core/cell.py",
+    "pyvista/core/pyvista_ndarray.py",
+    "pyvista/core/dataobject.py",
+    "pyvista/core/dataset.py",
+    "pyvista/utilities/cells.py",
+    "pyvista/core/datasetattributes.py",
+    "pyvista/core/objects.py",
+    "pyvista/utilities/helpers.py",
+    "pyvista/core/filters/poly_data.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-4225",
+   "rank": 2,
+   "gold": [
+    "doc/source/conf.py",
+    "pyvista/core/errors.py",
+    "pyvista/core/pointset.py"
+   ],
+   "top": [
+    "pyvista/core/filters/data_set.py",
+    "pyvista/core/pointset.py",
+    "pyvista/core/dataset.py",
+    "pyvista/core/filters/__init__.py",
+    "pyvista/utilities/algorithms.py",
+    "pyvista/core/filters/composite.py",
+    "pyvista/core/filters/poly_data.py",
+    "pyvista/core/filters/uniform_grid.py",
+    "pyvista/core/__init__.py",
+    "pyvista/plotting/widgets.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-432",
+   "rank": 1,
+   "gold": [
+    "examples/01-filter/decimate.py",
+    "examples/01-filter/streamlines.py",
+    "pyvista/core/filters.py",
+    "pyvista/core/objects.py",
+    "pyvista/plotting/helpers.py",
+    "pyvista/plotting/plotting.py",
+    "pyvista/plotting/qt_plotting.py",
+    "pyvista/plotting/widgets.py",
+    "pyvista/utilities/__init__.py",
+    "pyvista/utilities/errors.py",
+    "pyvista/utilities/geometric_objects.py",
+    "pyvista/utilities/parametric_objects.py"
+   ],
+   "top": [
+    "pyvista/plotting/plotting.py",
+    "pyvista/core/common.py",
+    "pyvista/plotting/helpers.py",
+    "pyvista/plotting/renderer.py",
+    "pyvista/plotting/widgets.py",
+    "pyvista/utilities/utilities.py",
+    "pyvista/core/filters.py",
+    "pyvista/core/objects.py",
+    "pyvista/utilities/parametric_objects.py",
+    "setup.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-3710",
+   "rank": 1,
+   "gold": [
+    "pyvista/utilities/geometric_objects.py"
+   ],
+   "top": [
+    "pyvista/utilities/geometric_objects.py",
+    "pyvista/core/pointset.py",
+    "pyvista/core/cell.py",
+    "pyvista/utilities/parametric_objects.py",
+    "pyvista/utilities/helpers.py",
+    "pyvista/utilities/arrays.py",
+    "pyvista/plotting/renderer.py",
+    "pyvista/core/filters/data_set.py",
+    "pyvista/utilities/cells.py",
+    "pyvista/core/filters/poly_data.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-3675",
+   "rank": 1,
+   "gold": [
+    "pyvista/_vtk.py",
+    "pyvista/plotting/actor.py",
+    "pyvista/plotting/mapper.py",
+    "pyvista/plotting/plotting.py"
+   ],
+   "top": [
+    "pyvista/plotting/plotting.py",
+    "pyvista/_vtk.py",
+    "pyvista/plotting/actor.py",
+    "pyvista/plotting/mapper.py",
+    "pyvista/plotting/_plotting.py",
+    "pyvista/__init__.py",
+    "pyvista/plotting/renderer.py",
+    "examples/02-plot/volume.py",
+    "pyvista/themes.py",
+    "pyvista/utilities/wrappers.py"
+   ]
+  },
+  {
+   "instance_id": "pyvista__pyvista-4315",
+   "rank": 1,
+   "gold": [
+    "pyvista/core/grid.py"
+   ],
+   "top": [
+    "pyvista/core/grid.py",
+    "pyvista/utilities/features.py",
+    "pyvista/core/pointset.py",
+    "pyvista/core/filters/rectilinear_grid.py",
+    "pyvista/examples/downloads.py",
+    "pyvista/utilities/helpers.py",
+    "pyvista/examples/examples.py",
+    "pyvista/utilities/arrays.py",
+    "pyvista/utilities/cells.py",
+    "pyvista/utilities/geometric_objects.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-996",
+   "rank": 1,
+   "gold": [
+    "pydicom/dataset.py",
+    "pydicom/filewriter.py",
+    "pydicom/sequence.py"
+   ],
+   "top": [
+    "pydicom/dataset.py",
+    "pydicom/sequence.py",
+    "pydicom/dataelem.py",
+    "pydicom/__init__.py",
+    "pydicom/multival.py",
+    "pydicom/datadict.py",
+    "pydicom/tag.py",
+    "pydicom/util/codify.py",
+    "pydicom/filereader.py",
+    "pydicom/valuerep.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1241",
+   "rank": 1,
+   "gold": [
+    "pydicom/encaps.py"
+   ],
+   "top": [
+    "pydicom/encaps.py",
+    "pydicom/fileutil.py",
+    "pydicom/benchmarks/bench_encaps.py",
+    "pydicom/fileset.py",
+    "pydicom/filewriter.py",
+    "pydicom/charset.py",
+    "pydicom/pixel_data_handlers/rle_handler.py",
+    "pydicom/config.py",
+    "pydicom/_dicom_dict.py",
+    "pydicom/filereader.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-866",
+   "rank": 1,
+   "gold": [
+    "pydicom/pixel_data_handlers/numpy_handler.py"
+   ],
+   "top": [
+    "pydicom/pixel_data_handlers/numpy_handler.py",
+    "pydicom/dataset.py",
+    "pydicom/misc.py",
+    "pydicom/filereader.py",
+    "pydicom/errors.py",
+    "pydicom/filebase.py",
+    "pydicom/config.py",
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/pixel_data_handlers/pillow_handler.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1050",
+   "rank": 1,
+   "gold": [
+    "pydicom/dataelem.py"
+   ],
+   "top": [
+    "pydicom/dataelem.py",
+    "pydicom/filewriter.py",
+    "pydicom/dataset.py",
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/values.py",
+    "pydicom/jsonrep.py",
+    "pydicom/filereader.py",
+    "pydicom/pixel_data_handlers/numpy_handler.py",
+    "pydicom/charset.py",
+    "pydicom/pixel_data_handlers/pillow_handler.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-944",
+   "rank": 3,
+   "gold": [
+    "pydicom/valuerep.py",
+    "pydicom/values.py"
+   ],
+   "top": [
+    "pydicom/charset.py",
+    "pydicom/filereader.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/dataset.py",
+    "pydicom/data/data_manager.py",
+    "pydicom/valuerep.py",
+    "pydicom/fileutil.py",
+    "pydicom/encaps.py",
+    "pydicom/misc.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1255",
+   "rank": 1,
+   "gold": [
+    "pydicom/_version.py",
+    "pydicom/filebase.py",
+    "pydicom/jsonrep.py",
+    "setup.py"
+   ],
+   "top": [
+    "pydicom/filebase.py",
+    "pydicom/dataset.py",
+    "pydicom/valuerep.py",
+    "pydicom/fileutil.py",
+    "pydicom/tag.py",
+    "pydicom/fileset.py",
+    "pydicom/misc.py",
+    "pydicom/filereader.py",
+    "pydicom/compat.py",
+    "pydicom/dataelem.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1017",
+   "rank": 1,
+   "gold": [
+    "pydicom/filewriter.py",
+    "pydicom/values.py"
+   ],
+   "top": [
+    "pydicom/filewriter.py",
+    "pydicom/filereader.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/util/fixer.py",
+    "pydicom/jsonrep.py",
+    "pydicom/dataset.py",
+    "pydicom/util/leanread.py",
+    "pydicom/config.py",
+    "pydicom/valuerep.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1048",
+   "rank": 1,
+   "gold": [
+    "pydicom/data/data_manager.py",
+    "pydicom/dataset.py",
+    "pydicom/dicomdir.py",
+    "pydicom/filereader.py",
+    "pydicom/fileutil.py",
+    "pydicom/filewriter.py"
+   ],
+   "top": [
+    "pydicom/filereader.py",
+    "pydicom/misc.py",
+    "pydicom/filebase.py",
+    "pydicom/dataset.py",
+    "pydicom/util/leanread.py",
+    "pydicom/fileutil.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py",
+    "pydicom/__init__.py",
+    "pydicom/data/data_manager.py",
+    "pydicom/dicomio.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1608",
+   "rank": 4,
+   "gold": [
+    "pydicom/dataelem.py"
+   ],
+   "top": [
+    "pydicom/filewriter.py",
+    "pydicom/valuerep.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/charset.py",
+    "pydicom/encoders/base.py",
+    "pydicom/filebase.py",
+    "pydicom/fileset.py",
+    "pydicom/dataset.py",
+    "pydicom/multival.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-839",
+   "rank": 1,
+   "gold": [
+    "pydicom/filewriter.py"
+   ],
+   "top": [
+    "pydicom/filewriter.py",
+    "pydicom/dataset.py",
+    "pydicom/dataelem.py",
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/filereader.py",
+    "pydicom/util/fixer.py",
+    "examples/input_output/plot_write_dicom.py",
+    "pydicom/filebase.py",
+    "pydicom/valuerep.py",
+    "pydicom/util/codify.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-995",
+   "rank": 1,
+   "gold": [
+    "pydicom/dataset.py",
+    "pydicom/pixel_data_handlers/util.py"
+   ],
+   "top": [
+    "pydicom/dataset.py",
+    "pydicom/pixel_data_handlers/numpy_handler.py",
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py",
+    "pydicom/pixel_data_handlers/jpeg_ls_handler.py",
+    "pydicom/pixel_data_handlers/rle_handler.py",
+    "pydicom/config.py",
+    "pydicom/dataelem.py",
+    "pydicom/pixel_data_handlers/pillow_handler.py",
+    "pydicom/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1416",
+   "rank": 1,
+   "gold": [
+    "pydicom/pixel_data_handlers/util.py"
+   ],
+   "top": [
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/pixel_data_handlers/numpy_handler.py",
+    "pydicom/filewriter.py",
+    "pydicom/fileutil.py",
+    "pydicom/pixel_data_handlers/__init__.py",
+    "pydicom/pixel_data_handlers/pillow_handler.py",
+    "pydicom/dataelem.py",
+    "pydicom/dataset.py",
+    "pydicom/pixel_data_handlers/rle_handler.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1000",
+   "rank": 1,
+   "gold": [
+    "pydicom/filereader.py"
+   ],
+   "top": [
+    "pydicom/filereader.py",
+    "pydicom/filewriter.py",
+    "pydicom/dataelem.py",
+    "pydicom/dataset.py",
+    "pydicom/util/leanread.py",
+    "pydicom/values.py",
+    "pydicom/uid.py",
+    "pydicom/valuerep.py",
+    "pydicom/filebase.py",
+    "pydicom/util/fixer.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1069",
+   "rank": 1,
+   "gold": [
+    "pydicom/pixel_data_handlers/util.py"
+   ],
+   "top": [
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/dataset.py",
+    "pydicom/pixel_data_handlers/pillow_handler.py",
+    "pydicom/pixel_data_handlers/numpy_handler.py",
+    "pydicom/pixel_data_handlers/rle_handler.py",
+    "pydicom/config.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py",
+    "pydicom/filewriter.py",
+    "pydicom/dataelem.py",
+    "pydicom/util/fixer.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1439",
+   "rank": 1,
+   "gold": [
+    "pydicom/pixel_data_handlers/rle_handler.py"
+   ],
+   "top": [
+    "pydicom/pixel_data_handlers/rle_handler.py",
+    "pydicom/pixel_data_handlers/numpy_handler.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py",
+    "pydicom/encaps.py",
+    "pydicom/encoders/gdcm.py",
+    "pydicom/dataset.py",
+    "pydicom/encoders/native.py",
+    "pydicom/pixel_data_handlers/pylibjpeg_handler.py",
+    "pydicom/fileutil.py",
+    "pydicom/pixel_data_handlers/pillow_handler.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-900",
+   "rank": 7,
+   "gold": [
+    "pydicom/dataelem.py"
+   ],
+   "top": [
+    "pydicom/charset.py",
+    "pydicom/filereader.py",
+    "pydicom/dataset.py",
+    "pydicom/values.py",
+    "pydicom/data/data_manager.py",
+    "pydicom/valuerep.py",
+    "pydicom/dataelem.py",
+    "setup.py",
+    "pydicom/misc.py",
+    "pydicom/fileutil.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-897",
+   "rank": 1,
+   "gold": [
+    "pydicom/dataelem.py",
+    "pydicom/multival.py",
+    "pydicom/valuerep.py"
+   ],
+   "top": [
+    "pydicom/valuerep.py",
+    "pydicom/dataset.py",
+    "pydicom/dataelem.py",
+    "pydicom/values.py",
+    "pydicom/filewriter.py",
+    "pydicom/charset.py",
+    "pydicom/datadict.py",
+    "pydicom/util/codify.py",
+    "pydicom/multival.py",
+    "pydicom/filereader.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-903",
+   "rank": 1,
+   "gold": [
+    "pydicom/filewriter.py"
+   ],
+   "top": [
+    "pydicom/filewriter.py",
+    "pydicom/dataset.py",
+    "pydicom/filereader.py",
+    "pydicom/dataelem.py",
+    "pydicom/filebase.py",
+    "pydicom/util/leanread.py",
+    "pydicom/valuerep.py",
+    "pydicom/values.py",
+    "pydicom/pixel_data_handlers/rle_handler.py",
+    "pydicom/fileutil.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1033",
+   "rank": 1,
+   "gold": [
+    "pydicom/dataelem.py",
+    "pydicom/dataset.py"
+   ],
+   "top": [
+    "pydicom/dataset.py",
+    "pydicom/dataelem.py",
+    "pydicom/jsonrep.py",
+    "pydicom/filewriter.py",
+    "pydicom/util/dump.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py",
+    "pydicom/pixel_data_handlers/numpy_handler.py",
+    "pydicom/config.py",
+    "examples/input_output/plot_printing_dataset.py",
+    "pydicom/util/codify.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1076",
+   "rank": 1,
+   "gold": [
+    "pydicom/filewriter.py",
+    "pydicom/values.py"
+   ],
+   "top": [
+    "pydicom/filewriter.py",
+    "pydicom/filebase.py",
+    "examples/input_output/plot_write_dicom.py",
+    "pydicom/dataelem.py",
+    "pydicom/filereader.py",
+    "pydicom/values.py",
+    "pydicom/util/codify.py",
+    "pydicom/valuerep.py",
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/charset.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1458",
+   "rank": 1,
+   "gold": [
+    "pydicom/pixel_data_handlers/numpy_handler.py"
+   ],
+   "top": [
+    "pydicom/pixel_data_handlers/numpy_handler.py",
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py",
+    "pydicom/dataset.py",
+    "pydicom/overlays/numpy_handler.py",
+    "pydicom/waveforms/numpy_handler.py",
+    "pydicom/config.py",
+    "pydicom/pixel_data_handlers/pillow_handler.py",
+    "pydicom/pixel_data_handlers/pylibjpeg_handler.py",
+    "pydicom/pixel_data_handlers/rle_handler.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1720",
+   "rank": 1,
+   "gold": [
+    "pydicom/config.py",
+    "pydicom/dataset.py",
+    "pydicom/valuerep.py"
+   ],
+   "top": [
+    "pydicom/valuerep.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/multival.py",
+    "pydicom/config.py",
+    "pydicom/jsonrep.py",
+    "pydicom/filereader.py",
+    "pydicom/misc.py",
+    "pydicom/charset.py",
+    "pydicom/filewriter.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-816",
+   "rank": 1,
+   "gold": [
+    "pydicom/charset.py"
+   ],
+   "top": [
+    "pydicom/charset.py",
+    "pydicom/valuerep.py",
+    "pydicom/values.py",
+    "pydicom/dataset.py",
+    "pydicom/dataelem.py",
+    "pydicom/filereader.py",
+    "pydicom/data/data_manager.py",
+    "pydicom/datadict.py",
+    "examples/show_charset_name.py",
+    "pydicom/util/fixes.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-916",
+   "rank": 1,
+   "gold": [
+    "pydicom/dataelem.py",
+    "pydicom/jsonrep.py",
+    "pydicom/valuerep.py"
+   ],
+   "top": [
+    "pydicom/dataelem.py",
+    "pydicom/dataset.py",
+    "pydicom/filewriter.py",
+    "pydicom/util/codify.py",
+    "pydicom/valuerep.py",
+    "pydicom/jsonrep.py",
+    "pydicom/values.py",
+    "pydicom/charset.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py",
+    "pydicom/multival.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1674",
+   "rank": 1,
+   "gold": [
+    "pydicom/cli/main.py",
+    "pydicom/util/codify.py"
+   ],
+   "top": [
+    "pydicom/util/codify.py",
+    "pydicom/filewriter.py",
+    "pydicom/fileset.py",
+    "pydicom/dataset.py",
+    "pydicom/cli/codify.py",
+    "pydicom/sequence.py",
+    "pydicom/encaps.py",
+    "pydicom/dicomdir.py",
+    "source/generate_dict/generate_dicom_dict.py",
+    "setup.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1228",
+   "rank": 1,
+   "gold": [
+    "pydicom/dataelem.py",
+    "pydicom/dataset.py",
+    "pydicom/jsonrep.py"
+   ],
+   "top": [
+    "pydicom/dataset.py",
+    "pydicom/dataelem.py",
+    "pydicom/jsonrep.py",
+    "pydicom/fileset.py",
+    "pydicom/filereader.py",
+    "pydicom/config.py",
+    "pydicom/data/download.py",
+    "pydicom/pixel_data_handlers/numpy_handler.py",
+    "pydicom/data/data_manager.py",
+    "pydicom/util/codify.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1365",
+   "rank": 1,
+   "gold": [
+    "pydicom/valuerep.py"
+   ],
+   "top": [
+    "pydicom/valuerep.py",
+    "pydicom/values.py",
+    "pydicom/filewriter.py",
+    "pydicom/dataelem.py",
+    "pydicom/dataset.py",
+    "pydicom/jsonrep.py",
+    "pydicom/config.py",
+    "pydicom/tag.py",
+    "pydicom/_version.py",
+    "pydicom/uid.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-965",
+   "rank": 1,
+   "gold": [
+    "pydicom/config.py",
+    "pydicom/dataelem.py"
+   ],
+   "top": [
+    "pydicom/dataelem.py",
+    "pydicom/values.py",
+    "pydicom/dataset.py",
+    "pydicom/jsonrep.py",
+    "pydicom/filereader.py",
+    "pydicom/util/leanread.py",
+    "pydicom/filewriter.py",
+    "pydicom/valuerep.py",
+    "pydicom/config.py",
+    "pydicom/sequence.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1375",
+   "rank": 1,
+   "gold": [
+    "pydicom/valuerep.py"
+   ],
+   "top": [
+    "pydicom/valuerep.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/dataset.py",
+    "pydicom/filewriter.py",
+    "pydicom/sequence.py",
+    "pydicom/config.py",
+    "pydicom/tag.py",
+    "pydicom/jsonrep.py",
+    "setup.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1334",
+   "rank": 1,
+   "gold": [
+    "pydicom/valuerep.py"
+   ],
+   "top": [
+    "pydicom/valuerep.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/filewriter.py",
+    "pydicom/config.py",
+    "pydicom/dataset.py",
+    "pydicom/jsonrep.py",
+    "pydicom/sequence.py",
+    "pydicom/charset.py",
+    "pydicom/multival.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-958",
+   "rank": 1,
+   "gold": [
+    "pydicom/charset.py"
+   ],
+   "top": [
+    "pydicom/charset.py",
+    "pydicom/valuerep.py",
+    "pydicom/data/data_manager.py",
+    "pydicom/dataset.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/util/dump.py",
+    "examples/show_charset_name.py",
+    "pydicom/filewriter.py",
+    "pydicom/filereader.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-863",
+   "rank": 1,
+   "gold": [
+    "pydicom/charset.py"
+   ],
+   "top": [
+    "pydicom/charset.py",
+    "pydicom/valuerep.py",
+    "pydicom/dataset.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/filereader.py",
+    "pydicom/data/data_manager.py",
+    "examples/show_charset_name.py",
+    "pydicom/filewriter.py",
+    "pydicom/util/dump.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1694",
+   "rank": 1,
+   "gold": [
+    "pydicom/dataset.py"
+   ],
+   "top": [
+    "pydicom/dataset.py",
+    "pydicom/dataelem.py",
+    "pydicom/valuerep.py",
+    "pydicom/jsonrep.py",
+    "pydicom/sequence.py",
+    "pydicom/config.py",
+    "pydicom/filewriter.py",
+    "pydicom/datadict.py",
+    "pydicom/fileset.py",
+    "pydicom/multival.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1562",
+   "rank": 1,
+   "gold": [
+    "pydicom/datadict.py"
+   ],
+   "top": [
+    "pydicom/datadict.py",
+    "pydicom/dataset.py",
+    "pydicom/sr/codedict.py",
+    "pydicom/_dicom_dict.py",
+    "pydicom/tag.py",
+    "pydicom/dataelem.py",
+    "pydicom/fileset.py",
+    "pydicom/_private_dict.py",
+    "source/generate_dict/generate_dicom_dict.py",
+    "source/generate_cids/generate_concept_dicts.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1413",
+   "rank": 3,
+   "gold": [
+    "pydicom/dataelem.py"
+   ],
+   "top": [
+    "pydicom/filewriter.py",
+    "pydicom/multival.py",
+    "pydicom/dataelem.py",
+    "pydicom/valuerep.py",
+    "pydicom/values.py",
+    "pydicom/dataset.py",
+    "pydicom/encoders/base.py",
+    "pydicom/jsonrep.py",
+    "pydicom/util/codify.py",
+    "pydicom/filebase.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1090",
+   "rank": 1,
+   "gold": [
+    "pydicom/filereader.py",
+    "pydicom/filewriter.py"
+   ],
+   "top": [
+    "pydicom/filewriter.py",
+    "pydicom/filereader.py",
+    "pydicom/dataset.py",
+    "pydicom/util/leanread.py",
+    "pydicom/filebase.py",
+    "pydicom/uid.py",
+    "examples/input_output/plot_write_dicom.py",
+    "pydicom/fileutil.py",
+    "pydicom/util/codify.py",
+    "pydicom/charset.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-800",
+   "rank": 1,
+   "gold": [
+    "pydicom/uid.py"
+   ],
+   "top": [
+    "pydicom/uid.py",
+    "source/generate_uids/generate_storage_sopclass_uids.py",
+    "source/generate_dict/generate_uid_dict.py",
+    "pydicom/filewriter.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/misc.py",
+    "pydicom/_uid_dict.py",
+    "pydicom/util/codify.py",
+    "pydicom/util/fixes.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-938",
+   "rank": 5,
+   "gold": [
+    "pydicom/valuerep.py"
+   ],
+   "top": [
+    "examples/dicomtree.py",
+    "pydicom/dataelem.py",
+    "pydicom/dataset.py",
+    "pydicom/values.py",
+    "pydicom/valuerep.py",
+    "setup.py",
+    "pydicom/filereader.py",
+    "pydicom/filewriter.py",
+    "pydicom/util/leanread.py",
+    "pydicom/datadict.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1194",
+   "rank": 1,
+   "gold": [
+    "pydicom/filewriter.py"
+   ],
+   "top": [
+    "pydicom/filewriter.py",
+    "pydicom/dataset.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/jsonrep.py",
+    "pydicom/filereader.py",
+    "pydicom/util/fixer.py",
+    "pydicom/valuerep.py",
+    "pydicom/util/leanread.py",
+    "pydicom/charset.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-997",
+   "rank": 1,
+   "gold": [
+    "pydicom/encaps.py"
+   ],
+   "top": [
+    "pydicom/encaps.py",
+    "pydicom/pixel_data_handlers/jpeg_ls_handler.py",
+    "pydicom/pixel_data_handlers/pillow_handler.py",
+    "pydicom/pixel_data_handlers/rle_handler.py",
+    "pydicom/filereader.py",
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/dataset.py",
+    "pydicom/util/leanread.py",
+    "pydicom/benchmarks/bench_encaps.py",
+    "pydicom/pixel_data_handlers/numpy_handler.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-811",
+   "rank": 1,
+   "gold": [
+    "pydicom/filereader.py"
+   ],
+   "top": [
+    "pydicom/filereader.py",
+    "pydicom/filebase.py",
+    "pydicom/util/leanread.py",
+    "pydicom/fileutil.py",
+    "pydicom/misc.py",
+    "pydicom/dataset.py",
+    "pydicom/errors.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py",
+    "pydicom/pixel_data_handlers/pillow_handler.py",
+    "pydicom/filewriter.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1539",
+   "rank": 1,
+   "gold": [
+    "pydicom/filewriter.py"
+   ],
+   "top": [
+    "pydicom/filewriter.py",
+    "pydicom/encaps.py",
+    "pydicom/encoders/base.py",
+    "pydicom/dataset.py",
+    "pydicom/fileutil.py",
+    "pydicom/valuerep.py",
+    "pydicom/dataelem.py",
+    "pydicom/fileset.py",
+    "pydicom/values.py",
+    "pydicom/charset.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-901",
+   "rank": 1,
+   "gold": [
+    "pydicom/config.py"
+   ],
+   "top": [
+    "pydicom/config.py",
+    "pydicom/__init__.py",
+    "pydicom/filereader.py",
+    "pydicom/dataset.py",
+    "doc/conf.py",
+    "pydicom/_version.py",
+    "pydicom/util/fixes.py",
+    "pydicom/fileutil.py",
+    "pydicom/uid.py",
+    "pydicom/misc.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1598",
+   "rank": 1,
+   "gold": [
+    "pydicom/dataset.py",
+    "pydicom/fileset.py"
+   ],
+   "top": [
+    "pydicom/fileset.py",
+    "pydicom/dicomdir.py",
+    "pydicom/filereader.py",
+    "examples/input_output/plot_read_dicom_directory.py",
+    "pydicom/dataset.py",
+    "examples/input_output/plot_read_fileset.py",
+    "pydicom/filewriter.py",
+    "pydicom/fileutil.py",
+    "pydicom/sequence.py",
+    "setup.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1139",
+   "rank": 1,
+   "gold": [
+    "pydicom/valuerep.py"
+   ],
+   "top": [
+    "pydicom/valuerep.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/jsonrep.py",
+    "pydicom/filewriter.py",
+    "pydicom/dataset.py",
+    "pydicom/charset.py",
+    "pydicom/uid.py",
+    "pydicom/tag.py",
+    "pydicom/multival.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-793",
+   "rank": 3,
+   "gold": [
+    "pydicom/values.py"
+   ],
+   "top": [
+    "pydicom/dataelem.py",
+    "pydicom/filereader.py",
+    "pydicom/values.py",
+    "pydicom/dataset.py",
+    "pydicom/valuerep.py",
+    "pydicom/util/leanread.py",
+    "pydicom/filewriter.py",
+    "pydicom/util/fixer.py",
+    "pydicom/datadict.py",
+    "pydicom/fileutil.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1192",
+   "rank": 1,
+   "gold": [
+    "pydicom/charset.py"
+   ],
+   "top": [
+    "pydicom/charset.py",
+    "pydicom/values.py",
+    "pydicom/dataset.py",
+    "pydicom/valuerep.py",
+    "pydicom/filereader.py",
+    "pydicom/config.py",
+    "pydicom/dataelem.py",
+    "pydicom/data/data_manager.py",
+    "pydicom/fileutil.py",
+    "pydicom/misc.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1236",
+   "rank": 1,
+   "gold": [
+    "pydicom/pixel_data_handlers/__init__.py",
+    "pydicom/pixel_data_handlers/util.py"
+   ],
+   "top": [
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/pixel_data_handlers/__init__.py",
+    "pydicom/pixel_data_handlers/pillow_handler.py",
+    "pydicom/config.py",
+    "pydicom/filewriter.py",
+    "pydicom/pixel_data_handlers/numpy_handler.py",
+    "pydicom/dataelem.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py",
+    "pydicom/dataset.py",
+    "pydicom/fileutil.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-955",
+   "rank": 2,
+   "gold": [
+    "pydicom/dataelem.py",
+    "pydicom/pixel_data_handlers/util.py"
+   ],
+   "top": [
+    "pydicom/filewriter.py",
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/filereader.py",
+    "pydicom/valuerep.py",
+    "pydicom/util/leanread.py",
+    "pydicom/_dicom_dict.py",
+    "pydicom/jsonrep.py",
+    "pydicom/pixel_data_handlers/numpy_handler.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1031",
+   "rank": 3,
+   "gold": [
+    "pydicom/dataelem.py"
+   ],
+   "top": [
+    "pydicom/filewriter.py",
+    "pydicom/dataset.py",
+    "pydicom/dataelem.py",
+    "pydicom/util/codify.py",
+    "pydicom/filebase.py",
+    "pydicom/charset.py",
+    "pydicom/valuerep.py",
+    "pydicom/filereader.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py",
+    "pydicom/tag.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1555",
+   "rank": 2,
+   "gold": [
+    "pydicom/dataset.py",
+    "pydicom/encoders/base.py",
+    "pydicom/filebase.py",
+    "pydicom/fileset.py",
+    "pydicom/filewriter.py",
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/valuerep.py"
+   ],
+   "top": [
+    "pydicom/pixel_data_handlers/numpy_handler.py",
+    "pydicom/pixel_data_handlers/util.py",
+    "pydicom/dataelem.py",
+    "pydicom/pixel_data_handlers/pillow_handler.py",
+    "pydicom/values.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py",
+    "pydicom/dataset.py",
+    "pydicom/pixel_data_handlers/pylibjpeg_handler.py",
+    "pydicom/filewriter.py",
+    "pydicom/valuerep.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-809",
+   "rank": 1,
+   "gold": [
+    "pydicom/dataset.py",
+    "pydicom/filewriter.py",
+    "pydicom/sequence.py"
+   ],
+   "top": [
+    "pydicom/dataset.py",
+    "pydicom/dataelem.py",
+    "pydicom/filewriter.py",
+    "pydicom/valuerep.py",
+    "examples/input_output/plot_printing_dataset.py",
+    "pydicom/values.py",
+    "pydicom/util/dump.py",
+    "pydicom/util/fixes.py",
+    "pydicom/datadict.py",
+    "pydicom/config.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-933",
+   "rank": 1,
+   "gold": [
+    "pydicom/dataset.py",
+    "pydicom/filereader.py"
+   ],
+   "top": [
+    "pydicom/filereader.py",
+    "pydicom/dataset.py",
+    "pydicom/fileutil.py",
+    "pydicom/misc.py",
+    "pydicom/util/leanread.py",
+    "pydicom/filebase.py",
+    "pydicom/dataelem.py",
+    "pydicom/pixel_data_handlers/gdcm_handler.py",
+    "pydicom/filewriter.py",
+    "pydicom/__init__.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1633",
+   "rank": 1,
+   "gold": [
+    "pydicom/valuerep.py"
+   ],
+   "top": [
+    "pydicom/valuerep.py",
+    "pydicom/values.py",
+    "pydicom/dataelem.py",
+    "pydicom/config.py",
+    "pydicom/filewriter.py",
+    "pydicom/multival.py",
+    "pydicom/pixel_data_handlers/numpy_handler.py",
+    "pydicom/dataset.py",
+    "pydicom/jsonrep.py",
+    "pydicom/filereader.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1428",
+   "rank": 1,
+   "gold": [
+    "pydicom/fileset.py"
+   ],
+   "top": [
+    "pydicom/fileset.py",
+    "examples/input_output/plot_read_fileset.py",
+    "pydicom/dataset.py",
+    "pydicom/data/data_manager.py",
+    "pydicom/sequence.py",
+    "pydicom/dataelem.py",
+    "pydicom/multival.py",
+    "pydicom/fileutil.py",
+    "pydicom/__init__.py",
+    "pydicom/filereader.py"
+   ]
+  },
+  {
+   "instance_id": "pydicom__pydicom-1256",
+   "rank": 1,
+   "gold": [
+    "pydicom/jsonrep.py"
+   ],
+   "top": [
+    "pydicom/jsonrep.py",
+    "pydicom/dataelem.py",
+    "pydicom/dataset.py",
+    "pydicom/values.py",
+    "pydicom/valuerep.py",
+    "pydicom/util/codify.py",
+    "pydicom/data/download.py",
+    "pydicom/charset.py",
+    "pydicom/util/leanread.py",
+    "pydicom/misc.py"
+   ]
+  }
+ ]
+}

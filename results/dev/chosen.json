@@ -1,0 +1,29 @@
+{
+ "bm25": {
+  "agg": "top3",
+  "b": 1.0,
+  "k1": 0.9,
+  "system": "bm25",
+  "unit": "chunk"
+ },
+ "dense": {
+  "agg": "max",
+  "system": "dense"
+ },
+ "hybrid": {
+  "bm25": {
+   "agg": "top3",
+   "b": 1.0,
+   "k1": 0.9,
+   "system": "bm25",
+   "unit": "chunk"
+  },
+  "dense": {
+   "agg": "max",
+   "system": "dense"
+  },
+  "dense_weight": 0.7,
+  "rrf_k": 10,
+  "system": "hybrid"
+ }
+}

@@ -1,0 +1,11 @@
+# Searched on the full SWE-bench dev split only (223 usable issues). Selected by MRR.
+bm25:
+  unit: [file, chunk]
+  k1: [0.9, 1.2, 1.5, 2.0]
+  b: [0.4, 0.75, 1.0]
+  agg: [max, top3]        # chunk unit only
+dense:
+  agg: [max, top3]
+hybrid:                   # on top of the chosen bm25 and dense settings
+  rrf_k: [10, 30, 60]
+  dense_weight: [0.3, 0.5, 0.7]
