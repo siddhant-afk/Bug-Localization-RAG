@@ -3,6 +3,35 @@
 Given a GitHub issue, rank the repository's files by how likely they are to need the fix.
 This first step compares BM25 with hybrid (BM25 + embeddings) retrieval on SWE-bench Lite.
 
+## Results
+
+**On 300 SWE-bench Lite issues, hybrid retrieval puts a file that needed the fix in the top 5 for 95.3% of issues, against 74.7% for a tuned BM25 baseline.** That is a gain of 20.7 points (95% interval: 16.3 to 25.3).
+
+| System | Hit@1 | Hit@5 | Hit@10 | MRR |
+| --- | --- | --- | --- | --- |
+| BM25 | 51.3% | 74.7% | 81.3% | 0.621 |
+| Dense only | **77.0%** | 95.0% | **97.0%** | **0.849** |
+| Hybrid | 72.3% | **95.3%** | 96.3% | 0.822 |
+
+The embedding model was trained on data mined from pull requests, so it may have seen SWE-bench's fixes. As a check, the same settings were scored on 58 issues opened and fixed after the model was announced:
+
+| System | Hit@1 | Hit@5 | Hit@10 | MRR |
+| --- | --- | --- | --- | --- |
+| BM25 | 62.1% | 86.2% | 93.1% | 0.725 |
+| Dense only | **93.1%** | **96.6%** | **100.0%** | **0.954** |
+| Hybrid | 87.9% | **96.6%** | **100.0%** | 0.927 |
+
+- **The gain over BM25 holds on recent issues.** It is 25.9 points on Hit@1, against 21.0 on test. On Hit@5 it is smaller, at 10.3 points (3.4 to 19.0), where BM25 leaves only 13.8 points to gain.
+- **Embeddings do the work, not fusion.** Dense retrieval alone matches hybrid on Hit@5, and hybrid is 4.7 points worse on Hit@1 on test (1.7 to 8.0 worse).
+
+### Limits
+
+- The recent set is small, so it can't rule out some effect from training exposure.
+- Recent issues look easier: 62% name the file or module to fix, against 30% on test. Compare gains over BM25 across the two sets, not raw scores.
+- Four of the 12 repositories (seaborn, Flask, Requests and Sphinx) had no eligible recent issues.
+- GitHub search doesn't show whether an issue was edited after its fix.
+- Results aren't comparable with published numbers, because candidate files and setups differ.
+
 ## Running it
 
 ```bash
