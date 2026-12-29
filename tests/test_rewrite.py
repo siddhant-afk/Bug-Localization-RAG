@@ -31,6 +31,13 @@ def test_answers_are_cached_and_costed(tmp_path):
     assert len(calls) == 2
 
 
+def test_equal_requests_in_one_batch_are_sent_once(tmp_path):
+    calls = []
+    client = make(tmp_path, lambda r: calls.append(1) or reply({"n": len(calls)}))
+    assert client.ask_all("i", ["t", "u", "t"], "n", SCHEMA)[0] == client.ask("i", "t", "n", SCHEMA)
+    assert len(calls) == 2
+
+
 def test_cap_blocks_the_call_before_it_is_sent(tmp_path, monkeypatch):
     calls = []
     client = make(tmp_path, lambda r: calls.append(1) or reply({}))

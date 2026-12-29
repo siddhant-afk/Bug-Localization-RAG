@@ -1,6 +1,7 @@
 """Local web demo: paste an issue, get the files most likely to need the fix."""
 import json
 import logging
+import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
@@ -12,18 +13,14 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from ..data import RECENT
 from ..embed import embed_query
-from .index import INDEX_DIR, REPOS, DemoIndex
+from ..llm import LLM, SpendingCap
+from .index import EXAMPLES, INDEX_DIR, REPOS, DemoIndex, example_functions
 
 MAX_ISSUE_CHARS = 20_000
-# Picked to show a range: clear wins, ties, one where BM25 does better (34883) and one miss (15483).
-EXAMPLES = [
-    "django__django-37438", "django__django-37531", "django__django-37377",
-    "scikit-learn__scikit-learn-34816", "scikit-learn__scikit-learn-34883", "scikit-learn__scikit-learn-35440",
-    "pytest-dev__pytest-15704", "pytest-dev__pytest-15483", "pytest-dev__pytest-15410",
-]
 log = logging.getLogger("uvicorn.error")
 indexes: dict[str, DemoIndex] = {}
 examples: dict[str, dict] = {}
+investigating = threading.Lock()  # one at a time, so a repeated request finds the cached answer
 
 
 class Search(BaseModel):
@@ -35,7 +32,8 @@ class Search(BaseModel):
 async def lifespan(_: FastAPI):
     indexes.update({repo: DemoIndex.load(repo) for repo in REPOS})
     recent = {r["instance_id"]: r for r in json.loads(RECENT.read_text())}
-    examples.update({i: recent[i] for i in EXAMPLES})
+    functions = example_functions()
+    examples.update({i: {**recent[i], "functions": functions[i]} for i in EXAMPLES})
     yield
 
 
@@ -75,12 +73,31 @@ def search(body: Search) -> dict:
     return {"repo": index.repo, "commit": index.commit, "warning": warning, **index.search(body.text, vector)}
 
 
+@app.post("/api/investigate")
+def investigate(body: Search) -> dict:
+    index = indexes.get(body.repo)
+    if index is None:
+        raise HTTPException(404, "That repository isn't indexed.")
+    try:
+        with investigating:
+            return index.investigate(LLM(attempts=2), body.text, embed_query(body.text))
+    except SpendingCap as error:
+        log.warning("%s", error)
+        raise HTTPException(503, "The project's OpenAI spending cap is reached, so nothing was sent.")
+    except SystemExit as error:  # a missing key
+        log.warning("%s", error)
+        raise HTTPException(503, "Investigate needs an OpenAI key and a Voyage key in the .env file.")
+    except Exception as error:
+        log.warning("Investigation failed: %s", error)
+        raise HTTPException(503, "The investigator didn't answer. Try again, or check the server log.")
+
+
 @app.get("/api/examples/{example_id}/fix")
 def fix(example_id: str) -> dict:
     example = examples.get(example_id)
     if example is None:
         raise HTTPException(404, "Unknown example.")
-    return {"files": example["gold"], "url": f"https://github.com/{example['repo']}/commit/{example['fix_commit']}"}
+    return {"files": example["gold"], "functions": example["functions"], "url": f"https://github.com/{example['repo']}/commit/{example['fix_commit']}"}
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))
@@ -88,6 +105,7 @@ app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True
 
 def serve(port: int):
     import uvicorn
-    if not all((INDEX_DIR / f"{r.replace('/', '__')}.npy").exists() for r in REPOS):
+    needed = ["examples.json"] + [f"{r.replace('/', '__')}.npy" for r in REPOS]
+    if not all((INDEX_DIR / name).exists() for name in needed):
         raise SystemExit("No demo index yet: run `uv run bugloc demo-index` first.")
     uvicorn.run(app, host="127.0.0.1", port=port)

@@ -9,6 +9,7 @@
   --control: light-dark(#85878c, #7c7f85);
   --accent: light-dark(#a93d19, #f0906b);
   --on-accent: light-dark(#ffffff, #1f1410);
+  --mark: light-dark(#fbe6dc, #46291d);
   --good: light-dark(#1b6e42, #74cf9d);
   --good-bg: light-dark(#e6f3eb, #1c3327);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -51,6 +52,22 @@ fieldset input:disabled + span { opacity: .5; }
 #fix code { font: 13px var(--mono); overflow-wrap: anywhere; }
 a { color: inherit; text-underline-offset: 3px; }
 
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#investigate { border-color: var(--accent); color: var(--accent); }
+#panel { margin: 0 0 24px; padding: 18px 20px; border: 1px solid var(--control); border-radius: 8px; background: var(--panel); }
+#panel h2 { margin: 0; font-size: 17px; line-height: 1.3; }
+#panel-status { margin: 4px 0 0; color: var(--muted); }
+#panel-status.error { color: var(--accent); }
+#picks { margin: 0; padding: 0; list-style: none; }
+.pick { margin-top: 14px; }
+.pick + .pick { padding-top: 14px; border-top: 1px solid var(--line); }
+.pick .name { font: 600 15px/1.5 var(--mono); overflow-wrap: anywhere; }
+.pick .where { font-size: 13px; }
+.reason { margin: 6px 0; max-width: 70ch; }
+.reason code { font: 13px var(--mono); overflow-wrap: anywhere; }
+.warn { color: var(--accent); font-size: 13px; }
+.snippet pre > .quoted { background: var(--mark); box-shadow: inset 3px 0 var(--accent); }
+
 #results { list-style: none; margin: 0; padding: 0; }
 .file { display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 16px 0; border-top: 1px solid var(--line); }
 .rank { font-size: 22px; line-height: 1.15; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -61,6 +78,8 @@ a { color: inherit; text-underline-offset: 3px; }
 .other { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .fixed .rank { color: var(--good); }
 .badge { padding: 1px 8px; border-radius: 4px; background: var(--good-bg); color: var(--good); font-size: 13px; font-weight: 600; }
+.badge.partial { background: var(--mark); color: var(--accent); }
+summary .badge { margin-left: 10px; }
 
 details { margin-top: 6px; }
 summary { padding: 3px 0; cursor: pointer; overflow-wrap: anywhere; }

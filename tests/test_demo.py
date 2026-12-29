@@ -7,8 +7,11 @@ from fastapi.testclient import TestClient
 from bugloc.chunking import chunk_source
 from bugloc.data import RECENT, ROOT
 from bugloc.demo import app as demo
-from bugloc.demo.index import INDEX_DIR, REPOS, DemoIndex, best_matches
+from bugloc.demo.index import INDEX_DIR, REPOS, DemoIndex
 from bugloc.embed import Matrix
+from bugloc.functions import best_matches
+from bugloc.investigate import prompt_input
+from bugloc.llm import SpendingCap
 
 
 @pytest.fixture
@@ -20,7 +23,7 @@ def client(monkeypatch):
     values = np.array([[1.0, 0.0] if c.path == "b.py" else [0.0, 1.0] for c in chunks], dtype=np.float32)
     index = DemoIndex("o/r", "c" * 40, "2026-01-01", files, Matrix({c.content_hash: i for i, c in enumerate(chunks)}, values))
     monkeypatch.setattr(demo, "indexes", {"o/r": index})
-    monkeypatch.setattr(demo, "examples", {"e": {"repo": "o/r", "gold": ["a.py"], "fix_commit": "f", "url": "u", "problem_statement": "t"}})
+    monkeypatch.setattr(demo, "examples", {"e": {"repo": "o/r", "gold": ["a.py"], "functions": [["a.py", "parse_date"]], "fix_commit": "f", "url": "u", "problem_statement": "t"}})
     monkeypatch.setattr(demo, "embed_query", lambda text: np.array([1.0, 0.0], dtype=np.float32))
     return TestClient(demo.app)  # not entered, so the real indexes aren't loaded
 
@@ -57,8 +60,44 @@ def test_rejects_bad_input(client, body, status):
 
 def test_fix_is_separate_from_the_example_list(client):
     assert "a.py" not in client.get("/api/repos").text
-    assert client.get("/api/examples/e/fix").json()["files"] == ["a.py"]
+    assert client.get("/api/examples/e/fix").json()["functions"] == [["a.py", "parse_date"]]
     assert client.get("/api/examples/nope/fix").status_code == 404
+
+
+class FakeLLM:
+    def __init__(self, picks=(), missing="", error=None):
+        self.answer, self.error, self.inputs = {"picks": list(picks), "missing": missing}, error, []
+
+    def ask_all(self, instructions, texts, name, schema, effort):
+        self.inputs += texts
+        assert effort == "medium"
+        if self.error:
+            raise self.error
+        return [self.answer for _ in texts]
+
+
+def test_investigate_returns_the_quoted_lines(client, monkeypatch):
+    fake = FakeLLM([{"candidate": 2, "reason": "r", "quote": "return x"}, {"candidate": 1, "reason": "r", "quote": "invented"}])
+    monkeypatch.setattr(demo, "LLM", lambda attempts: fake)
+    r = client.post("/api/investigate", json={"repo": "o/r", "text": "parse_date fails"}).json()
+    first, second = r["picks"]
+    assert (first["path"], first["name"], first["search_rank"], first["start"], first["quote_lines"]) == ("a.py", "parse_date", 2, 1, [1, 1])
+    assert second["name"] == "Clock.tick" and second["quote_lines"] is None
+
+
+@pytest.mark.parametrize("error,words", [(SpendingCap("x"), "spending cap"), (SystemExit("x"), "key"), (RuntimeError("secret"), "didn't answer")])
+def test_investigate_failures_are_explained_without_details(client, monkeypatch, error, words):
+    monkeypatch.setattr(demo, "LLM", lambda attempts: FakeLLM(error=error))
+    r = client.post("/api/investigate", json={"repo": "o/r", "text": "a"})
+    assert r.status_code == 503 and words in r.json()["detail"] and "secret" not in r.text
+
+
+def test_a_property_shows_the_definition_holding_the_quote():
+    source = "class A:\n    @property\n    def x(self):\n        return 1\n    @x.setter\n    def x(self, v):\n        self.v = v\n"
+    files = {("m.py", ""): chunk_source("m.py", source)}
+    index = DemoIndex("o/r", "c", "d", files, None)
+    d = index._definition("m.py", "A.x", "self.v = v")
+    assert (d["start"], d["end"], d["quote_lines"]) == (5, 7, (2, 2))
 
 
 def test_other_hostnames_are_refused(client):
@@ -81,3 +120,15 @@ def test_demo_matches_the_final_evaluation():
                     assert [f["path"] for f in found[system]] == expected
                 checked += 1
     assert checked == len(REPOS)
+
+
+@pytest.mark.skipif(not (INDEX_DIR / "django__django.npy").exists(), reason="needs `bugloc demo-index`")
+def test_demo_sends_the_llm_what_was_evaluated():
+    from bugloc.embed import VectorStore
+    from bugloc.investigate import recent_function_gold, with_candidates
+    indexes = {repo: DemoIndex.load(repo) for repo in REPOS}
+    issues = [i for i in recent_function_gold() if i["repo"] in REPOS and i["commit"] == indexes[i["repo"]].commit]
+    assert len(issues) == len(REPOS)
+    for issue in with_candidates(issues):
+        demo_input = indexes[issue["repo"]].candidates(issue["text"], VectorStore().queries([issue["text"]])[0])
+        assert prompt_input(demo_input) == prompt_input(issue)

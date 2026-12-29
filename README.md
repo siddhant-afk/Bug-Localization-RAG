@@ -75,9 +75,9 @@ It helped a little when issues didn't name the function, and hurt when they did.
 
 ## Demo
 
-![The demo ranking Django files for an issue about XOR conditions, with the file that was really fixed in first place](assets/demo.jpg)
+![The demo's investigator picking the scikit-learn function that was really fixed, which search had ranked second, with the faulty line highlighted](assets/demo.jpg)
 
-Paste an issue about Django, scikit-learn or pytest to see the ten most likely files, their best-matching functions, and links to the exact lines on GitHub. It runs on your machine only.
+Paste an issue about Django, scikit-learn or pytest to see the ten most likely files, their best-matching functions, and links to the exact lines on GitHub. Then click **Investigate** to have the investigator agent read the top 20 functions and explain its picks. It runs on your machine only.
 
 ```bash
 uv run bugloc demo-index      # needs the embeddings from `bugloc embed recent`; sends nothing
@@ -85,9 +85,10 @@ uv run bugloc demo            # then open http://localhost:8000
 ```
 
 - **Ranking** is the evaluated dense search, with BM25 one click away. A test checks that the demo's top 10 matches the final evaluation.
-- **Example issues** come from the recent set and include one miss and one where BM25 does better. Each repository is pinned to a commit from before those fixes.
+- **Example issues** come from the recent set and include one miss, one where BM25 does better and one the investigator gets wrong. Each repository is pinned to a commit from before those fixes.
 - **Functions** are listed under each file, best match first. On dev, the first one under the top file was changed by the fix 68% of the time.
-- **Pasted issues** are sent to Voyage to be embedded. If Voyage can't be reached, only BM25 results are shown.
+- **Investigate** uses the evaluated prompt and settings, and a test checks that the LLM gets the same input. The line it quotes is highlighted, or marked as not found if it isn't in the code. Its reasons aren't checked. It needs an OpenAI key; on the nine examples it took about 2.5 seconds (median) and cost about $0.0013 each.
+- **Pasted issues** are sent to Voyage to be embedded, and to OpenAI only if you click Investigate. If Voyage can't be reached, only BM25 results are shown.
 
 ## Running the evaluation
 

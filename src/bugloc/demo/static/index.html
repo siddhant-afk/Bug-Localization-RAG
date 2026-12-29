@@ -24,7 +24,7 @@
     <textarea id="text" required rows="14" spellcheck="false" placeholder="Title, description, traceback…"></textarea>
 
     <button type="submit" id="submit">Find files</button>
-    <p class="note">The issue text is sent to Voyage AI to be embedded. Don't paste anything private.</p>
+    <p class="note">The issue text is sent to Voyage AI to be embedded. Investigate also sends it to OpenAI, with public code from the repository. Don't paste anything private.</p>
   </form>
 
   <section id="output" aria-live="polite">
@@ -34,10 +34,19 @@
         <label><input type="radio" name="system" value="dense" checked><span>Embeddings</span></label>
         <label><input type="radio" name="system" value="bm25"><span>Keywords (BM25)</span></label>
       </fieldset>
-      <button type="button" id="reveal" hidden>Show actual fix</button>
+      <div class="actions">
+        <button type="button" id="reveal" hidden>Show actual fix</button>
+        <button type="button" id="investigate" hidden>Investigate</button>
+      </div>
     </div>
     <p id="status">Results will appear here.</p>
     <p id="fix" hidden></p>
+    <section id="panel" aria-labelledby="panel-title" hidden>
+      <h2 id="panel-title">Investigator</h2>
+      <p id="panel-status" role="status"></p>
+      <ol id="picks"></ol>
+      <p class="note" id="panel-note" hidden>In testing, the first pick was a function the fix changed for 87% of 53 recent issues. The reasons aren't checked, so read the code before trusting them.</p>
+    </section>
     <ol id="results"></ol>
     <p class="note" id="caveat" hidden>How often is this right? With embeddings, the top five files included one the fix changed for 95% of 358 real issues. The first function under the top file was one it changed for 68% of 209 issues used during development.</p>
   </section>

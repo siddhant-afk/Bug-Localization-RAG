@@ -10,14 +10,14 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from .chunking import FUNCTION_KINDS, chunk_source
+from .chunking import FUNCTION_KINDS, Chunk, chunk_source
 from .data import _rows
-from .demo.index import MAX_FILES, best_matches
 from .evaluate import WORKERS, Scorer, key, term_counters
 from .metrics import gold_rank
 from .retrieve import ranks, rrf
 from .snapshots import RepoIndex, _git, ensure_clone
 
+MAX_FILES, MAX_MATCHES = 10, 3  # what the demo shows: files, and matches in each
 _HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 
 
@@ -116,6 +116,16 @@ def dev_function_gold() -> list[dict]:
 def names_a_function(issue: dict) -> bool:
     """Whether the issue text contains the name of a function its fix changed."""
     return any(name.split(".")[-1] in issue["text"] for _, name in issue["functions"])
+
+
+def best_matches(chunks: list[Chunk], scores: np.ndarray) -> list[Chunk]:
+    """The chunks to show for one file: its best functions, then class or top-level code if there's room."""
+    order = sorted(range(len(chunks)), key=lambda i: (chunks[i].kind not in FUNCTION_KINDS, -scores[i], i))
+    matches: dict[str, Chunk] = {}
+    for i in order:
+        if len(matches) < MAX_MATCHES:
+            matches.setdefault(chunks[i].qualified_name, chunks[i])
+    return list(matches.values())
 
 
 def _demo_view(chunks: list, scores: np.ndarray) -> list[list[tuple[str, str]]]:

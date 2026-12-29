@@ -9,6 +9,9 @@ from ..chunking import FUNCTION_KINDS, Chunk
 from ..data import DATA, ROOT
 from ..embed import Matrix, VectorStore
 from ..evaluate import Scorer, term_counters
+from ..functions import MAX_FILES, best_matches
+from ..investigate import function_candidates, investigate, quote_lines, recent_function_gold
+from ..llm import LLM
 from ..snapshots import RepoIndex
 
 INDEX_DIR = DATA / "demo"
@@ -18,7 +21,13 @@ REPOS = {
     "scikit-learn/scikit-learn": "ae50210b6",
     "pytest-dev/pytest": "ae37a0137",
 }
-MAX_FILES, MAX_MATCHES = 10, 3
+# Picked to show a range: clear wins, ties, one where BM25 does better (34883) and one miss (15483).
+EXAMPLES = [
+    "django__django-37438", "django__django-37531", "django__django-37377",
+    "scikit-learn__scikit-learn-34816", "scikit-learn__scikit-learn-34883", "scikit-learn__scikit-learn-35440",
+    "pytest-dev__pytest-15704", "pytest-dev__pytest-15483", "pytest-dev__pytest-15410",
+]
+INVESTIGATOR_EFFORT = "medium"  # the evaluated setting
 
 
 def _stem(repo: str):
@@ -38,16 +47,17 @@ def build():
         _stem(repo).with_suffix(".json").write_text(
             json.dumps({"repo": repo, "commit": commit, "date": date, "chunks": [astuple(c) for c in chunks]}))
         print(f"{repo:<28}{commit[:9]} {date}{len(chunks):>8,} chunks")
+    changed = {i["instance_id"]: sorted(map(list, i["functions"])) for i in recent_function_gold()}
+    _examples_path().write_text(json.dumps({i: changed[i] for i in EXAMPLES}))
 
 
-def best_matches(chunks: list[Chunk], scores: np.ndarray) -> list[Chunk]:
-    """The chunks to show for one file: its best functions, then class or top-level code if there's room."""
-    order = sorted(range(len(chunks)), key=lambda i: (chunks[i].kind not in FUNCTION_KINDS, -scores[i], i))
-    matches: dict[str, Chunk] = {}
-    for i in order:
-        if len(matches) < MAX_MATCHES:
-            matches.setdefault(chunks[i].qualified_name, chunks[i])
-    return list(matches.values())
+def _examples_path():
+    return INDEX_DIR / "examples.json"
+
+
+def example_functions() -> dict[str, list[list[str]]]:
+    """[path, qualified name] of the existing functions each example's fix changed."""
+    return json.loads(_examples_path().read_text())
 
 
 @dataclass
@@ -95,3 +105,31 @@ class DemoIndex:
         rows = [i for i, c in enumerate(self.chunks) if c.path == path]
         return [{"kind": c.kind, "name": c.qualified_name, "start": c.start_line, "end": c.end_line, "code": c.code}
                 for c in best_matches([self.chunks[i] for i in rows], scores[rows])]
+
+    def candidates(self, text: str, query_vector: np.ndarray) -> dict:
+        """The same input the investigator was evaluated with."""
+        scores = self.vectors.rows([c.content_hash for c in self.chunks]) @ query_vector
+        order, code = function_candidates(self.chunks, scores)
+        return {"repo": self.repo, "text": text, "order": order, "code": code}
+
+    def investigate(self, llm: LLM, text: str, query_vector: np.ndarray) -> dict:
+        [answer] = investigate(llm, [self.candidates(text, query_vector)], INVESTIGATOR_EFFORT)
+        return {"missing": answer["missing"].strip(), "picks": [
+            {"path": p["path"], "name": p["function"], "search_rank": p["candidate"], "reason": p["reason"],
+             "quote": p["quote"], **self._definition(p["path"], p["function"], p["quote"])} for p in answer["picks"]]}
+
+    def _definition(self, path: str, name: str, quote: str) -> dict:
+        """Lines and code of a function. Of several with one name, such as a property's getter and setter,
+        the one holding the quote."""
+        definitions: list[list[Chunk]] = []
+        for c in self.chunks:
+            if (c.path, c.qualified_name) == (path, name) and c.kind in FUNCTION_KINDS:
+                if c.part == 0 or not definitions:
+                    definitions.append([])
+                definitions[-1].append(c)
+        views = []
+        for parts in definitions:
+            code = "\n".join(c.code for c in parts)
+            views.append({"kind": parts[0].kind, "start": parts[0].start_line, "end": parts[-1].end_line, "code": code,
+                          "quote_lines": quote_lines(quote, code)})
+        return next((v for v in views if v["quote_lines"]), views[0])

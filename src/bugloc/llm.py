@@ -30,7 +30,7 @@ def cost(usage: dict) -> float:
 
 
 class LLM:
-    def __init__(self, path=None, client: httpx.Client | None = None):
+    def __init__(self, path=None, client: httpx.Client | None = None, attempts: int = 6):
         path = path or DATA / "llm" / "cache.sqlite"
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path, timeout=60, check_same_thread=False)
@@ -39,6 +39,7 @@ class LLM:
         self.lock = threading.Lock()
         self.reserved = 0.0
         self.client = client
+        self.attempts = attempts
 
     def spent(self) -> float:
         return self.db.execute("SELECT COALESCE(SUM(dollars), 0) FROM spend").fetchone()[0]
@@ -77,14 +78,16 @@ class LLM:
         return answer
 
     def ask_all(self, instructions: str, texts: list[str], name: str, schema: dict, effort: str = EFFORT) -> list[dict]:
+        unique = list(dict.fromkeys(texts))  # asked at the same time, equal requests would miss the cache
         with ThreadPoolExecutor(CONCURRENCY) as pool:
-            return list(pool.map(lambda t: self.ask(instructions, t, name, schema, effort), texts))
+            answers = dict(zip(unique, pool.map(lambda t: self.ask(instructions, t, name, schema, effort), unique)))
+        return [answers[t] for t in texts]
 
     def _post(self, body: dict) -> dict:
         with self.lock:
             if self.client is None:
                 self.client = httpx.Client(headers={"Authorization": f"Bearer {env_key('OPENAI_API_KEY')}"}, timeout=120)
-        for attempt in range(6):
+        for attempt in range(self.attempts):
             try:
                 r = self.client.post(URL, json=body)
             except httpx.ConnectError:  # nothing was sent, so nothing was billed

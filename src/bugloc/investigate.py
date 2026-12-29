@@ -64,22 +64,28 @@ def prompt_input(issue: dict, with_code: bool = True) -> str:
     return "\n".join(parts)
 
 
+def function_candidates(chunks: list, scores: np.ndarray) -> tuple[list[tuple[str, str]], list[str]]:
+    """Every function in dense order, and the code of the top ones."""
+    best: dict[tuple[str, str], float] = {}
+    code = defaultdict(list)
+    for c, s in zip(chunks, scores):
+        if c.kind in FUNCTION_KINDS:
+            name = (c.path, c.qualified_name)
+            best[name] = max(best.get(name, -np.inf), float(s))
+            code[name].append(c.code)
+    order = sorted(best, key=lambda n: (-best[n], n))
+    return order, ["\n".join(code[n]) for n in order[:CANDIDATES]]
+
+
 def _rank_repo(repo: str, issues: list[dict]) -> list[dict]:
     from .embed import VectorStore
     index, store = RepoIndex(repo), VectorStore()
     vectors = store.repo_matrix(index, [i["commit"] for i in issues])
     out = []
     for issue, query in zip(issues, store.queries([i["text"] for i in issues])):
-        chunks = [c for e in index.snapshot(issue["commit"]) for c in index.files[e] if c.kind in FUNCTION_KINDS]
-        scores = vectors.rows([c.content_hash for c in chunks]) @ query
-        best: dict[tuple[str, str], float] = {}
-        code = defaultdict(list)
-        for c, s in zip(chunks, scores):
-            name = (c.path, c.qualified_name)
-            best[name] = max(best.get(name, -np.inf), float(s))
-            code[name].append(c.code)
-        order = sorted(best, key=lambda n: (-best[n], n))
-        out.append({**issue, "order": order, "code": ["\n".join(code[n]) for n in order[:CANDIDATES]]})
+        chunks = [c for e in index.snapshot(issue["commit"]) for c in index.files[e]]
+        order, code = function_candidates(chunks, vectors.rows([c.content_hash for c in chunks]) @ query)
+        out.append({**issue, "order": order, "code": code})
     return out
 
 
@@ -113,10 +119,24 @@ def first_gold(order: list, gold: set) -> int | None:
     return next((n for n, f in enumerate(order, 1) if f in gold), None)
 
 
+def _squash(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def quote_is_real(quote: str, code: str) -> bool:
-    def squash(text):
-        return re.sub(r"\s+", " ", text).strip()
-    return bool(squash(quote)) and squash(quote) in squash(code)
+    return bool(_squash(quote)) and _squash(quote) in _squash(code)
+
+
+def quote_lines(quote: str, code: str) -> tuple[int, int] | None:
+    """0-based first and last line of the shortest run of lines that holds the quote."""
+    if not quote_is_real(quote, code):
+        return None
+    lines = code.split("\n")
+    for length in range(1, len(lines) + 1):
+        for first in range(len(lines) - length + 1):
+            if quote_is_real(quote, "\n".join(lines[first:first + length])):
+                return first, first + length - 1
+    return None
 
 
 def decide(baseline: list, variant: list) -> dict:

@@ -3,7 +3,7 @@ import json
 import httpx
 
 from bugloc import llm
-from bugloc.investigate import decide, first_gold, investigate, prompt_input, quote_is_real, reorder, valid_picks
+from bugloc.investigate import decide, first_gold, investigate, prompt_input, quote_is_real, quote_lines, reorder, valid_picks
 
 ISSUE = {"repo": "o/r", "text": "it breaks", "order": [("a.py", "f"), ("a.py", "g"), ("b.py", "h")],
          "code": ["def f():\n    return 1", "def g():\n    return  2", "def h():\n    pass"]}
@@ -24,6 +24,13 @@ def test_quotes_must_come_from_the_code():
     assert quote_is_real("return 2", ISSUE["code"][1])  # spacing may differ
     assert not quote_is_real("return 3", ISSUE["code"][1])
     assert not quote_is_real("  ", ISSUE["code"][1])
+
+
+def test_quote_lines():
+    code = "def f(a,\n      b):\n    return a"
+    assert quote_lines("return  a", code) == (2, 2)
+    assert quote_lines("def f(a, b):", code) == (0, 1)
+    assert quote_lines("nope", code) is None
 
 
 def test_first_gold():
