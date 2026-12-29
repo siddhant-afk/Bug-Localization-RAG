@@ -147,6 +147,8 @@ def main():
     sub.add_parser("freeze", help="write configs/frozen.yaml from the dev choices")
     sub.add_parser("evaluate-final", help="score the test and recent issues, once")
     sub.add_parser("collect-recent", help="build benchmarks/recent.json")
+    sub.add_parser("demo-index", help="build the demo's index from stored embeddings; sends nothing")
+    sub.add_parser("demo", help="serve the demo on this machine").add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     if args.command == "tune":
         tune(args.system)
@@ -158,5 +160,11 @@ def main():
     elif args.command == "collect-recent":
         from .collect import build
         build()
+    elif args.command == "demo-index":
+        from .demo.index import build
+        build()
+    elif args.command == "demo":
+        from .demo.app import serve
+        serve(args.port)
     else:
         evaluate_final()

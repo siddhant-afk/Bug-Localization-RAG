@@ -25,7 +25,7 @@ def text_hash(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-class _Matrix:
+class Matrix:
     def __init__(self, position: dict[str, int], values: np.ndarray):
         self.position, self.values = position, values
 
@@ -63,9 +63,9 @@ class VectorStore:
             out[i] = np.frombuffer(row[0], dtype=np.float16)
         return out / np.linalg.norm(out, axis=1, keepdims=True)
 
-    def repo_matrix(self, index: RepoIndex, commits: list[str]) -> _Matrix:
+    def repo_matrix(self, index: RepoIndex, commits: list[str]) -> Matrix:
         hashes = sorted({c.content_hash for commit in commits for e in index.snapshot(commit) for c in index.files[e]})
-        return _Matrix({h: i for i, h in enumerate(hashes)}, self.get("document", hashes))
+        return Matrix({h: i for i, h in enumerate(hashes)}, self.get("document", hashes))
 
     def queries(self, texts: list[str]) -> np.ndarray:
         return self.get("query", [text_hash(t) for t in texts])
@@ -96,9 +96,9 @@ def _api_key() -> str:
     return value
 
 
-def _request(client: httpx.Client, kind: str, texts: list[str]) -> tuple[np.ndarray, int]:
+def _request(client: httpx.Client, kind: str, texts: list[str], attempts: int = 8) -> tuple[np.ndarray, int]:
     body = {"input": texts, "model": MODEL, "input_type": kind, "output_dimension": DIM, "truncation": True}
-    for attempt in range(8):
+    for attempt in range(attempts):
         try:
             response = client.post(URL, json=body)
         except httpx.TransportError:
@@ -112,7 +112,22 @@ def _request(client: httpx.Client, kind: str, texts: list[str]) -> tuple[np.ndar
         if response is not None and response.status_code != 429 and response.status_code < 500:
             raise RuntimeError(f"Voyage error {response.status_code}: {response.text[:500]}")
         time.sleep(min(2 ** attempt, 60))
-    raise RuntimeError("Voyage kept failing after 8 attempts; rerun to resume from the cache.")
+    raise RuntimeError(f"Voyage kept failing after {attempts} attempts; try again to resume from the cache.")
+
+
+def embed_query(text: str) -> np.ndarray:
+    """One query vector, from the cache when this text has been embedded before."""
+    store = VectorStore()
+    try:
+        if text_hash(text) not in store.have("query"):
+            if store.tokens_used() + len(text) > TOKEN_BUDGET:  # a token is at least one character
+                raise RuntimeError("The Voyage token budget is used up.")
+            with httpx.Client(headers={"Authorization": f"Bearer {_api_key()}"}, timeout=20) as client:
+                vectors, tokens = _request(client, "query", [text], attempts=2)
+            store.add("query", [text_hash(text)], vectors, tokens)
+        return store.queries([text])[0]
+    finally:
+        store.db.close()
 
 
 def batches(items: list[tuple[str, str, int]]):

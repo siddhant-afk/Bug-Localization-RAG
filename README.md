@@ -32,7 +32,23 @@ The embedding model was trained on data mined from pull requests, so it may have
 - GitHub search doesn't show whether an issue was edited after its fix.
 - Results aren't comparable with published numbers, because candidate files and setups differ.
 
-## Running it
+## Demo
+
+![The demo ranking Django files for an issue about XOR conditions, with the file that was really fixed in first place](assets/demo.jpg)
+
+Paste an issue about Django, scikit-learn or pytest to see the ten most likely files, their best-matching functions, and links to the exact lines on GitHub. It runs on your machine only.
+
+```bash
+uv run bugloc demo-index      # needs the embeddings from `bugloc embed recent`; sends nothing
+uv run bugloc demo            # then open http://localhost:8000
+```
+
+- **Ranking** is the evaluated dense search, with BM25 one click away. A test checks that the demo's top 10 matches the final evaluation.
+- **Example issues** come from the recent set and include one miss and one where BM25 does better. Each repository is pinned to a commit from before those fixes.
+- **Functions** are the best-matching chunks in each file. Only file ranking has been evaluated.
+- **Pasted issues** are sent to Voyage to be embedded. If Voyage can't be reached, only BM25 results are shown.
+
+## Running the evaluation
 
 ```bash
 uv sync

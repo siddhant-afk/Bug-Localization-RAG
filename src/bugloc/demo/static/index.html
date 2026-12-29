@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug locator</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <form id="form">
+    <h1>Bug locator</h1>
+    <p class="lead">Paste a GitHub issue to find the files most likely to need the fix.</p>
+
+    <label for="repo">Repository</label>
+    <select id="repo" required></select>
+    <p class="note" id="snapshot"></p>
+
+    <label for="example">Example issue</label>
+    <select id="example"><option value="">None, I'll paste my own</option></select>
+
+    <label for="text">Issue text</label>
+    <textarea id="text" required rows="14" spellcheck="false" placeholder="Title, description, traceback…"></textarea>
+
+    <button type="submit" id="submit">Find files</button>
+    <p class="note">The issue text is sent to Voyage AI to be embedded. Don't paste anything private.</p>
+  </form>
+
+  <section id="output" aria-live="polite">
+    <div id="toolbar" hidden>
+      <fieldset>
+        <legend>Rank by</legend>
+        <label><input type="radio" name="system" value="dense" checked><span>Embeddings</span></label>
+        <label><input type="radio" name="system" value="bm25"><span>Keywords (BM25)</span></label>
+      </fieldset>
+      <button type="button" id="reveal" hidden>Show actual fix</button>
+    </div>
+    <p id="status">Results will appear here.</p>
+    <p id="fix" hidden></p>
+    <ol id="results"></ol>
+    <p class="note" id="caveat" hidden>File ranking was tested on 358 real issues. The functions listed under each file haven't been tested yet.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
