@@ -36,6 +36,22 @@ Ranking individual functions instead of files, on the 209 dev issues whose fix c
 
 Dense beats BM25 by 21.1 points on Hit@5 (95% interval: 15.3 to 26.8). These are development results, not held-out ones: BM25 and fusion settings were picked on the same issues. Dense's top 10 contains 49% of all changed functions, since many fixes change several.
 
+### Investigator agent
+
+An LLM (`gpt-6-luna`, medium reasoning) reads the issue and the code of dense search's top 20 functions, then picks up to five, each with a reason and a quoted line. Its picks go first and the rest keep their search order. Function-level results:
+
+| Issues and system | Hit@1 | Hit@5 | MRR |
+| --- | --- | --- | --- |
+| Dev (209), dense search | 68.4% | 84.2% | 0.759 |
+| Dev (209), with investigator | **78.5%** | **88.0%** | **0.831** |
+| Recent (53), dense search | 73.6% | 94.3% | 0.822 |
+| Recent (53), with investigator | **86.8%** | **96.2%** | **0.912** |
+
+- **Kept under a rule set beforehand:** function MRR had to improve reliably on dev. It rose by +0.072 (+0.036 to +0.110).
+- **The gain holds on issues the LLM can't have seen.** The recent issues were opened after its knowledge cutoff, and were run once: +0.090 (+0.021 to +0.162). Five of the 58 are left out because their fixes changed no existing function.
+- **Reading the code is what helps.** Given only the function names, the LLM did no better than search: +0.004 (-0.030 to +0.038).
+- **It isn't always right.** On dev it moved 30 fixes up to first place and 9 out of it. It can't recover the 16 issues where search left every changed function out of the top 20, and it rarely notices when that happens.
+
 ### Tried and dropped: rewriting the issue with an LLM
 
 An LLM (`gpt-6-luna`) rewrote each issue into search queries, which were blended with the original text. The rule, set beforehand, was to keep it only if function MRR reliably improved on dev. It didn't:
@@ -86,6 +102,7 @@ uv run bugloc tune dense
 uv run bugloc tune hybrid
 uv run bugloc functions      # function-level accuracy on dev
 uv run bugloc rewrite        # the dropped LLM experiment; needs OPENAI_API_KEY
+uv run bugloc investigate    # the investigator agent; needs OPENAI_API_KEY
 uv run bugloc freeze          # writes configs/frozen.yaml; commit it
 uv run bugloc collect-recent  # already built: benchmarks/recent.json
 uv run bugloc embed test

@@ -13,10 +13,10 @@ from .embed import env_key
 
 MODEL, EFFORT = "gpt-6-luna", "low"
 PRICE = {"input": 0.10, "cached": 0.01, "output": 0.50}  # dollars per million tokens, checked 2026-12-29
-MAX_SPEND = 2.00
+MAX_SPEND = 2.11  # for the whole project: $0.11 on the rewrite agent, then up to $2 on the investigator
 MAX_OUTPUT_TOKENS = 4000  # includes reasoning
 URL = "https://api.openai.com/v1/responses"
-CONCURRENCY = 6
+CONCURRENCY = 12
 
 
 class SpendingCap(RuntimeError):
@@ -43,9 +43,9 @@ class LLM:
     def spent(self) -> float:
         return self.db.execute("SELECT COALESCE(SUM(dollars), 0) FROM spend").fetchone()[0]
 
-    def ask(self, instructions: str, text: str, name: str, schema: dict) -> dict:
+    def ask(self, instructions: str, text: str, name: str, schema: dict, effort: str = EFFORT) -> dict:
         """The model's JSON answer, from the cache when this exact request was made before."""
-        body = {"model": MODEL, "instructions": instructions, "input": text, "reasoning": {"effort": EFFORT},
+        body = {"model": MODEL, "instructions": instructions, "input": text, "reasoning": {"effort": effort},
                 "max_output_tokens": MAX_OUTPUT_TOKENS, "store": False,
                 "text": {"format": {"type": "json_schema", "name": name, "strict": True, "schema": schema}}}
         key = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
@@ -76,9 +76,9 @@ class LLM:
             self.db.execute("INSERT OR REPLACE INTO responses VALUES (?, ?)", (key, json.dumps(answer)))
         return answer
 
-    def ask_all(self, instructions: str, texts: list[str], name: str, schema: dict) -> list[dict]:
+    def ask_all(self, instructions: str, texts: list[str], name: str, schema: dict, effort: str = EFFORT) -> list[dict]:
         with ThreadPoolExecutor(CONCURRENCY) as pool:
-            return list(pool.map(lambda t: self.ask(instructions, t, name, schema), texts))
+            return list(pool.map(lambda t: self.ask(instructions, t, name, schema, effort), texts))
 
     def _post(self, body: dict) -> dict:
         with self.lock:

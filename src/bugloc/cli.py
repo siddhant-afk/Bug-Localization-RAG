@@ -195,6 +195,10 @@ def main():
     sub.add_parser("functions", help="measure function-level accuracy on dev")
     sub.add_parser("rewrite", help="test the rewrite agent on dev").add_argument(
         "--limit", type=int, help="only print rewrites for this many issues")
+    sub.add_parser("investigate", help="test the investigator agent on dev").add_argument(
+        "--limit", type=int, help="only print answers for this many issues")
+    sub.add_parser("investigate-recent", help="check the chosen investigator on recent issues, once").add_argument(
+        "effort", choices=["low", "medium"])
     for name, text in (("tokens", "count tokens left to embed; sends nothing"), ("embed", "embed what is missing")):
         sub.add_parser(name, help=text).add_argument("split", choices=["dev", *HELD_OUT])
     sub.add_parser("freeze", help="write configs/frozen.yaml from the dev choices")
@@ -210,6 +214,12 @@ def main():
     elif args.command == "rewrite":
         from .rewrite import experiment
         experiment(args.limit)
+    elif args.command == "investigate":
+        from .investigate import experiment
+        experiment(args.limit)
+    elif args.command == "investigate-recent":
+        from .investigate import check_recent
+        check_recent(args.effort)
     elif args.command in ("tokens", "embed"):
         from . import embed
         embed.prepare(args.split, send=args.command == "embed")
